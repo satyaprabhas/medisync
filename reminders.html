@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareNest - Medicine Reminders & Tablet Alarms</title>
+  <title>MediSync - Medicine Reminders & Tablet Alarms</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -537,8 +537,121 @@
       background: #e6f4f4;
       box-shadow: 0 0 0 2px #0d7377;
     }
+
+    /* Live Auto-Alarm Monitor Bar */
+    .alarm-monitor-bar {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .alarm-monitor-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .live-pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: liveAlarmDot 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes liveAlarmDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .live-clock-pill {
+      background: #f0fdfa;
+      color: #0d7377;
+      border: 1px solid #99f6e4;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .snooze-status-pill {
+      display: none;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+    }
+
+    .btn-alarm-audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .btn-alarm-audio-toggle.ready {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .alarm-feedback-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+      color: #166534;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .btn-dismiss-alarm {
+      margin-top: 10px;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+
+    .btn-dismiss-alarm:hover {
+      color: #0f172a;
+      text-decoration: underline;
+    }
   </style>
   <script src="carenest-language.js"></script>
+  <script src="carenest-alarm.js"></script>
 </head>
 <body class="portal-layout">
 
@@ -555,8 +668,11 @@
       </div>
     </div>
     <div class="portal-header-right">
-      <button class="btn btn-secondary btn-sm" onclick="speakCurrentSchedule()">
+      <button class="btn btn-secondary btn-sm" id="btn-voice-timetable" onclick="speakCurrentSchedule()">
         🔊 Voice Timetable
+      </button>
+      <button class="btn btn-secondary btn-sm" id="btn-voice-telugu" onclick="speakCurrentSchedule('te')" title="Speak timetable in Telugu" style="margin-left: 6px; border-color: #0d7377; color: #0d7377;">
+        🗣️ తెలుగు
       </button>
       <button class="btn btn-primary btn-sm" onclick="openAddMedicineModal()" style="margin: 0 10px;">
         + Add Medicine & Tablet Photo
@@ -602,14 +718,33 @@
       <button class="btn btn-secondary btn-sm" onclick="cancelCountdown()">Cancel Alarm</button>
     </div>
 
+    <!-- Live Auto-Alarm Monitor Bar -->
+    <div class="alarm-monitor-bar" id="alarm-monitor-bar">
+      <div class="alarm-monitor-left">
+        <span class="live-pulse-dot"></span>
+        <span style="font-size: 13.5px; font-weight: 800; color: #0f172a;">Live Auto-Alarm Active</span>
+        <span class="live-clock-pill" id="live-alarm-clock">🕒 --:--:-- --</span>
+        <span class="snooze-status-pill" id="snooze-status-pill">⏰ Snoozed</span>
+      </div>
+      <button type="button" class="btn-alarm-audio-toggle" id="btn-enable-alarm-audio" onclick="handleEnableAlarmAudioClick()">
+        🔔 Enable Alarm Sound &amp; Alerts
+      </button>
+    </div>
+
+    <!-- Non-Blocking Alarm Feedback Banner -->
+    <div class="alarm-feedback-banner" id="alarm-feedback-banner">
+      <span id="alarm-feedback-text">Alarm updated.</span>
+      <button type="button" onclick="document.getElementById('alarm-feedback-banner').style.display='none'" style="background:none;border:none;font-size:18px;cursor:pointer;color:inherit;">&times;</button>
+    </div>
+
     <!-- Stats Strip -->
     <div class="stats-strip">
       <div class="stat-box">
         <div class="stat-icon-wrap" style="background: #e0f2f1; color: #0d7377;">📈</div>
         <div>
           <div style="font-size: 12px; color: #64748b; font-weight: 600;">WEEKLY COMPLIANCE</div>
-          <div style="font-size: 20px; font-weight: 800; color: #0d7377;">96% Adherence</div>
-          <div style="font-size: 12px; color: #22c55e;">🔥 6-Day Consecutive Streak</div>
+          <div style="font-size: 20px; font-weight: 800; color: #0d7377;" id="weekly-adherence-val">0% Adherence</div>
+          <div style="font-size: 12px; color: #22c55e;" id="weekly-streak-val">Add medicines to start tracking</div>
         </div>
       </div>
       <div class="stat-box">
@@ -629,6 +764,66 @@
         </div>
       </div>
     </div>
+
+    <!-- Telegram Bot Connect Card (1-Click Pairing) -->
+    <div id="telegram-connect-card" style="margin-bottom: 20px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border-radius: 14px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25); padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="background: rgba(255, 255, 255, 0.2); width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
+          ✈️
+        </div>
+        <div>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 800; color: #ffffff;">Connect Your Phone to MediSync Telegram Alerts</h3>
+          <p style="margin: 4px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.92);">
+            Receive instant medicine reminder messages on Telegram even when this website is closed.
+          </p>
+          <div style="margin-top: 6px; font-size: 12px; color: rgba(255, 255, 255, 0.88); display: flex; gap: 8px; flex-wrap: wrap;">
+            <span>1️⃣ Click Open Bot</span>
+            <span>➔</span>
+            <span>2️⃣ Tap <strong>Start</strong> in Telegram</span>
+            <span>➔</span>
+            <span>3️⃣ Automatic reminders active!</span>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="https://t.me/carebridge_medicinealert_bot" target="_blank" rel="noopener noreferrer" style="background: #ffffff; color: #0284c7; font-weight: 800; font-size: 13px; padding: 10px 16px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+          <span>📲</span> Open @carebridge_medicinealert_bot
+        </a>
+        <button type="button" onclick="sendTestTelegramAlert()" style="background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.45); font-weight: 700; font-size: 13px; padding: 10px 14px; border-radius: 10px; cursor: pointer;">
+          ⚡ Send Test Alert
+        </button>
+      </div>
+    </div>
+    <script>
+      async function sendTestTelegramAlert() {
+        try {
+          if (typeof showAlarmFeedback === 'function') {
+            showAlarmFeedback('⏳ Sending test Telegram medicine alert...', 'info');
+          }
+          const med = (typeof MEDICINES !== 'undefined' && MEDICINES.length > 0) ? MEDICINES[0] : { name: 'Sample Medicine', dose: '1 Tablet' };
+          const url = (typeof getCareNestApiUrl === 'function') ? getCareNestApiUrl('/api/telegram/test') : '/api/telegram/test';
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ medName: med.name, dose: med.dose })
+          });
+          const data = await res.json();
+          if (data.success) {
+            if (typeof showAlarmFeedback === 'function') {
+              showAlarmFeedback('✅ Test Telegram alert sent to ' + (data.delivered ? data.delivered.length : 1) + ' connected phone(s)!', 'success');
+            }
+          } else {
+            if (typeof showAlarmFeedback === 'function') {
+              showAlarmFeedback('⚠️ Telegram alert error: ' + (data.error || 'Could not send'), 'warning');
+            }
+          }
+        } catch (err) {
+          if (typeof showAlarmFeedback === 'function') {
+            showAlarmFeedback('⚠️ Could not reach Telegram backend: ' + err.message, 'warning');
+          }
+        }
+      }
+    </script>
 
     <!-- Dayparts Schedule Section -->
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
@@ -698,7 +893,7 @@
   <div class="alarm-modal-backdrop" id="alarmModal">
     <div class="alarm-box">
       <div class="alarm-bell-icon">🔔</div>
-      <span style="background: #fee2e2; color: #dc2626; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em;">
+      <span id="alarm-modal-badge" style="background: #fee2e2; color: #dc2626; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em;">
         🚨 MEDICATION ALARM RINGING
       </span>
 
@@ -706,7 +901,7 @@
       <div style="margin: 8px auto;">
         <div class="alarm-tablet-img-display" id="alarm-tablet-photo-wrap" onclick="openPhotoLightbox(activeAlarmMed)" title="Click to enlarge photo">
           <img id="alarm-tablet-img" src="" alt="Tablet Photo">
-          <div class="alarm-zoom-hint">🔍 Tap to Zoom</div>
+          <div class="alarm-zoom-hint" id="alarm-zoom-hint">🔍 Tap to Zoom</div>
         </div>
         <div id="alarm-photo-badge" class="alarm-photo-badge custom">📸 Your Uploaded Tablet Photo</div>
       </div>
@@ -715,18 +910,26 @@
       <div id="alarm-med-dosage" style="font-size: 16px; font-weight: 700; color: #0d7377;">500mg Tablet</div>
       
       <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin: 16px 0; font-size: 13px; color: #475569;">
-        🕒 <strong>Scheduled Time:</strong> <span id="alarm-med-time">08:30 AM</span><br>
-        🍽️ <strong>Instruction:</strong> <span id="alarm-med-instruction">Take with a glass of water after breakfast</span>
+        🕒 <strong id="alarm-time-label">Scheduled Time:</strong> <span id="alarm-med-time">08:30 AM</span><br>
+        🍽️ <strong id="alarm-instruction-label">Instruction:</strong> <span id="alarm-med-instruction">Take with a glass of water after breakfast</span>
+        <div id="alarm-med-te-note" style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #0d7377; font-weight: 700; font-size: 12.5px;"></div>
       </div>
 
-      <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
-        <button class="btn btn-secondary" onclick="snoozeAlarm()" style="padding: 12px 20px; font-weight: 700;">
+      <div style="margin-bottom: 12px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-alarm-speak-te" onclick="window.CareNestAlarm.speakAlarmMessage(activeAlarmMed, 'te')" style="background: #ecfeff; border-color: #a5f3fc; color: #0e7490; font-weight: 700;">
+          🔊 తెలుగులో సూచన వినండి (Speak Telugu)
+        </button>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center; margin-top: 14px;">
+        <button class="btn btn-secondary" id="btn-alarm-snooze" onclick="snoozeAlarm()" style="padding: 12px 20px; font-weight: 700;">
           ⏰ Snooze 5 Mins
         </button>
-        <button class="btn btn-success" onclick="takeAlarmMedicine()" style="padding: 12px 28px; font-weight: 800; font-size: 15px; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);">
+        <button class="btn btn-success" id="btn-alarm-take" onclick="takeAlarmMedicine()" style="padding: 12px 28px; font-weight: 800; font-size: 15px; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);">
           ✓ Take Medicine Now
         </button>
       </div>
+      <button type="button" class="btn-dismiss-alarm" id="btn-alarm-dismiss" onclick="dismissAlarm()">✕ Dismiss Alarm</button>
     </div>
   </div>
 
@@ -736,7 +939,7 @@
   <div class="add-modal-backdrop" id="addMedicineModal">
     <div class="add-modal-card">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0;">
-        <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a;">+ Add Medicine Reminder</h2>
+        <h2 id="med-modal-title" style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a;">+ Add Medicine Reminder</h2>
         <button onclick="closeAddMedicineModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #94a3b8;">&times;</button>
       </div>
 
@@ -754,7 +957,7 @@
           </div>
           <div>
             <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">Time of Day *</label>
-            <input type="time" id="new-med-time" class="form-control" value="08:30" required>
+            <input type="time" id="new-med-time" class="form-control" value="08:30" onchange="autoSelectSlotFromTime(this.value)" oninput="autoSelectSlotFromTime(this.value)" required>
           </div>
         </div>
 
@@ -836,8 +1039,8 @@
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeAddMedicineModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary" style="padding: 10px 24px;">Save & Set Alarm</button>
+          <button type="button" class="btn btn-secondary" id="med-modal-cancel-btn" onclick="closeAddMedicineModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="med-modal-submit-btn" style="padding: 10px 24px;">Save &amp; Set Alarm</button>
         </div>
       </form>
     </div>
@@ -870,35 +1073,14 @@
   </div>
 
   <script>
-    // High-resolution SVG data-URI presets for realistic tablet photos
-    const TABLET_PHOTOS = {
-      'pill-white-round': "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23f8fafc' stroke='%2394a3b8' stroke-width='4'/><line x1='50' y1='12' x2='50' y2='88' stroke='%23cbd5e1' stroke-width='4'/><circle cx='50' cy='50' r='28' fill='%23ffffff'/></svg>",
-      'capsule-blue-white': "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='25' y='14' width='50' height='72' rx='25' fill='%230284c7'/><path d='M25 50h50v36a25 25 0 0 1-50 0Z' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='3'/><rect x='25' y='14' width='50' height='72' rx='25' fill='none' stroke='%230369a1' stroke-width='3'/></svg>",
-      'pill-yellow-oval': "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><ellipse cx='50' cy='50' rx='44' ry='28' fill='%23fef08a' stroke='%23eab308' stroke-width='4'/><line x1='50' y1='24' x2='50' y2='76' stroke='%23ca8a04' stroke-width='3'/></svg>",
-      'pill-red-round': "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23ef4444' stroke='%23b91c1c' stroke-width='4'/><circle cx='50' cy='50' r='24' fill='%23dc2626'/></svg>",
-      'capsule-green': "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='25' y='14' width='50' height='72' rx='25' fill='%2322c55e'/><path d='M25 50h50v36a25 25 0 0 1-50 0Z' fill='%2315803d'/><rect x='25' y='14' width='50' height='72' rx='25' fill='none' stroke='%23166534' stroke-width='3'/></svg>"
-    };
+    const TABLET_PHOTOS = window.CareNestAlarm.TABLET_PHOTOS;
 
     function getMedPhotoSrc(med) {
-      if (!med) return TABLET_PHOTOS['pill-white-round'];
-      let p = med.photo || med.photoUrl;
-      if (!p || typeof p !== 'string' || p.trim() === '' || p === 'null' || p === 'undefined') {
-        const n = (med.name || '').toLowerCase();
-        if (n.includes('panto') || n.includes('acid') || n.includes('yellow')) return TABLET_PHOTOS['pill-yellow-oval'];
-        if (n.includes('clopid') || n.includes('heart') || n.includes('red')) return TABLET_PHOTOS['pill-red-round'];
-        if (n.includes('vitamin') || n.includes('beco') || n.includes('multi') || n.includes('cap')) return TABLET_PHOTOS['capsule-blue-white'];
-        if (n.includes('anti') || n.includes('green') || n.includes('insulin')) return TABLET_PHOTOS['capsule-green'];
-        return TABLET_PHOTOS['pill-white-round'];
-      }
-      // Clean any legacy unescaped double quotes that break HTML image tag attributes
-      if (p.startsWith('data:image/svg+xml') && p.includes('"')) {
-        p = p.replace(/"/g, "'");
-      }
-      return p;
+      return window.CareNestAlarm.getMedPhotoSrc(med);
     }
 
-    // Medication Database with Prescribed Times & Tablet Photos
-    let MEDICINES = [
+    // Medication Database with Prescribed Times & Tablet Photos (seeded only for demo account)
+    const DEFAULT_DEMO_MEDICINES = [
       {
         id: 1,
         name: 'Pantoprazole',
@@ -966,62 +1148,232 @@
         status: 'pending'
       }
     ];
+    let MEDICINES = (typeof isDemoMediSyncUser === 'function' && isDemoMediSyncUser()) ? [...DEFAULT_DEMO_MEDICINES] : [];
 
     let selectedPresetKey = 'pill-white-round';
     let uploadedCustomPhotoData = null;
-    let audioContext = null;
-    let alarmInterval = null;
     let activeAlarmMed = null;
+    let editingMedId = null;
     let countdownTimer = null;
+    let feedbackHideTimer = null;
 
-    // Synthesized Two-Tone Medical Alarm Chime using Web Audio API
+    function formatTimeFor24hInput(timeStr) {
+      const mins = window.CareNestAlarm.parseMedTimeToMinutes(timeStr);
+      if (mins === null) return '08:30';
+      const h = String(Math.floor(mins / 60) % 24).padStart(2, '0');
+      const m = String(mins % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    function formatTimeTo12h(timeVal) {
+      if (!timeVal || !timeVal.includes(':')) return timeVal || '08:30 AM';
+      const [h, m] = timeVal.split(':');
+      const hour = parseInt(h, 10);
+      if (isNaN(hour)) return timeVal;
+      const ampm = hour >= 12 ? 'PM' : 'AM';
+      const h12 = hour % 12 || 12;
+      return `${String(h12).padStart(2, '0')}:${m} ${ampm}`;
+    }
+
     function playAlarmChime() {
-      try {
-        if (!audioContext) {
-          audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioContext.state === 'suspended') {
-          audioContext.resume();
-        }
+      window.CareNestAlarm.playAlarmChime();
+    }
 
-        const now = audioContext.currentTime;
-        // Tone 1
-        const osc1 = audioContext.createOscillator();
-        const gain1 = audioContext.createGain();
-        osc1.type = 'sine';
-        osc1.frequency.setValueAtTime(880, now); // A5
-        osc1.frequency.setValueAtTime(1174.66, now + 0.15); // D6
-        gain1.gain.setValueAtTime(0.3, now);
-        gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
-        osc1.connect(gain1);
-        gain1.connect(audioContext.destination);
-        osc1.start(now);
-        osc1.stop(now + 0.45);
+    function showAlarmFeedback(message, variant = 'success') {
+      const banner = document.getElementById('alarm-feedback-banner');
+      const textEl = document.getElementById('alarm-feedback-text');
+      if (!banner || !textEl) return;
 
-        // Tone 2
-        const osc2 = audioContext.createOscillator();
-        const gain2 = audioContext.createGain();
-        osc2.type = 'triangle';
-        osc2.frequency.setValueAtTime(1760, now + 0.18);
-        gain2.gain.setValueAtTime(0.2, now + 0.18);
-        gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-        osc2.connect(gain2);
-        gain2.connect(audioContext.destination);
-        osc2.start(now + 0.18);
-        osc2.stop(now + 0.48);
-      } catch (err) {
-        console.log("Audio alert fallback", err);
+      textEl.textContent = message;
+      if (variant === 'snooze') {
+        banner.style.background = '#fffbeb';
+        banner.style.borderColor = '#fcd34d';
+        banner.style.color = '#92400e';
+      } else {
+        banner.style.background = '#ecfdf5';
+        banner.style.borderColor = '#86efac';
+        banner.style.color = '#166534';
+      }
+      banner.style.display = 'flex';
+
+      if (feedbackHideTimer) clearTimeout(feedbackHideTimer);
+      feedbackHideTimer = setTimeout(() => {
+        banner.style.display = 'none';
+      }, 7000);
+    }
+
+    function handleEnableAlarmAudioClick() {
+      window.CareNestAlarm.unlockAudio(true, true);
+      updateLiveAlarmBar();
+      showAlarmFeedback('🔊 Alarm chime & browser alerts are enabled!', 'success');
+    }
+
+    function updateLiveAlarmBar() {
+      const clockEl = document.getElementById('live-alarm-clock');
+      if (clockEl) {
+        clockEl.textContent = '🕒 ' + window.CareNestAlarm.formatClockTime(new Date());
+      }
+
+      const snoozePill = document.getElementById('snooze-status-pill');
+      if (snoozePill) {
+        const snoozes = window.CareNestAlarm.readSnoozes();
+        if (snoozes.length > 0) {
+          const nextSnooze = snoozes.slice().sort((a, b) => a.triggerAtMs - b.triggerAtMs)[0];
+          const secsLeft = Math.max(0, Math.ceil((nextSnooze.triggerAtMs - Date.now()) / 1000));
+          const mins = Math.floor(secsLeft / 60);
+          const secs = String(secsLeft % 60).padStart(2, '0');
+          snoozePill.style.display = 'inline-flex';
+          snoozePill.textContent = `⏰ Snoozed (${nextSnooze.medName}): ${mins}:${secs}`;
+        } else {
+          snoozePill.style.display = 'none';
+        }
+      }
+      updateNextScheduledDoseCard();
+    }
+
+    function updateAlarmStatusButton(status) {
+      const audioBtn = document.getElementById('btn-enable-alarm-audio');
+      if (!audioBtn || !status) return;
+      const isTe = window.CareNestAlarm.getActiveLanguage() === 'te';
+      if (status.audioReady) {
+        audioBtn.classList.add('ready');
+        if (isTe) {
+          audioBtn.textContent = status.notificationPerm === 'granted'
+            ? '🔊 అలారం శబ్దం & నోటిఫికేషన్లు సిద్ధం'
+            : '🔊 అలారం శబ్దం సిద్ధంగా ఉంది';
+        } else {
+          audioBtn.textContent = status.notificationPerm === 'granted'
+            ? '🔊 Sound & Desktop Alerts Ready'
+            : '🔊 Alarm Sound Ready';
+        }
+      } else {
+        audioBtn.classList.remove('ready');
+        audioBtn.textContent = isTe
+          ? '🔔 అలారం శబ్దం & అలర్ట్‌లను ఆన్ చేయండి'
+          : '🔔 Enable Alarm Sound & Alerts';
       }
     }
 
+    function getSortedPendingUpcomingDoses() {
+      const now = new Date();
+      const curMins = now.getHours() * 60 + now.getMinutes();
+
+      const pendingWithTime = MEDICINES
+        .filter(m => String(m.status || 'pending').trim().toLowerCase() === 'pending')
+        .map(m => ({ med: m, mins: window.CareNestAlarm.parseMedTimeToMinutes(m.time) }))
+        .filter(item => item.mins !== null);
+
+      pendingWithTime.forEach(item => {
+        item.isTomorrow = item.mins < curMins;
+        item.delta = item.isTomorrow ? (1440 - curMins + item.mins) : (item.mins - curMins);
+      });
+      pendingWithTime.sort((a, b) => a.delta - b.delta || String(a.med.name).localeCompare(String(b.med.name)));
+      return pendingWithTime;
+    }
+
+    function updateNextScheduledDoseCard() {
+      const titleEl = document.getElementById('next-med-title');
+      const timingEl = document.getElementById('next-med-timing');
+      if (!titleEl || !timingEl) return null;
+      const isTe = window.CareNestAlarm.getActiveLanguage() === 'te';
+
+      const pendingWithTime = getSortedPendingUpcomingDoses();
+      const takenCount = MEDICINES.filter(m => String(m.status || '').trim().toLowerCase() === 'taken').length;
+
+      if (pendingWithTime.length === 0) {
+        if (isTe) {
+          titleEl.textContent = MEDICINES.length === 0 ? 'మందులు లేవు' : 'అన్ని మోతాదులు పూర్తయ్యాయి ✓';
+          timingEl.textContent = MEDICINES.length === 0
+            ? 'మొదలుపెట్టడానికి మందును జోడించండి'
+            : `${takenCount} / ${MEDICINES.length} మందులు తీసుకున్నారు • ఈరోజు మిగిలినవి లేవు`;
+        } else {
+          titleEl.textContent = MEDICINES.length === 0 ? 'No Medicines' : 'All Doses Completed ✓';
+          timingEl.textContent = MEDICINES.length === 0
+            ? 'Add a medicine reminder to begin'
+            : `${takenCount} / ${MEDICINES.length} Taken • No pending doses left today`;
+        }
+        return null;
+      }
+
+      const next = pendingWithTime[0];
+      let relLabel = '';
+      if (next.delta === 0) {
+        relLabel = isTe ? 'ఇప్పుడే సమయం' : 'Due Now';
+      } else if (next.delta < 60) {
+        relLabel = isTe ? `${next.delta} నిమిషాల్లో` : `in ${next.delta} min${next.delta === 1 ? '' : 's'}`;
+      } else {
+        const hrs = Math.floor(next.delta / 60);
+        const remMins = next.delta % 60;
+        if (isTe) {
+          relLabel = remMins > 0 ? `${hrs} గం. ${remMins} ని.లో` : `${hrs} గంటల్లో`;
+        } else {
+          relLabel = remMins > 0 ? `in ${hrs}h ${remMins}m` : `in ${hrs}h`;
+        }
+      }
+
+      const rawDose = next.med.dose || '1 Tablet';
+      const rawMeal = next.med.meal || next.med.foodRelation || next.med.relation || 'After Food';
+      const doseText = isTe ? window.CareNestAlarm.formatDoseTelugu(rawDose) : rawDose;
+      const mealText = isTe ? window.CareNestAlarm.formatMealTelugu(rawMeal) : rawMeal;
+      const takenPrefix = takenCount > 0
+        ? (isTe ? `✓ ${takenCount} తీసుకున్నారు • తదుపరి: ` : `✓ ${takenCount} Taken • Next: `)
+        : '';
+      titleEl.textContent = `${next.med.name} ${doseText}`;
+      timingEl.textContent = isTe
+        ? `${takenPrefix}${next.isTomorrow ? 'రేపు' : 'ఈరోజు'} ${next.med.time} కి (${relLabel}) • ${mealText}`
+        : `${takenPrefix}${next.isTomorrow ? 'Tomorrow' : 'Today'} at ${next.med.time} (${relLabel}) • ${mealText}`;
+      return next;
+    }
+
+    function autoSelectSlotFromTime(timeVal) {
+      if (!timeVal || !timeVal.includes(':')) return;
+      const hour = parseInt(timeVal.split(':')[0], 10);
+      const slotEl = document.getElementById('new-med-slot');
+      if (!slotEl || isNaN(hour)) return;
+
+      if (hour >= 6 && hour < 12) slotEl.value = 'morning';
+      else if (hour >= 12 && hour < 17) slotEl.value = 'afternoon';
+      else if (hour >= 17 && hour < 21) slotEl.value = 'evening';
+      else slotEl.value = 'night';
+    }
+
+    function getMedDedupeKey(m) {
+      return (
+        String((m && m.name) || '').trim().toLowerCase().replace(/\s+/g, ' ') + '|' +
+        String((m && m.slot) || '').trim().toLowerCase() + '|' +
+        String((m && m.time) || '').trim().toUpperCase().replace(/\s+/g, ' ')
+      );
+    }
+
+    function dedupeMedicinesList(list) {
+      const map = new Map();
+      (Array.isArray(list) ? list : []).forEach(m => {
+        if (!m || !m.name) return;
+        map.set(getMedDedupeKey(m), m);
+      });
+      return Array.from(map.values());
+    }
+
     function renderSchedules() {
+      MEDICINES = dedupeMedicinesList(MEDICINES);
+      const isTe = window.CareNestAlarm.getActiveLanguage() === 'te';
       const slots = ['morning', 'afternoon', 'evening', 'night'];
       slots.forEach(slot => {
         const listEl = document.getElementById(`slot-${slot}-list`);
-        const meds = MEDICINES.filter(m => m.slot === slot);
+        const meds = MEDICINES
+          .filter(m => m.slot === slot)
+          .slice()
+          .sort((a, b) => {
+            const ma = window.CareNestAlarm.parseMedTimeToMinutes(a.time);
+            const mb = window.CareNestAlarm.parseMedTimeToMinutes(b.time);
+            if (ma === null && mb === null) return 0;
+            if (ma === null) return 1;
+            if (mb === null) return -1;
+            return ma - mb;
+          });
 
         if (meds.length === 0) {
-          listEl.innerHTML = `<div style="padding: 20px 24px; color: #94a3b8; font-size: 13px;">No prescriptions scheduled for this window.</div>`;
+          listEl.innerHTML = `<div style="padding: 20px 24px; color: #94a3b8; font-size: 13px;">${isTe ? 'ఈ సమయంలో ఎటువంటి మందులు షెడ్యూల్ చేయబడలేదు.' : 'No prescriptions scheduled for this window.'}</div>`;
           return;
         }
 
@@ -1029,44 +1381,52 @@
           const photoSrc = getMedPhotoSrc(m);
           const isCustom = m.isCustomPhoto || (photoSrc && (photoSrc.startsWith('data:image/jpeg') || photoSrc.startsWith('data:image/png') || photoSrc.startsWith('data:image/webp')));
           const safeName = (m.name || 'Medicine').replace(/"/g, '&quot;');
+          const doseDisplay = isTe ? window.CareNestAlarm.formatDoseTelugu(m.dose) : m.dose;
+          const mealDisplay = isTe ? window.CareNestAlarm.formatMealTelugu(m.meal) : m.meal;
           return `
           <div class="med-item-card ${m.status === 'taken' ? 'taken' : ''}" id="med-card-${m.id}">
             <div class="med-left-group">
-              <div class="tablet-photo-frame" title="Click to view large photo" style="cursor: pointer; position: relative;" onclick='openPhotoLightbox(MEDICINES.find(x => x.id === ${m.id}))'>
+              <div class="tablet-photo-frame" title="${isTe ? 'పెద్ద ఫోటో చూడటానికి క్లిక్ చేయండి' : 'Click to view large photo'}" style="cursor: pointer; position: relative;" onclick='openPhotoLightbox(MEDICINES.find(x => x.id === ${m.id}))'>
                 <img src="${photoSrc}" alt="${safeName} Tablet">
                 ${isCustom ? `<span style="position: absolute; bottom: 2px; right: 2px; font-size: 10px; background: rgba(16, 185, 129, 0.9); color: white; border-radius: 6px; padding: 1px 3px; line-height: 1;" title="Your Uploaded Photo">📸</span>` : ''}
               </div>
               <div class="med-details">
                 <h3>
                   <span>${m.name}</span>
-                  <span class="med-dosage-tag">${m.dose}</span>
-                  ${isCustom ? `<span class="custom-pill-tag">📸 Custom Photo</span>` : ''}
+                  <span class="med-dosage-tag">${doseDisplay}</span>
+                  ${isCustom ? `<span class="custom-pill-tag">${isTe ? '📸 కస్టమ్ ఫోటో' : '📸 Custom Photo'}</span>` : ''}
                 </h3>
                 <div class="med-meta-line">
                   <span>🕒 <strong>${m.time}</strong></span>
-                  <span class="meal-badge">🍽️ ${m.meal}</span>
+                  <span class="meal-badge">🍽️ ${mealDisplay}</span>
                   <span>• ${m.notes}</span>
                 </div>
               </div>
             </div>
 
             <div class="med-actions">
-              <button class="btn btn-secondary btn-sm" onclick="triggerAlarmNow(MEDICINES.find(x => x.id === ${m.id}))" title="Trigger Alarm for this medicine">
-                🔔 Test Alarm
+              <button class="btn btn-secondary btn-sm" onclick="triggerAlarmNow(MEDICINES.find(x => x.id === ${m.id}))" title="${isTe ? 'ఈ మందు కోసం అలారం పరీక్షించండి' : 'Trigger Alarm for this medicine'}">
+                🔔 ${isTe ? 'అలారం టెస్ట్' : 'Test Alarm'}
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="openEditMedicineModal(${m.id})" title="${isTe ? 'మందు వివరాలు & సమయం మార్చండి' : 'Edit medicine and time'}" style="border-color: #cbd5e1; color: #0f172a;">
+                ✏️ ${isTe ? 'మార్చండి' : 'Edit'}
               </button>
               <button class="btn btn-secondary btn-sm" onclick="deleteMedicine(${m.id})" title="Delete reminder for ${m.name.replace(/"/g, '&quot;')}" style="color: #dc2626; border-color: #fecaca; background: #fff5f5;">
-                🗑️ Delete
+                🗑️ ${isTe ? 'తొలగించు' : 'Delete'}
               </button>
               ${m.status === 'taken' ? `
                 <span style="color: #16a34a; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; margin-left: 8px;">
-                  ✓ Taken
+                  ✓ ${isTe ? 'తీసుకున్నారు' : 'Taken'}
                 </span>
-                <button class="btn btn-secondary btn-sm" onclick="toggleTake(${m.id}, 'pending')">Undo</button>
+                <button class="btn btn-secondary btn-sm" onclick="toggleTake(${m.id}, 'pending')">${isTe ? 'రద్దు చేయి' : 'Undo'}</button>
+              ` : m.status === 'skipped' ? `
+                <span style="color: #94a3b8; font-weight: 700; font-size: 13px; margin-left: 8px;">${isTe ? 'వదిలేశారు' : 'Skipped'}</span>
+                <button class="btn btn-secondary btn-sm" onclick="toggleTake(${m.id}, 'pending')">${isTe ? 'రద్దు చేయి' : 'Undo'}</button>
               ` : `
                 <button class="btn-take-dose" onclick="toggleTake(${m.id}, 'taken')">
-                  ✓ Take Dose
+                  ✓ ${isTe ? 'మందు తీసుకోండి' : 'Take Dose'}
                 </button>
-                <button class="btn-skip-dose" onclick="toggleTake(${m.id}, 'skipped')">Skip</button>
+                <button class="btn-skip-dose" onclick="toggleTake(${m.id}, 'skipped')">${isTe ? 'వదిలేయండి' : 'Skip'}</button>
               `}
             </div>
           </div>
@@ -1074,19 +1434,45 @@
         }).join('');
       });
 
-      document.getElementById('active-med-counter').innerText = `${MEDICINES.length} Prescriptions`;
+      document.getElementById('active-med-counter').innerText = isTe
+        ? `${MEDICINES.length} మందులు`
+        : `${MEDICINES.length} Prescriptions`;
+      const adhEl = document.getElementById('weekly-adherence-val');
+      const streakEl = document.getElementById('weekly-streak-val');
+      if (adhEl && streakEl) {
+        const takenN = MEDICINES.filter(m => String(m.status || '').trim().toLowerCase() === 'taken').length;
+        if (MEDICINES.length === 0) {
+          adhEl.textContent = isTe ? '0% అనుసరణ' : '0% Adherence';
+          streakEl.textContent = isTe ? 'ట్రాకింగ్ కోసం మందులను జోడించండి' : 'Add medicines to start tracking';
+        } else {
+          const pct = Math.round((takenN / MEDICINES.length) * 100);
+          adhEl.textContent = isTe ? `${pct}% నేటి అనుసరణ` : `${pct}% Adherence Today`;
+          streakEl.textContent = isTe
+            ? `✓ ${MEDICINES.length} లో ${takenN} మోతాదులు తీసుకున్నారు`
+            : `✓ ${takenN} of ${MEDICINES.length} Doses Taken`;
+        }
+      }
+      updateNextScheduledDoseCard();
+      if (typeof window.applyCareNestTranslations === 'function') {
+        window.applyCareNestTranslations();
+      }
     }
 
+    let lastLocalMutationAt = 0;
+
     function deleteMedicine(id) {
-      const med = MEDICINES.find(m => m.id === id);
+      const med = MEDICINES.find(m => String(m.id) === String(id));
       if (!med) return;
       if (confirm(`Are you sure you want to delete the reminder for "${med.name}" (${med.dose})?`)) {
-        if (activeAlarmMed && activeAlarmMed.id === id) {
+        lastLocalMutationAt = Date.now();
+        if (activeAlarmMed && String(activeAlarmMed.id) === String(id)) {
           stopAlarm();
         }
-        MEDICINES = MEDICINES.filter(m => m.id !== id);
+        window.CareNestAlarm.removeSnoozeForMed(id);
+        MEDICINES = MEDICINES.filter(m => String(m.id) !== String(id));
         try {
           localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES));
+          if (typeof getMediSyncUserEmail === 'function' && getMediSyncUserEmail()) localStorage.setItem('carenest_reminders_owner', getMediSyncUserEmail());
         } catch (e) {
           console.warn('LocalStorage save error:', e);
         }
@@ -1096,19 +1482,52 @@
     }
 
     function toggleTake(id, status) {
-      const med = MEDICINES.find(m => m.id === id);
+      const med = MEDICINES.find(m => String(m.id) === String(id));
       if (med) {
+        lastLocalMutationAt = Date.now();
         med.status = status;
+        if (status === 'pending') {
+          window.CareNestAlarm.clearTriggeredForMed(med);
+        } else {
+          window.CareNestAlarm.removeSnoozeForMed(id);
+        }
         try {
           localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES));
+          if (typeof getMediSyncUserEmail === 'function' && getMediSyncUserEmail()) localStorage.setItem('carenest_reminders_owner', getMediSyncUserEmail());
         } catch (e) {}
         renderSchedules();
+        const nextDose = updateNextScheduledDoseCard();
+        const isTe = window.CareNestAlarm.getActiveLanguage() === 'te';
+        if (status === 'taken') {
+          if (nextDose) {
+            showAlarmFeedback(
+              isTe
+                ? `✅ "${med.name}" తీసుకున్నారు! తదుపరి మోతాదు: ${nextDose.med.name} (${nextDose.med.time})`
+                : `✅ Taken "${med.name}"! Next Scheduled Dose: ${nextDose.med.name} at ${nextDose.med.time}`,
+              'success'
+            );
+          } else {
+            showAlarmFeedback(
+              isTe ? `✅ "${med.name}" తీసుకున్నారు! నేటి అన్ని మోతాదులు పూర్తయ్యాయి.` : `✅ Taken "${med.name}"! All doses completed for today.`,
+              'success'
+            );
+          }
+        }
         
-        // Sync dose status to backend cloud immediately
+        // Sync dose status to backend cloud immediately (with upsert fallback if ID wasn't in DB yet)
         fetch(getCareNestApiUrl(`/api/reminders/${id}`), {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ status })
+        }).then(r => {
+          if (r.status === 404) {
+            return fetch(getCareNestApiUrl('/api/reminders'), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(med)
+            });
+          }
+          return r;
         }).catch(err => console.log('Offline status update:', err));
       }
     }
@@ -1116,12 +1535,30 @@
     // --- ALARM SYSTEM WITH TABLET PHOTO & SOUND ---
     function triggerAlarmNow(med) {
       if (!med) med = MEDICINES[0];
+      if (!med) return;
+
       activeAlarmMed = med;
+      window.CareNestAlarm.setModalActive(true);
+
+      const isTe = window.CareNestAlarm.getActiveLanguage() === 'te';
+      const teDose = window.CareNestAlarm.formatDoseTelugu(med.dose);
+      const teMeal = window.CareNestAlarm.formatMealTelugu(med.meal);
+
+      document.getElementById('alarm-modal-badge').innerText = isTe
+        ? '🚨 మందుల అలారం మోగుతోంది'
+        : '🚨 MEDICATION ALARM RINGING';
+      document.getElementById('alarm-zoom-hint').innerText = isTe ? '🔍 పెద్దదిగా చూడండి' : '🔍 Tap to Zoom';
+      document.getElementById('alarm-time-label').innerText = isTe ? 'నిర్ణీత సమయం:' : 'Scheduled Time:';
+      document.getElementById('alarm-instruction-label').innerText = isTe ? 'సూచన:' : 'Instruction:';
+      document.getElementById('btn-alarm-snooze').innerText = isTe ? '⏰ 5 నిమిషాలు స్నూజ్' : '⏰ Snooze 5 Mins';
+      document.getElementById('btn-alarm-take').innerText = isTe ? '✓ ఇప్పుడే మందు తీసుకోండి' : '✓ Take Medicine Now';
+      document.getElementById('btn-alarm-dismiss').innerText = isTe ? '✕ అలారం మూసివేయండి' : '✕ Dismiss Alarm';
 
       document.getElementById('alarm-med-name').innerText = med.name;
-      document.getElementById('alarm-med-dosage').innerText = med.dose;
+      document.getElementById('alarm-med-dosage').innerText = isTe ? teDose : med.dose;
       document.getElementById('alarm-med-time').innerText = med.time;
-      document.getElementById('alarm-med-instruction').innerText = med.meal;
+      document.getElementById('alarm-med-instruction').innerText = isTe ? teMeal : med.meal;
+      document.getElementById('alarm-med-te-note').innerText = `🗣️ తెలుగు సూచన: ${med.name} (${teDose}) — ${teMeal}`;
       
       const alarmImg = document.getElementById('alarm-tablet-img');
       alarmImg.src = getMedPhotoSrc(med);
@@ -1134,46 +1571,58 @@
       if (badgeEl) {
         if (isCustom) {
           badgeEl.className = 'alarm-photo-badge custom';
-          badgeEl.innerHTML = '📸 Your Uploaded Tablet Photo';
+          badgeEl.innerHTML = isTe ? '📸 మీరు అప్‌లోడ్ చేసిన టాబ్లెట్ ఫోటో' : '📸 Your Uploaded Tablet Photo';
         } else {
           badgeEl.className = 'alarm-photo-badge preset';
-          badgeEl.innerHTML = '🏷️ Prescribed Tablet Match';
+          badgeEl.innerHTML = isTe ? '🏷️ సూచించిన టాబ్లెట్ గుర్తు' : '🏷️ Prescribed Tablet Match';
         }
       }
 
       document.getElementById('alarmModal').style.display = 'flex';
 
-      // Ring chime immediately and loop every 1.4 seconds
-      playAlarmChime();
-      if (alarmInterval) clearInterval(alarmInterval);
-      alarmInterval = setInterval(playAlarmChime, 1400);
-
-      // Voice announcement using speech synthesis
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const speech = new SpeechSynthesisUtterance(`CareNest Alert: Time to take your medicine, ${med.name}, ${med.dose}, ${med.meal}`);
-        speech.rate = 0.95;
-        window.speechSynthesis.speak(speech);
-      }
+      // Ring chime immediately, speak announcement (in active language, including Telugu), send desktop alert, flash title, vibrate
+      window.CareNestAlarm.startChimeLoop();
+      window.CareNestAlarm.speakAlarmMessage(med, isTe ? 'te' : 'en');
+      window.CareNestAlarm.sendDesktopNotification(med);
+      window.CareNestAlarm.startTitleFlash(med);
+      window.CareNestAlarm.vibrateDevice();
     }
 
     function takeAlarmMedicine() {
-      if (activeAlarmMed) {
-        toggleTake(activeAlarmMed.id, 'taken');
+      const takenMed = activeAlarmMed;
+      if (takenMed) {
+        toggleTake(takenMed.id, 'taken');
       }
       stopAlarm();
-      alert(`✅ Confirmed! You logged ${activeAlarmMed.name} as taken. Your adherence streak is updated!`);
+      if (takenMed) {
+        showAlarmFeedback(`✅ Confirmed! Logged ${takenMed.name} as taken. Your adherence streak is updated!`, 'success');
+      }
     }
 
     function snoozeAlarm() {
+      const snoozedMed = activeAlarmMed;
+      let nextTimeStr = '';
+      if (snoozedMed) {
+        const nextMs = window.CareNestAlarm.scheduleSnooze(snoozedMed, 5);
+        nextTimeStr = window.CareNestAlarm.formatDateToTimeShort(new Date(nextMs));
+      }
       stopAlarm();
-      alert(`⏰ Alarm snoozed for 5 minutes.`);
+      if (snoozedMed) {
+        showAlarmFeedback(`⏰ Alarm snoozed for 5 minutes. "${snoozedMed.name}" will ring again at ${nextTimeStr}.`, 'snooze');
+      }
+    }
+
+    function dismissAlarm() {
+      stopAlarm();
     }
 
     function stopAlarm() {
-      if (alarmInterval) clearInterval(alarmInterval);
+      window.CareNestAlarm.stopChimeLoop();
+      window.CareNestAlarm.stopSpeech();
+      window.CareNestAlarm.stopTitleFlash();
       document.getElementById('alarmModal').style.display = 'none';
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      activeAlarmMed = null;
+      window.CareNestAlarm.setModalActive(false);
     }
 
     // Fullscreen Photo Lightbox View
@@ -1208,6 +1657,7 @@
 
     // Countdown Alarm
     function startCountdownAlarm(sec) {
+      window.CareNestAlarm.unlockAudio(true, false);
       let remaining = sec;
       const banner = document.getElementById('countdown-banner');
       const secEl = document.getElementById('countdown-seconds');
@@ -1231,21 +1681,174 @@
       document.getElementById('countdown-banner').style.display = 'none';
     }
 
-    // Voice Schedule
-    function speakCurrentSchedule() {
-      if ('speechSynthesis' in window) {
-        const text = "CareNest Daily Schedule: You have Metformin 500 milligrams and Clopidogrel scheduled in the morning, Multivitamin after lunch, and Insulin Glargine at bedtime.";
-        const utterance = new SpeechSynthesisUtterance(text);
-        window.speechSynthesis.speak(utterance);
+    // Live Voice Schedule (warm conversational sentences for natural Telugu & English voice playback)
+    function buildScheduleSpeechChunks(langOverride) {
+      const lang = (langOverride === 'te' || langOverride === 'en')
+        ? langOverride
+        : window.CareNestAlarm.getActiveLanguage();
+      const slots = ['morning', 'afternoon', 'evening', 'night'];
+      const slotLabelsEn = {
+        morning: 'Morning',
+        afternoon: 'Afternoon',
+        evening: 'Evening',
+        night: 'Night / Bedtime'
+      };
+
+      if (!Array.isArray(MEDICINES) || MEDICINES.length === 0) {
+        return [
+          lang === 'te'
+            ? 'నమస్కారం! ప్రస్తుతం మీ మందుల జాబితాలో ఎటువంటి మందులు లేవు.'
+            : 'MediSync Voice Timetable: There are currently no medicines scheduled in your reminders tab.'
+        ];
       }
+
+      const sortByTime = (a, b) => {
+        const ma = window.CareNestAlarm.parseMedTimeToMinutes(a.time);
+        const mb = window.CareNestAlarm.parseMedTimeToMinutes(b.time);
+        if (ma === null && mb === null) return 0;
+        if (ma === null) return 1;
+        if (mb === null) return -1;
+        return ma - mb;
+      };
+
+      const chunks = [];
+      if (lang === 'te') {
+        const countWords = window.CareNestAlarm.numberToTeluguWords
+          ? window.CareNestAlarm.numberToTeluguWords(MEDICINES.length)
+          : String(MEDICINES.length);
+        chunks.push(`నమస్కారం! ఇది మీ నేటి మందుల సమయ పట్టిక. ప్రస్తుతం మీ జాబితాలో ${countWords} మందులు ఉన్నాయి.`);
+        slots.forEach(slot => {
+          const slotMeds = MEDICINES.filter(m => m.slot === slot).slice().sort(sortByTime);
+          if (slotMeds.length === 0) return;
+          slotMeds.forEach(m => {
+            const spokenName = window.CareNestAlarm.formatSpokenMedNameTelugu
+              ? window.CareNestAlarm.formatSpokenMedNameTelugu(m.name)
+              : m.name;
+            const doseSpoken = window.CareNestAlarm.formatDoseTeluguSpeech
+              ? window.CareNestAlarm.formatDoseTeluguSpeech(m.dose)
+              : window.CareNestAlarm.formatDoseTelugu(m.dose);
+            const timeSpoken = window.CareNestAlarm.formatTimeTeluguSpeech
+              ? window.CareNestAlarm.formatTimeTeluguSpeech(m.time)
+              : window.CareNestAlarm.formatTimeTelugu(m.time);
+            const mealTe = window.CareNestAlarm.formatMealTelugu(m.meal);
+            const statusSuffix = m.status === 'taken'
+              ? ' ఇది ఇప్పటికే తీసుకున్నారు.'
+              : (m.status === 'skipped' ? ' ఇది వదిలేశారు.' : '');
+            chunks.push(`${timeSpoken}, ${spokenName}, ${doseSpoken} ను ${mealTe}.${statusSuffix}`);
+          });
+        });
+      } else {
+        chunks.push(`MediSync Daily Voice Timetable. You currently have ${MEDICINES.length} ${MEDICINES.length === 1 ? 'medicine' : 'medicines'} in your schedule.`);
+        slots.forEach(slot => {
+          const slotMeds = MEDICINES.filter(m => m.slot === slot).slice().sort(sortByTime);
+          if (slotMeds.length === 0) return;
+          slotMeds.forEach(m => {
+            const statusSuffix = m.status === 'taken'
+              ? ' (already taken)'
+              : (m.status === 'skipped' ? ' (skipped)' : '');
+            chunks.push(`${slotLabelsEn[slot]} at ${m.time}: ${m.name}, ${m.dose || '1 Tablet'}, ${m.meal || 'as prescribed'}${statusSuffix}.`);
+          });
+        });
+      }
+      return chunks;
     }
 
-    // Add Medicine Modal Controls
+    function buildScheduleSpeechText(langOverride) {
+      return buildScheduleSpeechChunks(langOverride).join(' ');
+    }
+
+    function speakCurrentSchedule(forceLang) {
+      const targetLang = (forceLang === 'te' || forceLang === 'en')
+        ? forceLang
+        : window.CareNestAlarm.getActiveLanguage();
+      const chunks = buildScheduleSpeechChunks(targetLang);
+      const text = chunks.join(' ');
+      window.CareNestAlarm.unlockAudio(true, false);
+      const record = window.CareNestAlarm.speakChunksSequentially
+        ? window.CareNestAlarm.speakChunksSequentially(chunks, targetLang)
+        : window.CareNestAlarm.speakText(text, targetLang);
+      window.__lastSpokenSchedule = record;
+      showAlarmFeedback(
+        targetLang === 'te'
+          ? `🗣️ తెలుగు వాయిస్ షెడ్యూల్: ${text}`
+          : `🔊 Speaking Timetable: ${text}`,
+        'success'
+      );
+      return record;
+    }
+
+    function selectTabletPresetKey(key) {
+      const targetKey = key || 'pill-white-round';
+      selectedPresetKey = targetKey;
+      document.querySelectorAll('.tablet-preset-option').forEach(el => {
+        if (el.getAttribute('data-img') === targetKey) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+    }
+
+    // Add & Edit Medicine Modal Controls
     function openAddMedicineModal() {
+      editingMedId = null;
+      const isTe = window.CareNestAlarm.getActiveLanguage() === 'te';
+      document.getElementById('med-modal-title').innerText = isTe ? '+ మందు రిమైండర్ జోడించండి' : '+ Add Medicine Reminder';
+      document.getElementById('med-modal-submit-btn').innerText = isTe ? 'సేవ్ చేసి అలారం పెట్టండి' : 'Save & Set Alarm';
+      document.getElementById('new-med-name').value = '';
+      document.getElementById('new-med-dose').value = '';
+      document.getElementById('new-med-time').value = '08:30';
+      document.getElementById('new-med-slot').value = 'morning';
+      document.getElementById('new-med-meal').value = 'After Food';
+      document.getElementById('new-med-notes').value = '';
+      clearCustomPhoto(true);
+      document.getElementById('addMedicineModal').style.display = 'flex';
+    }
+
+    function openEditMedicineModal(id) {
+      const med = MEDICINES.find(m => m.id === id);
+      if (!med) return;
+      editingMedId = id;
+      const isTe = window.CareNestAlarm.getActiveLanguage() === 'te';
+
+      document.getElementById('med-modal-title').innerText = isTe ? '✏️ మందు మరియు సమయం మార్చండి' : '✏️ Edit Medicine & Time';
+      document.getElementById('med-modal-submit-btn').innerText = isTe ? '💾 మార్పులను సేవ్ చేయండి' : '💾 Save Changes';
+      document.getElementById('new-med-name').value = med.name || '';
+      document.getElementById('new-med-dose').value = med.dose || '';
+      document.getElementById('new-med-time').value = formatTimeFor24hInput(med.time);
+      document.getElementById('new-med-slot').value = (med.slot || 'morning').toLowerCase();
+
+      const mealSel = document.getElementById('new-med-meal');
+      const medMealVal = med.meal || 'After Food';
+      let hasOption = Array.from(mealSel.options).some(o => o.value === medMealVal);
+      if (!hasOption) {
+        const opt = document.createElement('option');
+        opt.value = medMealVal;
+        opt.textContent = medMealVal;
+        mealSel.appendChild(opt);
+      }
+      mealSel.value = medMealVal;
+      document.getElementById('new-med-notes').value = med.notes || '';
+
+      const photoSrc = getMedPhotoSrc(med);
+      const isCustom = med.isCustomPhoto || (photoSrc && (photoSrc.startsWith('data:image/jpeg') || photoSrc.startsWith('data:image/png') || photoSrc.startsWith('data:image/webp') || photoSrc.startsWith('/uploads/')));
+      if (isCustom && photoSrc) {
+        uploadedCustomPhotoData = photoSrc;
+        document.getElementById('custom-photo-thumb').src = photoSrc;
+        document.getElementById('custom-photo-filename').innerText = isTe ? 'ప్రస్తుత ఫోటో' : 'Current tablet photo';
+        document.getElementById('custom-photo-preview-box').style.display = 'flex';
+        document.querySelectorAll('.tablet-preset-option').forEach(el => el.classList.remove('active'));
+      } else {
+        clearCustomPhoto(false);
+        const matchedKey = Object.keys(TABLET_PHOTOS).find(k => TABLET_PHOTOS[k] === photoSrc) || 'pill-white-round';
+        selectTabletPresetKey(matchedKey);
+      }
+
       document.getElementById('addMedicineModal').style.display = 'flex';
     }
 
     function closeAddMedicineModal() {
+      editingMedId = null;
       document.getElementById('addMedicineModal').style.display = 'none';
     }
 
@@ -1322,6 +1925,8 @@
 
     function handleSaveNewMedicine(e) {
       e.preventDefault();
+      window.CareNestAlarm.unlockAudio(true, false);
+
       const name = document.getElementById('new-med-name').value.trim();
       const dose = document.getElementById('new-med-dose').value.trim();
       const timeVal = document.getElementById('new-med-time').value;
@@ -1330,17 +1935,101 @@
       const notes = document.getElementById('new-med-notes').value.trim();
 
       // Format time (HH:MM to 12-hour AM/PM)
-      let timeFormatted = timeVal;
-      if (timeVal) {
-        const [h, m] = timeVal.split(':');
-        const hour = parseInt(h);
-        const ampm = hour >= 12 ? 'PM' : 'AM';
-        const h12 = hour % 12 || 12;
-        timeFormatted = `${String(h12).padStart(2, '0')}:${m} ${ampm}`;
-      }
-
+      const timeFormatted = formatTimeTo12h(timeVal);
       const isCustom = !!uploadedCustomPhotoData;
       const photoToUse = uploadedCustomPhotoData || TABLET_PHOTOS[selectedPresetKey] || TABLET_PHOTOS['pill-white-round'];
+      const isTe = window.CareNestAlarm.getActiveLanguage() === 'te';
+
+      if (editingMedId !== null) {
+        const targetId = editingMedId;
+        const idx = MEDICINES.findIndex(m => m.id === targetId);
+        if (idx !== -1) {
+          const prevMed = MEDICINES[idx];
+          window.CareNestAlarm.clearTriggeredForMed(prevMed);
+          window.CareNestAlarm.removeSnoozeForMed(targetId);
+
+          const updatedMed = {
+            ...prevMed,
+            name,
+            dose,
+            time: timeFormatted,
+            slot,
+            meal,
+            notes: notes || prevMed.notes || 'Prescribed medication',
+            photo: photoToUse,
+            isCustomPhoto: isCustom,
+            status: prevMed.time !== timeFormatted ? 'pending' : (prevMed.status || 'pending')
+          };
+          MEDICINES[idx] = updatedMed;
+          try { localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES)); if (typeof getMediSyncUserEmail === 'function' && getMediSyncUserEmail()) localStorage.setItem('carenest_reminders_owner', getMediSyncUserEmail()); } catch(err) {}
+          renderSchedules();
+          closeAddMedicineModal();
+          clearCustomPhoto(true);
+
+          fetch(getCareNestApiUrl(`/api/reminders/${targetId}`), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedMed)
+          })
+          .then(r => {
+            if (r.status === 404) {
+              return fetch(getCareNestApiUrl('/api/reminders'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(updatedMed)
+              });
+            }
+            return r;
+          })
+          .then(() => syncRemindersFromCloud(true))
+          .catch(err => console.log('Saved edit to local storage:', err));
+
+          showAlarmFeedback(
+            isTe
+              ? `✅ "${name}" మందు & సమయం (${timeFormatted}) విజయవంతంగా అప్‌డేట్ చేయబడింది!`
+              : `✅ Updated "${name}" (${dose}) • Scheduled for ${timeFormatted}!`,
+            'success'
+          );
+          window.CareNestAlarm.checkScheduledAlarms();
+          return;
+        }
+        editingMedId = null;
+      }
+
+      const dupKey = getMedDedupeKey({ name, slot, time: timeFormatted });
+      const existingDup = MEDICINES.find(m => getMedDedupeKey(m) === dupKey);
+      if (existingDup) {
+        const updatedDup = {
+          ...existingDup,
+          name,
+          dose,
+          time: timeFormatted,
+          slot,
+          meal,
+          notes: notes || existingDup.notes || 'Prescribed medication',
+          photo: photoToUse,
+          isCustomPhoto: isCustom
+        };
+        const dupIdx = MEDICINES.findIndex(m => m.id === existingDup.id);
+        if (dupIdx !== -1) MEDICINES[dupIdx] = updatedDup;
+        try { localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES)); if (typeof getMediSyncUserEmail === 'function' && getMediSyncUserEmail()) localStorage.setItem('carenest_reminders_owner', getMediSyncUserEmail()); } catch(e) {}
+        renderSchedules();
+        closeAddMedicineModal();
+        clearCustomPhoto(true);
+        fetch(getCareNestApiUrl(`/api/reminders/${existingDup.id}`), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updatedDup)
+        }).then(() => syncRemindersFromCloud(true)).catch(() => {});
+        showAlarmFeedback(
+          isTe
+            ? `✅ "${name}" రిమైండర్ (${timeFormatted}) ఇప్పటికే ఉంది — అప్‌డేట్ చేయబడింది.`
+            : `✅ "${name}" at ${timeFormatted} already exists — updated instead of duplicating!`,
+          'success'
+        );
+        window.CareNestAlarm.checkScheduledAlarms();
+        return;
+      }
 
       const newMedicine = {
         id: Date.now(),
@@ -1356,7 +2045,7 @@
       };
 
       MEDICINES.push(newMedicine);
-      try { localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES)); } catch(e) {}
+      try { localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES)); if (typeof getMediSyncUserEmail === 'function' && getMediSyncUserEmail()) localStorage.setItem('carenest_reminders_owner', getMediSyncUserEmail()); } catch(e) {}
       renderSchedules();
       closeAddMedicineModal();
       clearCustomPhoto(true);
@@ -1380,12 +2069,21 @@
         console.log('Saved to local storage, backend pending sync:', err);
       });
 
-      alert(`✅ "${name}" has been added with your tablet photo! The alarm will display this exact photo when ringing.`);
+      showAlarmFeedback(
+        isTe
+          ? `✅ "${name}" జోడించబడింది! అలారం సమయం: ${timeFormatted}.`
+          : `✅ "${name}" added! Auto-alarm is set for ${timeFormatted}.`,
+        'success'
+      );
+
+      // Check immediately in case the user scheduled the current minute
+      window.CareNestAlarm.checkScheduledAlarms();
     }
 
     let isSyncingReminders = false;
     async function syncRemindersFromCloud(isBackground = false) {
       if (isSyncingReminders) return;
+      if (isBackground && (Date.now() - lastLocalMutationAt) < 6000) return;
       isSyncingReminders = true;
       const syncBadge = document.getElementById('cloud-sync-badge');
       const syncText = document.getElementById('cloud-sync-text');
@@ -1395,8 +2093,19 @@
         if (!res.ok) throw new Error('Network error');
         const cloudMeds = await res.json();
 
-        if (Array.isArray(cloudMeds) && cloudMeds.length > 0) {
-          const normalized = cloudMeds.map(m => ({
+        if (Array.isArray(cloudMeds) && cloudMeds.length === 0 && typeof isDemoMediSyncUser === 'function' && !isDemoMediSyncUser()) {
+          const curEmail = (typeof getMediSyncUserEmail === 'function') ? getMediSyncUserEmail() : '';
+          const localOnly = MEDICINES.filter(m => m && m.isLocalOnly);
+          if (MEDICINES.length !== localOnly.length) {
+            MEDICINES = localOnly;
+            try {
+              localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES));
+              if (curEmail) localStorage.setItem('carenest_reminders_owner', curEmail);
+            } catch (e) {}
+            renderSchedules();
+          }
+        } else if (Array.isArray(cloudMeds) && cloudMeds.length > 0) {
+          const normalized = dedupeMedicinesList(cloudMeds.map(m => ({
             id: m.id,
             name: m.name,
             dose: m.dose || '1 Tablet',
@@ -1407,15 +2116,16 @@
             photo: getMedPhotoSrc(m),
             isCustomPhoto: !!m.isCustomPhoto,
             status: m.status || 'pending'
-          }));
+          })));
 
-          const curHash = JSON.stringify(MEDICINES.map(m => `${m.id}_${m.status}_${m.name}`));
-          const newHash = JSON.stringify(normalized.map(m => `${m.id}_${m.status}_${m.name}`));
+          const curHash = JSON.stringify(MEDICINES.map(m => `${m.id}_${m.status}_${m.name}_${m.dose}_${m.time}_${m.slot}_${m.meal}_${m.notes}`));
+          const newHash = JSON.stringify(normalized.map(m => `${m.id}_${m.status}_${m.name}_${m.dose}_${m.time}_${m.slot}_${m.meal}_${m.notes}`));
 
           if (curHash !== newHash || MEDICINES.length === 0) {
             MEDICINES = normalized;
-            try { localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES)); } catch (e) {}
+            try { localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES)); if (typeof getMediSyncUserEmail === 'function' && getMediSyncUserEmail()) localStorage.setItem('carenest_reminders_owner', getMediSyncUserEmail()); } catch (e) {}
             renderSchedules();
+            window.CareNestAlarm.checkScheduledAlarms();
           }
 
           if (syncBadge && syncText) {
@@ -1440,8 +2150,13 @@
     window.addEventListener('DOMContentLoaded', () => {
       // 1. Instant local render (0ms response time)
       try {
+        const curEmail = (typeof getMediSyncUserEmail === 'function') ? getMediSyncUserEmail() : '';
+        const storedOwner = localStorage.getItem('carenest_reminders_owner') || '';
         const savedMeds = localStorage.getItem('carenest_reminders');
-        if (savedMeds) {
+        if (savedMeds && curEmail && (!storedOwner || storedOwner === curEmail || (typeof isDemoMediSyncUser === 'function' && isDemoMediSyncUser()))) {
+          if (!storedOwner && typeof isDemoMediSyncUser === 'function' && !isDemoMediSyncUser()) {
+            localStorage.removeItem('carenest_reminders');
+          } else {
           MEDICINES = JSON.parse(savedMeds);
           let updated = false;
           MEDICINES.forEach(m => {
@@ -1452,21 +2167,39 @@
             }
           });
           if (updated) {
-            try { localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES)); } catch(e) {}
+            try { localStorage.setItem('carenest_reminders', JSON.stringify(MEDICINES)); if (curEmail) localStorage.setItem('carenest_reminders_owner', curEmail); } catch(e) {}
           }
+          }
+        } else if (savedMeds && curEmail && storedOwner !== curEmail) {
+          localStorage.removeItem('carenest_reminders');
         }
       } catch(e) {}
       renderSchedules();
 
-      // 2. Initial cloud sync
+      // 2. Register real-time scheduled alarm monitor & live clock
+      window.CareNestAlarm.onStatusChange(updateAlarmStatusButton);
+      window.CareNestAlarm.registerPageIntegration({
+        getReminders: () => MEDICINES,
+        onAlarmDue: (med) => triggerAlarmNow(med)
+      });
+      updateLiveAlarmBar();
+      setInterval(updateLiveAlarmBar, 1000);
+
+      // 3. Initial cloud sync
       syncRemindersFromCloud(false);
 
-      // 3. Live multi-device background polling (every 8 seconds)
+      // 4. Live multi-device background polling (every 8 seconds)
       setInterval(() => syncRemindersFromCloud(true), 8000);
 
-      // 4. Instant re-sync when switching tabs or bringing phone out of sleep
+      // 5. Instant re-sync when switching tabs or bringing phone out of sleep
       window.addEventListener('focus', () => syncRemindersFromCloud(true));
       window.addEventListener('online', () => syncRemindersFromCloud(false));
+
+      // Re-render cards and dynamic timers cleanly whenever language switches
+      window.addEventListener('carenest_lang_changed', () => {
+        renderSchedules();
+        updateLiveAlarmBar();
+      });
 
       const userStr = localStorage.getItem('carenest_user');
       if (userStr) {

@@ -1,4 +1,4 @@
-# CareNest - .gitignore
+# MediSync - .gitignore
 .DS_Store
 Thumbs.db
 *.log
@@ -9,4 +9,10 @@ node_modules/
 uploads/*
 !uploads/.gitkeep
 *.traineddata
+*.backup-original.html
 
+# Local runtime state & secrets
+.env
+*.local
+data/db.json
+data/telegram_store.json

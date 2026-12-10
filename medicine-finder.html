@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Generic Medicine Finder | CareNest</title>
+  <title>Generic Medicine Finder | MediSync</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1529,7 +1529,9 @@
       }
     }
   </style>
+  <script src="api-config.js"></script>
   <script src="carenest-language.js"></script>
+  <script src="carenest-alarm.js"></script>
 </head>
 <body>
 
@@ -1538,7 +1540,7 @@
     <div class="container portal-topbar-inner">
       <!-- Left: Back to Dashboard -->
       <div class="topbar-left">
-        <a href="dashboard.html" class="btn-back-dashboard" id="backToDashboardBtn" title="Return to CareNest Main Dashboard">
+        <a href="dashboard.html" class="btn-back-dashboard" id="backToDashboardBtn" title="Return to MediSync Main Dashboard">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
@@ -1558,10 +1560,10 @@
       <!-- Right: User Avatar + Logout -->
       <div class="topbar-right">
         <div class="user-profile-widget" id="userProfileWidget">
-          <div class="user-avatar-circle" id="userAvatarCircle" title="Active CareNest User">SK</div>
+          <div class="user-avatar-circle" id="userAvatarCircle" title="Active MediSync User">SK</div>
           <span class="user-name-label" id="userNameLabel">Santhosh Kumar</span>
         </div>
-        <button class="btn-logout" id="logoutBtn" title="Log out of CareNest session">
+        <button class="btn-logout" id="logoutBtn" title="Log out of MediSync session">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
             <polyline points="16 17 21 12 16 7"></polyline>
@@ -1877,7 +1879,7 @@
   <!-- PORTAL FOOTER -->
   <footer class="portal-footer">
     <div class="container">
-      <p>© 2026 CareNest Healthcare System • Generic Medicine &amp; Bioequivalence Finder • Powered by CDSCO &amp; Jan Aushadhi Public Catalog</p>
+      <p>© 2026 MediSync Healthcare System • Generic Medicine &amp; Bioequivalence Finder • Powered by CDSCO &amp; Jan Aushadhi Public Catalog</p>
     </div>
   </footer>
 
@@ -2272,7 +2274,7 @@
           user = {
             name: 'Dr. Santhosh Kumar',
             role: 'Senior Physician & Researcher',
-            email: 'santhosh@carenest.org',
+            email: 'santhosh@medisync.org',
             initials: 'SK'
           };
           try {
@@ -2292,13 +2294,15 @@
       }
 
       function handleLogout() {
-        if (confirm('Are you sure you want to log out of the CareNest Generic Medicine Portal?')) {
+        if (confirm('Are you sure you want to log out of the MediSync Generic Medicine Portal?')) {
           try {
-            localStorage.removeItem('carenest_auth');
-            // Keep user object or clear as needed for seamless demo
+            if (typeof logoutMediSyncUserSession === 'function') {
+              logoutMediSyncUserSession();
+            } else {
+              localStorage.removeItem('carenest_auth');
+            }
           } catch (e) {}
-          // Redirect to dashboard or login
-          window.location.href = 'dashboard.html';
+          window.location.href = 'index.html';
         }
       }
 
@@ -2368,45 +2372,66 @@
       // ========================================================================
       // 5. SEARCH LOGIC & FUZZY MATCHING
       // ========================================================================
+      function normalizeSaltKey(str) {
+        return String(str || '').toLowerCase()
+          .replace(/hydrochloride|potassium|sodium|proxetil|citrate|equivalent\s+to/g, ' ')
+          .replace(/\btablets?\b|\bcapsules?\b/g, ' ')
+          .replace(/\s+/g, '');
+      }
+
+      function getMedCompositionStr(med) {
+        if (!med) return '';
+        if (med.composition) return String(med.composition).trim();
+        return `${med.generic || ''} ${med.strength || ''}`.replace(/\s+/g, ' ').trim();
+      }
+
       function searchMedicines(query) {
         if (!query || !query.trim()) {
           return MEDICINE_DATABASE;
         }
 
-        const q = query.trim().toLowerCase();
+        const qRaw = query.trim().toLowerCase();
+        const q = qRaw.replace(/\s+/g, ' ');
+        const qCompact = q.replace(/(\d)\s+(mg|mcg|iu|gm|g|ml)\b/gi, '$1$2').replace(/[^a-z0-9+]+/g, '');
         const terms = q.split(/\s+/).filter(t => t.length > 0);
 
-        // Strict search: only match brand, generic salt, or alternative names
         const scored = [];
 
         MEDICINE_DATABASE.forEach(med => {
-          const brand = med.brand.toLowerCase();
-          const generic = med.generic.toLowerCase();
-          const altNames = med.alternatives.map(a => a.name.toLowerCase()).join(' ');
-          const category = med.category.toLowerCase();
+          const brand = (med.brand || '').toLowerCase();
+          const generic = (med.generic || '').toLowerCase();
+          const comp = getMedCompositionStr(med).toLowerCase();
+          const compCompact = comp.replace(/(\d)\s+(mg|mcg|iu|gm|g|ml)\b/gi, '$1$2').replace(/[^a-z0-9+]+/g, '');
+          const strength = (med.strength || '').toLowerCase();
+          const altList = (med.alternatives || []).map(a => (a.name || '').toLowerCase());
+          const altNames = altList.join(' ');
+          const searchBlob = `${brand} ${generic} ${strength} ${comp} ${altNames}`.toLowerCase();
+          const blobCompact = searchBlob.replace(/(\d)\s+(mg|mcg|iu|gm|g|ml)\b/gi, '$1$2').replace(/[^a-z0-9+]+/g, '');
+          const category = (med.category || '').toLowerCase();
 
           let score = 0;
 
-          // Check direct name matches
-          if (brand === q) score += 100;
-          else if (brand.startsWith(q)) score += 80;
-          else if (brand.includes(q)) score += 60;
+          if (brand === q || brand.replace(/[^a-z0-9]/g, '') === qCompact) score += 110;
+          else if (brand.startsWith(q)) score += 90;
+          else if (brand.includes(q)) score += 70;
 
-          if (generic === q) score += 95;
-          else if (generic.startsWith(q)) score += 75;
-          else if (generic.includes(q)) score += 55;
+          if (comp === q || compCompact === qCompact) score += 105;
+          else if (generic === q) score += 95;
+          else if (comp.startsWith(q) || generic.startsWith(q)) score += 80;
+          else if (comp.includes(q) || generic.includes(q)) score += 62;
 
-          if (altNames.includes(q)) score += 50;
+          if (altList.some(a => a === q || a.replace(/[^a-z0-9]/g, '') === qCompact)) score += 100;
+          else if (altList.some(a => a.startsWith(q))) score += 82;
+          else if (altNames.includes(q)) score += 60;
 
-          // Multi-term matching across brand, generic, or alternatives
-          const allTermsMatchName = terms.every(t => 
-            brand.includes(t) || generic.includes(t) || altNames.includes(t)
-          );
-          if (allTermsMatchName && score === 0) {
-            score += 40;
+          const allTermsMatch = terms.every(t => {
+            const tc = t.replace(/[^a-z0-9+]/g, '');
+            return searchBlob.includes(t) || (tc.length > 0 && blobCompact.includes(tc));
+          });
+          if (allTermsMatch && score === 0) {
+            score += 65;
           }
 
-          // Category match only if exact query matches category
           if (category === q || category.includes(q)) {
             score += 20;
           }
@@ -2418,6 +2443,16 @@
 
         // Sort by relevance score descending
         scored.sort((a, b) => b.score - a.score);
+
+        // Enforce identical searched composition when a specific tablet/generic/composition matched
+        if (scored.length > 1 && scored[0].score >= 60) {
+          const topCompKey = normalizeSaltKey(getMedCompositionStr(scored[0].med));
+          const sameComp = scored.filter(item => normalizeSaltKey(getMedCompositionStr(item.med)) === topCompKey);
+          if (sameComp.length > 0) {
+            return sameComp.map(item => item.med);
+          }
+        }
+
         return scored.map(item => item.med);
       }
 
@@ -2486,28 +2521,51 @@
       // ========================================================================
       // 6. SAVINGS CALCULATIONS
       // ========================================================================
+      function getStripQty(obj, fallbackQty = 1) {
+        if (!obj) return fallbackQty;
+        if (typeof obj.stripCount === 'number' && obj.stripCount > 0) return obj.stripCount;
+        const m = String(obj.unit || '').match(/(\d+)\s*(?:tablet|capsule|tab|cap)s?/i);
+        return m ? parseInt(m[1], 10) : fallbackQty;
+      }
+
+      function getPerUnitPrice(item, fallbackQty = 1) {
+        const q = getStripQty(item, fallbackQty);
+        return q > 0 ? (Number(item.price || 0) / q) : Number(item.price || 0);
+      }
+
       function getCheapestAlternative(med) {
         if (!med.alternatives || med.alternatives.length === 0) {
-          return { price: med.price, name: med.brand, mfr: med.manufacturer, isGeneric: false };
+          return { price: med.price, name: med.brand, mfr: med.manufacturer, isGeneric: false, stripCount: getStripQty(med), unit: med.unit };
         }
-        return med.alternatives.reduce((min, curr) => curr.price < min.price ? curr : min, med.alternatives[0]);
+        const origQty = getStripQty(med, 10);
+        return med.alternatives.reduce((min, curr) => {
+          return getPerUnitPrice(curr, origQty) < getPerUnitPrice(min, origQty) ? curr : min;
+        }, med.alternatives[0]);
       }
 
       function calculateSavingsMetrics(med, qty = 1) {
+        const origQty = getStripQty(med, 10);
         const brandPrice = med.price * qty;
         const cheapestAlt = getCheapestAlternative(med);
-        const cheapestPrice = cheapestAlt.price * qty;
-        const savedAmount = Math.max(0, brandPrice - cheapestPrice);
-        const savedPercent = med.price > 0 ? Math.round((savedAmount / brandPrice) * 100) : 0;
+        const genericAlts = (med.alternatives || []).filter(a => a.isGeneric);
+        const targetAlt = genericAlts.length > 0
+          ? genericAlts.reduce((min, curr) => getPerUnitPrice(curr, origQty) < getPerUnitPrice(min, origQty) ? curr : min, genericAlts[0])
+          : cheapestAlt;
+
+        const targetPerUnit = getPerUnitPrice(targetAlt, origQty);
+        const equivCheapestPrice = targetPerUnit * origQty * qty;
+        const savedAmount = Math.max(0, brandPrice - equivCheapestPrice);
+        const savedPercent = brandPrice > 0 ? Math.round((savedAmount / brandPrice) * 100) : 0;
         const annualSavings = savedAmount * 12;
 
         return {
           brandPrice,
-          cheapestPrice,
+          cheapestPrice: targetAlt.price * qty,
+          equivCheapestPrice,
           savedAmount,
           savedPercent,
           annualSavings,
-          cheapestName: cheapestAlt.name
+          cheapestName: targetAlt.name
         };
       }
 
@@ -2549,19 +2607,25 @@
         card.id = `card-${med.id}`;
 
         const qty = activeDosageMultipliers[med.id] || 1;
+        const origStripCount = getStripQty(med, 10);
+        const origPerUnit = getPerUnitPrice(med, origStripCount);
+        const compStr = getMedCompositionStr(med);
         const metrics = calculateSavingsMetrics(med, qty);
+        const singlePackMetrics = calculateSavingsMetrics(med, 1);
         const cheapestAlt = getCheapestAlternative(med);
-        const sortedAlts = [...(med.alternatives || [])].sort((a, b) => a.price - b.price);
+        const sortedAlts = [...(med.alternatives || [])].sort((a, b) => getPerUnitPrice(a, origStripCount) - getPerUnitPrice(b, origStripCount));
 
-        // Find the cheapest generic alternative among all options
+        // Find the cheapest generic alternative among all options (normalized per unit)
         const genericAlts = (med.alternatives || []).filter(a => a.isGeneric);
-        const cheapestGeneric = genericAlts.length > 0 
-          ? genericAlts.reduce((min, curr) => curr.price < min.price ? curr : min, genericAlts[0])
+        const cheapestGeneric = genericAlts.length > 0
+          ? genericAlts.reduce((min, curr) => getPerUnitPrice(curr, origStripCount) < getPerUnitPrice(min, origStripCount) ? curr : min, genericAlts[0])
           : cheapestAlt;
 
         const equalGeneric = cheapestGeneric || cheapestAlt;
-        const genericDiff = Math.max(0, med.price - equalGeneric.price);
-        const genericSavePct = med.price > 0 ? Math.round((genericDiff / med.price) * 100) : 0;
+        const equalGenericCount = getStripQty(equalGeneric, origStripCount);
+        const equalGenericUnitText = equalGeneric.unit || med.unit || '';
+        const genericDiff = singlePackMetrics.savedAmount;
+        const genericSavePct = singlePackMetrics.savedPercent;
 
         card.innerHTML = `
           <!-- Medicine Info Card Header -->
@@ -2575,14 +2639,14 @@
                 </h3>
                 <div class="generic-salt-line">
                   <span>Active Salt:</span>
-                  <span class="salt-tag">${escapeHtml(med.generic)} ${escapeHtml(med.strength)}</span>
+                  <span class="salt-tag">${escapeHtml(compStr)}</span>
                 </div>
               </div>
 
               <div class="med-price-badge-box">
                 <div class="price-subtext">Original Brand MRP</div>
                 <div class="price-value-large">₹${med.price.toFixed(2)}</div>
-                <div style="font-size:0.75rem; color:#64748b;">${escapeHtml(med.unit)}</div>
+                <div style="font-size:0.75rem; color:#64748b;">${escapeHtml(med.unit)}${origStripCount > 1 ? ` • ₹${origPerUnit.toFixed(2)}/unit` : ''}</div>
               </div>
             </div>
 
@@ -2594,7 +2658,7 @@
                   <span>COMPOSITION READ &amp; EQUAL GENERIC MATCH</span>
                 </div>
                 <span class="bioequivalent-cert-pill">
-                  <span>✓</span> 100% Bioequivalent Salt (${escapeHtml(med.generic)} ${escapeHtml(med.strength)})
+                  <span>✓</span> 100% Bioequivalent Salt (${escapeHtml(compStr)})
                 </span>
               </div>
 
@@ -2602,7 +2666,7 @@
                 <div class="spotlight-details">
                   <div class="spotlight-salt-read">
                     <span class="salt-read-label">Active Chemical Composition:</span>
-                    <span class="salt-read-value">${escapeHtml(med.generic)} • ${escapeHtml(med.strength)}</span>
+                    <span class="salt-read-value">${escapeHtml(compStr)}</span>
                   </div>
                   <div class="spotlight-generic-name">
                     <span>Equal Generic Equivalent: </span>
@@ -2611,24 +2675,24 @@
                   <div class="spotlight-mfr-line">
                     <span>Approved Maker: </span>
                     <span class="mfr-name">${escapeHtml(equalGeneric.mfr)}</span>
-                    <span class="standards-tag">Jan Aushadhi / WHO-GMP Bioequivalent</span>
+                    <span class="standards-tag">${escapeHtml(equalGenericUnitText || 'Jan Aushadhi / WHO-GMP Bioequivalent')}</span>
                   </div>
                 </div>
 
                 <div class="spotlight-price-savings">
                   <div class="price-comparison-dual">
                     <div class="brand-strike-box">
-                      <span class="pr-label">Brand MRP</span>
+                      <span class="pr-label">Brand MRP (${origStripCount}u)</span>
                       <span class="pr-brand-val">₹${med.price.toFixed(2)}</span>
                     </div>
                     <div class="arrow-indicator">➔</div>
                     <div class="generic-price-box" style="background:#ecfdf5; border:1.5px solid #10b981; border-radius:10px; padding:6px 12px; text-align:center;">
-                      <span class="pr-label" style="color:#047857; font-weight:800; font-size:0.75rem; text-transform:uppercase; display:block; letter-spacing:0.03em;">★ Cheapest Generic</span>
+                      <span class="pr-label" style="color:#047857; font-weight:800; font-size:0.75rem; text-transform:uppercase; display:block; letter-spacing:0.03em;">★ Cheapest Generic (${equalGenericCount}u)</span>
                       <span class="pr-generic-val" style="color:#047857; font-weight:900; font-size:1.45rem;">₹${equalGeneric.price.toFixed(2)}</span>
                     </div>
                   </div>
                   <div class="savings-burst-pill" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color:#ffffff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);">
-                    <span>🎉 You Save ₹${genericDiff.toFixed(2)} (${genericSavePct}% Cheaper)</span>
+                    <span>🎉 You Save ₹${genericDiff.toFixed(2)} (${genericSavePct}% Cheaper${equalGenericCount !== origStripCount ? ' per tablet' : ''})</span>
                   </div>
                 </div>
               </div>
@@ -2642,11 +2706,11 @@
               </div>
               <div class="spec-item">
                 <span class="spec-label">Strength / Salt</span>
-                <span class="spec-val">${escapeHtml(med.strength)} • ${escapeHtml(med.generic)}</span>
+                <span class="spec-val">${escapeHtml(compStr)}</span>
               </div>
               <div class="spec-item">
                 <span class="spec-label">Dosage Form</span>
-                <span class="spec-val">${escapeHtml(med.form)}</span>
+                <span class="spec-val">${escapeHtml(med.form)} (${escapeHtml(med.unit)})</span>
               </div>
               <div class="spec-item" style="background:#ecfdf5; border-color:#10b981;">
                 <span class="spec-label" style="color:#047857; font-weight:700;">★ Cheapest Generic Price</span>
@@ -2730,7 +2794,7 @@
           <div class="alternatives-table-wrapper">
             <div class="table-section-title">
               <span>Bioequivalent Alternatives &amp; Generic Formulations</span>
-              <span class="bioequivalence-tag">Identical Active Salt (${escapeHtml(med.generic)} ${escapeHtml(med.strength)})</span>
+              <span class="bioequivalence-tag">Identical Active Salt (${escapeHtml(compStr)})</span>
             </div>
 
             <table class="comparison-table">
@@ -2758,8 +2822,11 @@
                   </td>
                   <td>${escapeHtml(med.manufacturer)}</td>
                   <td><span class="badge-brand-alt">Original Brand</span></td>
-                  <td>${escapeHtml(med.strength)}</td>
-                  <td><span class="price-num">₹${med.price.toFixed(2)}</span></td>
+                  <td>${escapeHtml(compStr)}</td>
+                  <td>
+                    <span class="price-num">₹${med.price.toFixed(2)}</span>
+                    <span class="cheapest-generic-sub">${escapeHtml(med.unit)}${origStripCount > 1 ? ` • ₹${origPerUnit.toFixed(2)}/unit` : ''}</span>
+                  </td>
                   <td><span class="savings-pct-badge neutral">Baseline</span></td>
                   <td><span style="color:#64748b; font-size:0.82rem; font-weight:600;">Reference</span></td>
                 </tr>
@@ -2767,9 +2834,12 @@
                 <!-- Alternative Rows (Cheapest Generic Highlighted in Green) -->
                 ${sortedAlts.map(alt => {
                   const isCheapestGeneric = alt.isGeneric && cheapestGeneric && (alt.name === cheapestGeneric.name && alt.price === cheapestGeneric.price);
-                  const isLowest = alt.price === cheapestAlt.price;
-                  const diff = med.price - alt.price;
-                  const pct = Math.round((diff / med.price) * 100);
+                  const isLowest = getPerUnitPrice(alt, origStripCount) === getPerUnitPrice(cheapestAlt, origStripCount);
+                  const altCount = getStripQty(alt, origStripCount);
+                  const altPerUnit = getPerUnitPrice(alt, origStripCount);
+                  const rawDiff = med.price - (altPerUnit * origStripCount);
+                  const diff = Math.max(0, rawDiff);
+                  const pct = origPerUnit > 0 ? Math.round(((origPerUnit - altPerUnit) / origPerUnit) * 100) : 0;
                   const isPositive = pct > 0;
                   const rowClass = isCheapestGeneric ? 'cheapest-generic-row best-price-row' : (isLowest ? 'best-price-row' : '');
 
@@ -2779,33 +2849,33 @@
                         <div class="alt-name-cell">
                           <span class="alt-name-strong" ${isCheapestGeneric ? 'style="color:#064e3b; font-weight:800;"' : ''}>
                             ${escapeHtml(alt.name)}
-                            ${isCheapestGeneric 
-                              ? '<span class="badge-cheapest-generic">★ CHEAPEST GENERIC</span>' 
+                            ${isCheapestGeneric
+                              ? '<span class="badge-cheapest-generic">★ CHEAPEST GENERIC</span>'
                               : (isLowest ? '<span class="badge-best-price">Best Price</span>' : '')}
                           </span>
                         </div>
                       </td>
                       <td>${escapeHtml(alt.mfr)}</td>
                       <td>
-                        ${isCheapestGeneric 
-                          ? '<span class="badge-cheapest-generic-pill">✓ Lowest Cost Generic</span>' 
-                          : (alt.isGeneric 
-                            ? '<span class="badge-generic-pill">Verified Generic</span>' 
+                        ${isCheapestGeneric
+                          ? '<span class="badge-cheapest-generic-pill">✓ Lowest Cost Generic</span>'
+                          : (alt.isGeneric
+                            ? '<span class="badge-generic-pill">Verified Generic</span>'
                             : '<span class="badge-brand-alt">Branded Alt</span>')}
                       </td>
-                      <td>${escapeHtml(alt.dosage || med.strength)}</td>
+                      <td>${escapeHtml(alt.composition || compStr)}</td>
                       <td>
                         <span class="price-num ${isCheapestGeneric ? 'cheapest-generic-price' : ''}" style="${!isCheapestGeneric && isLowest ? 'color:#15803d; font-size:1.05rem;' : ''}">
                           ₹${alt.price.toFixed(2)}
                         </span>
-                        ${isCheapestGeneric ? '<span class="cheapest-generic-sub">Best Value Generic</span>' : ''}
+                        <span class="cheapest-generic-sub">${escapeHtml(alt.unit || med.unit || '')}${altCount > 1 ? ` • ₹${altPerUnit.toFixed(2)}/unit` : ''}</span>
                       </td>
                       <td>
-                        ${isPositive 
-                          ? `<span class="savings-pct-badge positive ${isCheapestGeneric ? 'cheapest-savings-badge' : ''}" ${isCheapestGeneric ? 'style="background:#a7f3d0; color:#065f46; font-weight:800;"' : ''}>Save ${pct}% (₹${diff.toFixed(2)})</span>` 
-                          : pct === 0 
-                            ? `<span class="savings-pct-badge neutral">Same Price</span>` 
-                            : `<span class="savings-pct-badge negative">+₹${Math.abs(diff).toFixed(2)}</span>`}
+                        ${isPositive
+                          ? `<span class="savings-pct-badge positive ${isCheapestGeneric ? 'cheapest-savings-badge' : ''}" ${isCheapestGeneric ? 'style="background:#a7f3d0; color:#065f46; font-weight:800;"' : ''}>Save ${pct}% (₹${diff.toFixed(2)}${altCount !== origStripCount ? ' eq.' : ''})</span>`
+                          : pct === 0
+                            ? `<span class="savings-pct-badge neutral">Same Price</span>`
+                            : `<span class="savings-pct-badge negative">+₹${Math.abs(rawDiff).toFixed(2)}</span>`}
                       </td>
                       <td>
                         ${isCheapestGeneric 

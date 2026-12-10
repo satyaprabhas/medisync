@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareNest - Disease-Based Food Advice</title>
+  <title>MediSync - Disease-Based Food Advice</title>
   <link rel="stylesheet" href="styles.css">
   <style>
     .portal-container {
@@ -154,7 +154,9 @@
       border-radius: 20px;
     }
   </style>
+  <script src="api-config.js"></script>
   <script src="carenest-language.js"></script>
+  <script src="carenest-alarm.js"></script>
 </head>
 <body class="portal-layout">
 
@@ -187,7 +189,7 @@
         <h1 style="margin: 0 0 8px 0; font-size: 26px; font-weight: 800;">Clinical Food & Nutrition Guidance</h1>
         <p style="margin: 0; opacity: 0.95; font-size: 14px; max-width: 650px; line-height: 1.5;">Explore scientifically verified, educational food guidelines for specific chronic health conditions. Check individual food safety or compare dual health conditions side-by-side.</p>
         <div style="display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap;">
-          <span style="font-size: 12px; background: rgba(0,0,0,0.15); padding: 4px 10px; border-radius: 6px;">✓ 8 Chronic Conditions</span>
+          <span style="font-size: 12px; background: rgba(0,0,0,0.15); padding: 4px 10px; border-radius: 6px;">✓ 10 Health Conditions</span>
           <span style="font-size: 12px; background: rgba(0,0,0,0.15); padding: 4px 10px; border-radius: 6px;">✓ 3-Tier Recommended, Limit & Avoid</span>
           <span style="font-size: 12px; background: rgba(0,0,0,0.15); padding: 4px 10px; border-radius: 6px;">✓ Dual-Condition Conflict Matrix</span>
         </div>
@@ -213,6 +215,8 @@
           <option value="typhoid">Typhoid Recovery</option>
           <option value="heart">Heart Health</option>
           <option value="pcod">PCOD / PCOS</option>
+          <option value="malaria">Malaria Recovery</option>
+          <option value="arthritis">Arthritis &amp; Joint Care</option>
         </select>
         <input type="text" id="food-search-input" class="form-control" style="flex: 1; min-width: 240px;" placeholder="Search food (e.g. Banana, Rice, Milk, Egg, Salt, Mango, Curd)..." onkeyup="checkFoodLive(event)">
         <button class="btn btn-primary" onclick="checkFoodSearch()">Check Food</button>
@@ -239,6 +243,12 @@
           <span id="guide-condition-category" class="disease-category">Category</span>
         </div>
         <button class="btn btn-secondary btn-sm" onclick="window.print()">Print Care Advice</button>
+      </div>
+
+      <!-- Symptoms Section (Shown when available for the selected condition) -->
+      <div id="guide-symptoms-section" style="display: none; margin-bottom: 20px; padding: 16px 20px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px;">
+        <h4 style="margin: 0 0 10px 0; color: #9a3412; font-size: 15px;">🩺 Key Symptoms to Recognize</h4>
+        <ul id="guide-symptoms-list" style="margin: 0; padding-left: 20px; color: #7c2d12; font-size: 13px; line-height: 1.65; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 20px;"></ul>
       </div>
 
       <div class="guide-columns">
@@ -293,6 +303,9 @@
             <option value="fatty_liver">🌱 Non-Alcoholic Fatty Liver (NAFLD)</option>
             <option value="thyroid">🦋 Thyroid Disorders (Hypothyroid)</option>
             <option value="gerd">🔥 GERD &amp; Acid Reflux</option>
+            <option value="malaria">🦟 Malaria Recovery</option>
+            <option value="arthritis">🦴 Arthritis &amp; Joint Care</option>
+            <option value="typhoid">🌡️ Typhoid Fever Recovery</option>
           </select>
         </div>
         <div style="font-size: 18px; font-weight: 800; color: #0d7377; background: #e6f4f4; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">VS</div>
@@ -307,6 +320,9 @@
             <option value="fatty_liver">🌱 Non-Alcoholic Fatty Liver (NAFLD)</option>
             <option value="thyroid">🦋 Thyroid Disorders (Hypothyroid)</option>
             <option value="gerd">🔥 GERD &amp; Acid Reflux</option>
+            <option value="malaria">🦟 Malaria Recovery</option>
+            <option value="arthritis">🦴 Arthritis &amp; Joint Care</option>
+            <option value="typhoid">🌡️ Typhoid Fever Recovery</option>
           </select>
         </div>
       </div>
@@ -558,6 +574,91 @@
           { item: 'Excess Soy Isolate Powders', why: 'Can disrupt endocrine balance' }
         ],
         precautions: 'Strength training and regular sleep schedules are as vital as diet for hormonal reset.'
+      },
+      malaria: {
+        name: 'Malaria Recovery',
+        icon: `<svg viewBox="0 0 24 24" width="24" height="24" stroke="#d97706" stroke-width="2" fill="none" style="display:inline-block; vertical-align:middle;"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4" fill="#fde68a"/></svg>`,
+        cat: 'Infectious Febrile Care',
+        bg: '#fef3c7',
+        desc: 'Hydration-focused, light, easily digestible high-nutrition diet for fever recovery and strength restoration.',
+        symptoms: [
+          'High fever, often with chills and shivering.',
+          'Excessive sweating.',
+          'Headache and body pain.',
+          'Muscle and joint pain.',
+          'Nausea and vomiting.',
+          'Diarrhoea or abdominal discomfort.',
+          'Weakness, tiredness and loss of appetite.',
+          'Severe cases may cause confusion, seizures, breathing difficulty or jaundice.'
+        ],
+        rec: [
+          { item: 'Soft rice, khichdi, dal and vegetable soup', why: 'Gentle, easily digestible energy and hydration during fever recovery' },
+          { item: 'Fresh fruits such as bananas, apples, papaya and oranges', why: 'Replenishes potassium, Vitamin C, and natural electrolytes' },
+          { item: 'Cooked vegetables such as carrots, spinach and pumpkin', why: 'Soft vitamins, iron, and antioxidants without gut irritation' },
+          { item: 'Protein-rich foods such as eggs, dal, curd and well-cooked chicken', why: 'Rebuilds muscle tissue, hemoglobin, and immune strength' },
+          { item: 'Plenty of clean drinking water', why: 'Prevents dehydration caused by high fever and excessive sweating' },
+          { item: 'ORS when experiencing dehydration or fluid loss', why: 'Rapidly restores vital sodium and electrolyte balance' },
+          { item: 'Coconut water and other safe fluids', why: 'Natural hydration and gentle mineral replenishment' }
+        ],
+        limit: [
+          { item: 'Very oily and greasy foods', why: 'Slows gastric emptying and worsens fever nausea' },
+          { item: 'Spicy foods if experiencing nausea or stomach discomfort', why: 'Can irritate sensitive stomach lining during illness' },
+          { item: 'Heavy meals that are difficult to digest', why: 'Takes extra metabolic effort while energy is needed for recovery' },
+          { item: 'Excessively sweet packaged drinks', why: 'Poor nutritional value and may aggravate nausea/diarrhoea' }
+        ],
+        avoid: [
+          { item: 'Alcohol', why: 'Dehydrates the body, strains the liver, and interacts with antimalarial drugs' },
+          { item: 'Unhygienic street food', why: 'High risk of secondary gut infection and contamination' },
+          { item: 'Raw or undercooked meat, fish and eggs', why: 'Poses foodborne bacterial/parasitic infection risk during weakened immunity' },
+          { item: 'Unwashed fruits and vegetables', why: 'Carries surface pathogens that trigger diarrhoea and vomiting' },
+          { item: 'Contaminated or untreated drinking water', why: 'Can cause co-infections and severe gastrointestinal distress' },
+          { item: 'Food stored improperly or left uncovered', why: 'Rapid bacterial spoilage compromises safe fever recovery' }
+        ],
+        precautions: 'Seek immediate medical attention if severe symptoms occur (confusion, seizures, breathing difficulty, or jaundice). Drink only clean, boiled, or purified water and eat fresh home-cooked meals.'
+      },
+      arthritis: {
+        name: 'Arthritis & Joint Care',
+        icon: `<svg viewBox="0 0 24 24" width="24" height="24" stroke="#0284c7" stroke-width="2" fill="none" style="display:inline-block; vertical-align:middle;"><circle cx="12" cy="7" r="3"/><circle cx="12" cy="17" r="3"/><path d="M9.5 9.5L8 12l1.5 2.5M14.5 9.5L16 12l-1.5 2.5"/></svg>`,
+        cat: 'Musculoskeletal & Inflammatory',
+        bg: '#e0f2fe',
+        desc: 'Anti-inflammatory, omega-3 and calcium-rich nutrition to ease joint swelling, morning stiffness, and painful flare-ups.',
+        symptoms: [
+          'Joint pain and tenderness.',
+          'Swelling around affected joints.',
+          'Joint stiffness, especially in the morning.',
+          'Difficulty bending or moving joints.',
+          'Reduced flexibility and range of motion.',
+          'Warmth or redness around affected joints.',
+          'Fatigue in some types of arthritis.',
+          'Symptoms may become worse during flare-ups.'
+        ],
+        rec: [
+          { item: 'Fatty fish such as salmon, sardines and mackerel', why: 'Rich in EPA/DHA omega-3s that reduce joint inflammation' },
+          { item: 'Fruits such as berries, oranges, apples and papaya', why: 'Antioxidants & Vitamin C protect cartilage collagen' },
+          { item: 'Vegetables such as spinach, broccoli, carrots and tomatoes', why: 'Phytonutrients lower inflammatory cytokines' },
+          { item: 'Whole grains such as oats, brown rice and millets', why: 'Anti-inflammatory fiber lowers C-reactive protein (CRP)' },
+          { item: 'Nuts such as almonds and walnuts', why: 'Healthy anti-inflammatory fats and magnesium' },
+          { item: 'Seeds such as flaxseeds and chia seeds', why: 'Plant-based ALA omega-3s ease morning stiffness' },
+          { item: 'Protein sources such as dal, beans, eggs and fish', why: 'Supports muscle & peri-articular joint stability' },
+          { item: 'Low-fat milk, curd and other calcium-rich foods', why: 'Strengthens bones supporting affected joints' },
+          { item: 'Olive oil and other healthier unsaturated fats', why: 'Contains oleocanthal with natural anti-inflammatory properties' }
+        ],
+        limit: [
+          { item: 'Red meat', why: 'Higher saturated fat and arachidonic acid may worsen joint inflammation' },
+          { item: 'Processed meat such as sausages and bacon', why: 'Contains inflammatory AGEs, nitrates, and excess sodium' },
+          { item: 'Sugary foods such as cakes, pastries and sweets', why: 'Triggers inflammatory cytokine surges and weight gain' },
+          { item: 'Fried foods and fast food', why: 'Promotes systemic joint pain and oxidative stress' },
+          { item: 'Foods containing high amounts of saturated fat', why: 'Amplifies joint tissue inflammation' },
+          { item: 'Packaged snacks containing excessive salt', why: 'Worsens swelling/fluid retention around joints' },
+          { item: 'Refined carbohydrates such as white bread and sugary cereals', why: 'Spikes inflammation and worsens fatigue' }
+        ],
+        avoid: [
+          { item: 'Alcohol, especially if it worsens symptoms or interacts with medicines', why: 'Interacts with arthritis pain/DMARD medicines and worsens gout/inflammation' },
+          { item: 'Foods that trigger an individual\'s allergy or intolerance', why: 'Immune food reactions can aggravate joint flare-ups' },
+          { item: 'Excessively processed foods containing high amounts of trans fats', why: 'Strongly drives chronic systemic inflammation' },
+          { item: 'For gout-related arthritis specifically: organ meats, excessive red meat, certain seafood and beer', why: 'High purines spike uric acid and trigger painful acute gout flares' }
+        ],
+        precautions: 'Pair an anti-inflammatory diet with healthy weight control to offload joints. Never combine alcohol with arthritis anti-inflammatory or methotrexate medications.'
       }
     };
 
@@ -611,6 +712,18 @@
       `).join('');
 
       document.getElementById('guide-precautions-text').innerText = d.precautions;
+
+      const symptomsSec = document.getElementById('guide-symptoms-section');
+      const symptomsList = document.getElementById('guide-symptoms-list');
+      if (symptomsSec && symptomsList) {
+        if (Array.isArray(d.symptoms) && d.symptoms.length > 0) {
+          symptomsList.innerHTML = d.symptoms.map(s => `<li>${s}</li>`).join('');
+          symptomsSec.style.display = 'block';
+        } else {
+          symptomsList.innerHTML = '';
+          symptomsSec.style.display = 'none';
+        }
+      }
 
       document.getElementById('detailed-guide-section').style.display = 'block';
       document.getElementById('detailed-guide-section').scrollIntoView({ behavior: 'smooth' });
@@ -679,8 +792,13 @@
     function runComparison() {
       const c1Key = document.getElementById('compare-cond-1').value;
       const c2Key = document.getElementById('compare-cond-2').value;
-      const d1 = DISEASE_DATA[c1Key];
-      const d2 = DISEASE_DATA[c2Key];
+      const fallbackMeta = {
+        fatty_liver: { name: 'Non-Alcoholic Fatty Liver (NAFLD)' },
+        thyroid: { name: 'Thyroid Disorders (Hypothyroid)' },
+        gerd: { name: 'GERD & Acid Reflux' }
+      };
+      const d1 = DISEASE_DATA[c1Key] || fallbackMeta[c1Key] || { name: c1Key, rec: [], limit: [], avoid: [] };
+      const d2 = DISEASE_DATA[c2Key] || fallbackMeta[c2Key] || { name: c2Key, rec: [], limit: [], avoid: [] };
 
       // Update Header
       const headerEl = document.getElementById('compare-summary-heading');
@@ -688,8 +806,10 @@
         headerEl.innerHTML = `Combined Clinical Consensus: <strong>${d1.name}</strong> + <strong>${d2.name}</strong>`;
       }
 
+      const hasCond = key => c1Key === key || c2Key === key;
+
       // Safe for Both Items
-      const safeItems = [
+      let safeItems = [
         { name: 'Green Leafy Vegetables (Spinach, Methi, Bottle Gourd)', desc: 'Zero glycemic spike, virtually sodium-free, rich in vital micronutrients.' },
         { name: 'Oats & Soluble Barley Fiber', desc: 'Soothes digestion, delays glucose absorption, and binds LDL cholesterol.' },
         { name: 'Moong Dal & Light Lentil Soup', desc: 'Easily digestible clean plant protein with gentle metabolic load.' },
@@ -697,12 +817,79 @@
       ];
 
       // Strictly Prohibited for Both
-      const avoidItems = [
+      let avoidItems = [
         { name: 'Deep-Fried Snacks (Samosas, Pakoras, Vadas)', desc: 'Trans fatty acids trigger vascular inflammation and worsen insulin resistance.' },
         { name: 'Added Refined Sugars & Carbonated Sodas', desc: 'Direct spike in triglycerides, blood glucose, and acid production.' },
         { name: 'Processed Meats & Ultra-Salty Pickles', desc: 'Heavy sodium load constricts arteries and stresses nephrons.' },
         { name: 'Refined Flours (Maida, White Bread)', desc: 'Deploys high-glycemic starch without protective fiber.' }
       ];
+
+      if (hasCond('malaria') && hasCond('typhoid')) {
+        safeItems = [
+          { name: 'Soft Rice Kanji, Moong Dal Khichdi & Stewed Apples', desc: 'Gentle, low-residue starch & soothing fruit safe for both Malaria fever and Typhoid gut healing.' },
+          { name: 'Thin Dal Soup, Steamed Carrots & Bottle Gourd / Pumpkin', desc: 'Well-cooked soft nutrition without irritating intestinal mucosa.' },
+          { name: 'Soft Boiled Egg Whites & Fresh Curd', desc: 'Clean, fully cooked protein for tissue and fever recovery.' },
+          { name: 'Rolling-Boiled Purified Water & ORS', desc: 'Safe infection-free hydration restoring fever sweat & electrolyte losses.' }
+        ];
+        avoidItems = [
+          { name: 'Alcohol & Excessively Sweet Packaged Drinks', desc: 'Depletes hydration, strains liver, and interacts with antimalarial/antibiotic medicines.' },
+          { name: 'Raw Salads, Unpeeled Fruits & Unwashed Produce', desc: 'Abrasive insoluble fiber and high risk of gut irritation or secondary infection.' },
+          { name: 'Unhygienic Street Food, Raw Meat/Eggs & Contaminated Water', desc: 'Major infection hazard during weakened immunity.' },
+          { name: 'Chili, Heavy Spices & Very Oily/Fried Foods', desc: 'Aggravates Malaria nausea and irritates healing Typhoid bowel lining.' }
+        ];
+      } else if (hasCond('malaria') && hasCond('arthritis')) {
+        safeItems = [
+          { name: 'Dal, Soft Khichdi & Cooked Vegetables (Carrots, Spinach)', desc: 'Gentle digestion for Malaria fever while supplying plant protein and antioxidants for joints.' },
+          { name: 'Fresh Fruits (Oranges, Apples, Papaya)', desc: 'Vitamin C & antioxidants fight Malaria weakness and protect Arthritis joint cartilage.' },
+          { name: 'Well-Cooked Eggs & Curd (Probiotic Dairy)', desc: 'High biological protein and calcium safe when fully cooked and freshly prepared.' },
+          { name: 'Clean Drinking Water & Safe Fluids', desc: 'Replaces fever sweat loss and supports joint lubrication.' }
+        ];
+        avoidItems = [
+          { name: 'Alcohol & Beer', desc: 'Depletes fluids in Malaria, strains liver, and aggravates Arthritis/gout flare-ups and medications.' },
+          { name: 'Raw/Undercooked Meat, Fish, Eggs & Unhygienic Street Food', desc: 'High infection risk during Malaria and triggers GI distress.' },
+          { name: 'Trans-Fat Fast Foods & Excessively Processed Fried Snacks', desc: 'Hard to digest in Malaria and accelerates Arthritis inflammation.' },
+          { name: 'For Gout-Arthritis: Organ Meats, Beer, Red Meat & Excess Sugary Drinks', desc: 'Spikes uric acid and provides empty calories during recovery.' }
+        ];
+      } else if (hasCond('malaria')) {
+        safeItems = [
+          { name: 'Soft Dal, Vegetable Soup & Well-Cooked Vegetables (Spinach, Carrots, Pumpkin)', desc: 'Light, nutrient-dense, and safe across Malaria and chronic metabolic/heart care.' },
+          { name: 'Freshly Washed Apples & Papaya', desc: 'Gentle digestive enzymes, vitamins, and fiber without excess gastric strain.' },
+          { name: 'Well-Cooked Eggs & Lean Dal Protein', desc: 'Supports hemoglobin/tissue repair safely when freshly cooked.' },
+          { name: 'Clean Drinking Water (Boiled/Purified)', desc: 'Essential hydration unless nephrologist has capped renal fluid volume.' }
+        ];
+        avoidItems = [
+          { name: 'Alcohol', desc: 'Strict hazard with antimalarial medicines and chronic liver/heart/metabolic therapy.' },
+          { name: 'Unhygienic Street Food, Raw Meat/Eggs & Unwashed Produce', desc: 'Severe gastrointestinal co-infection hazard during immune recovery.' },
+          { name: 'Contaminated/Untreated Water & Uncovered Stored Food', desc: 'Preventable source of vomiting, diarrhoea, and secondary infections.' },
+          { name: 'Very Oily, Greasy, Fried & Excessively Sweet Packaged Drinks', desc: 'Worsens nausea, blood sugar, triglycerides, and cardiac strain.' }
+        ];
+      } else if (hasCond('typhoid')) {
+        safeItems = [
+          { name: 'Soft Rice Kanji / Moong Dal Khichdi & Stewed Apples', desc: 'Gentle, low-fiber soft nutrition that protects inflamed intestinal Peyer patches.' },
+          { name: 'Soft Boiled Egg Whites & Thin Dal Soup', desc: 'High biological protein for recovery without heavy fat or gut irritation.' },
+          { name: 'Soft Steamed Carrots & Bottlegourd / Pumpkin', desc: 'Thoroughly cooked non-abrasive vegetables gentle on recovering bowel mucosa.' },
+          { name: 'Rolling-Boiled Purified Water & Safe Hydration', desc: 'Replaces fever fluid loss safely without waterborne bacterial risk.' }
+        ];
+        avoidItems = [
+          { name: 'Raw Salads, Unpeeled Fruits & Unwashed Produce', desc: 'Abrasive insoluble fiber and high risk of gut bacterial irritation/reinfection.' },
+          { name: 'Chili, Heavy Spices, Pickles & Oily/Deep-Fried Foods', desc: 'Triggers intestinal irritation, ulceration stress, and worsens metabolic/heart issues.' },
+          { name: 'Street Foods, Unpasteurized Dairy & Untreated Water', desc: 'Major source of Salmonella and secondary gastrointestinal infection.' },
+          { name: 'Alcohol & Ultra-Processed Sugary/Fast Foods', desc: 'Impairs gut healing, interacts with antibiotics, and spikes systemic inflammation.' }
+        ];
+      } else if (hasCond('arthritis')) {
+        safeItems = [
+          { name: 'Oats, Brown Rice & Millets (Measured Portions)', desc: 'Anti-inflammatory whole grains beneficial for joints, heart, and steady energy.' },
+          { name: 'Fresh Fruits (Berries, Apples, Oranges)', desc: 'Antioxidants protect cartilage without excess saturated fat.' },
+          { name: 'Nuts, Flaxseeds, Chia Seeds & Olive Oil', desc: 'Healthy omega-3/monounsaturated fats reduce inflammation and support vessels.' },
+          { name: 'Dal, Beans, Eggs & Low-Fat Curd', desc: 'Supports muscle/bone strength and metabolic balance (adjust portion if CKD).' }
+        ];
+        avoidItems = [
+          { name: 'Alcohol & Beer', desc: 'Interacts with arthritis drugs, triggers gout, and worsens BP/sugar/liver health.' },
+          { name: 'Processed Meats (Sausages, Bacon) & Red Meat', desc: 'High saturated fat, sodium, nitrates, and purines drive inflammation & vascular harm.' },
+          { name: 'Excessively Processed Trans-Fat Foods & Deep-Fried Fast Food', desc: 'Drives systemic joint and arterial inflammation.' },
+          { name: 'Sugary Pastries, Cakes, Refined Breads & High-Salt Packaged Snacks', desc: 'Spikes inflammatory cytokines, blood sugar, and fluid retention.' }
+        ];
+      }
 
       // Identify Divergent / Conflicting items based on conditions
       const divergences = [];
@@ -716,12 +903,93 @@
         });
       }
 
-      if ((c1Key === 'gerd' || c2Key === 'gerd') && (c1Key === 'heart' || c2Key === 'heart' || c1Key === 'diabetes' || c2Key === 'diabetes')) {
+      if (hasCond('malaria') && hasCond('arthritis')) {
         divergences.push({
-          food: 'Citrus Fruits & Raw Tomatoes',
-          c1: 'Heart/Diabetes: Rich in protective flavonoids and Vitamin C.',
+          food: 'Fatty Fish, Nuts & Healthy Oils (Olive Oil, Walnuts, Almonds)',
+          c1: 'Arthritis: Daily omega-3 fish & nuts/oils strongly reduce joint inflammation.',
+          c2: 'Malaria: During active fever, nausea, or diarrhoea, oily/heavy/fatty foods & raw fish are hard to digest or unsafe.',
+          rule: 'Stick to soft rice, khichdi, dal, boiled eggs, well-cooked lean meat, and clean fruits during acute Malaria fever; reintroduce nuts and well-cooked fish gradually once digestion recovers.'
+        });
+      }
+
+      if (hasCond('malaria') && (hasCond('diabetes') || hasCond('cholesterol') || hasCond('heart'))) {
+        divergences.push({
+          food: 'Soft White Rice, Ripe Bananas & Fruit Fluids / ORS',
+          c1: 'Malaria: Easy-digest carbohydrates and fluids prevent fever exhaustion and dehydration.',
+          c2: `${hasCond('diabetes') ? 'Diabetes' : 'Heart / Cholesterol'}: Simple starches and sweetened fluids spike blood sugar/triglycerides.`,
+          rule: 'Use soft moong dal khichdi, controlled fruit portions (apple/papaya), and standard low-sugar ORS only when needed for fluid loss; avoid sweet packaged drinks.'
+        });
+      }
+
+      if (hasCond('malaria') && hasCond('kidney')) {
+        divergences.push({
+          food: 'Coconut Water, Bananas, Oranges, Spinach & Extra Fluids',
+          c1: 'Malaria: Encouraged for hydration and electrolyte recovery.',
+          c2: 'Kidney Disease (CKD): High potassium and unrestricted fluids risk dangerous hyperkalemia and fluid overload.',
+          rule: 'Follow your nephrologist\'s strict daily fluid & potassium ceiling; prefer boiled apples, papaya, soft rice/dal portions, and doctor-cleared rehydration.'
+        });
+      }
+
+      if (hasCond('arthritis') && hasCond('kidney')) {
+        divergences.push({
+          food: 'Spinach, Tomatoes, Dal, Beans & Salmon/Sardines',
+          c1: 'Arthritis: Rich in anti-inflammatory phytonutrients, plant protein, and omega-3s.',
+          c2: 'Kidney Disease (CKD): High potassium (spinach/tomatoes), phosphorus, protein, and purine limits apply.',
+          rule: 'Limit tomatoes/spinach/beans per renal guidance; emphasize olive oil, apples, berries, carrots, and doctor-prescribed protein allowance.'
+        });
+      }
+
+      if (hasCond('arthritis') && hasCond('diabetes')) {
+        divergences.push({
+          food: 'Fruits (Oranges, Papaya) & Whole Grains (Oats, Millets, Brown Rice)',
+          c1: 'Arthritis: Antioxidant fruits & whole grains lower joint inflammation.',
+          c2: 'Diabetes: Carbohydrate servings must be portioned to prevent post-meal sugar spikes.',
+          rule: 'Choose low-GI berries/apples and controlled oat/millet portions paired with almonds, walnuts, dal, or egg protein.'
+        });
+      }
+
+      if (hasCond('typhoid') && (hasCond('diabetes') || hasCond('cholesterol') || hasCond('heart'))) {
+        divergences.push({
+          food: 'Soft Rice Kanji, Boiled Potatoes & Ripe Bananas',
+          c1: 'Typhoid Recovery: Soft, low-residue starches heal sensitive bowel lining safely.',
+          c2: `${hasCond('diabetes') ? 'Diabetes' : 'Heart / Cholesterol'}: High-glycemic carbs raise blood sugar or triglycerides.`,
+          rule: 'Blend thin moong dal with soft rice kanji, use stewed apple over sugary drinks, and monitor blood glucose closely until gut recovery finishes.'
+        });
+      }
+
+      if (hasCond('typhoid') && (hasCond('kidney') || hasCond('bp'))) {
+        divergences.push({
+          food: 'Coconut Water, Bananas, Potatoes & Electrolyte ORS',
+          c1: 'Typhoid Recovery: Important for hydration and replacing fever electrolyte losses.',
+          c2: `${hasCond('kidney') ? 'Kidney Disease (CKD): High potassium and fluid volume can stress failing kidneys.' : 'High BP: Standard ORS contains sodium that needs moderation.'}`,
+          rule: 'Consult your doctor on fluid/potassium/sodium limits; use small sips of approved hydration and stewed apples instead of potassium-heavy juices if CKD is present.'
+        });
+      }
+
+      if (hasCond('typhoid') && hasCond('arthritis')) {
+        divergences.push({
+          food: 'Raw Berries, Whole Oats, Millets, Nuts & Flaxseeds',
+          c1: 'Arthritis: High-fiber whole grains, raw berries, nuts & seeds calm joint inflammation.',
+          c2: 'Typhoid Recovery: Coarse insoluble fiber, seeds, and raw skins irritate sensitive intestinal mucosa.',
+          rule: 'Temporarily use peeled stewed apples, soft well-cooked oats/khichdi, boiled egg whites, and thin dal while recovering from Typhoid; resume raw berries, nuts, and seeds once bowel recovery is complete.'
+        });
+      }
+
+      if (hasCond('typhoid') && hasCond('malaria')) {
+        divergences.push({
+          food: 'Citrus Fruits (Oranges), Spinach & Well-Cooked Chicken',
+          c1: 'Malaria: Vitamin C fruits & solid proteins support strength once fever settles.',
+          c2: 'Typhoid Recovery: Acidic citrus, coarse greens, and heavy meats can irritate healing intestinal Peyer patches.',
+          rule: 'Follow stricter Typhoid soft-gut rules first (steamed soft carrots, moong khichdi, stewed apple, boiled egg whites, rolling-boiled water, and ORS) until fever resolves.'
+        });
+      }
+
+      if ((c1Key === 'gerd' || c2Key === 'gerd') && (c1Key === 'heart' || c2Key === 'heart' || c1Key === 'diabetes' || c2Key === 'diabetes' || hasCond('arthritis') || hasCond('malaria'))) {
+        divergences.push({
+          food: 'Citrus Fruits (Oranges) & Raw Tomatoes',
+          c1: 'Heart / Diabetes / Arthritis / Malaria: Rich in protective flavonoids and Vitamin C.',
           c2: 'GERD: Strongly triggers gastric acid production and esophageal burning.',
-          rule: 'Avoid raw citrus/tomatoes during reflux flares; substitute with sweet papaya or cooked pumpkin.'
+          rule: 'Avoid raw citrus/tomatoes during reflux flares; substitute with ripe papaya, apples, or cooked pumpkin/carrots.'
         });
       }
 
@@ -802,7 +1070,7 @@
         try {
           const user = JSON.parse(userStr);
           document.getElementById('user-name-display').innerText = user.name || 'User';
-          const initials = user.name ? user.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase() : 'SK';
+          const initials = user.name ? user.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase() : 'MS';
           document.querySelector('.user-avatar-circle').innerText = initials;
         } catch(e) {}
       }

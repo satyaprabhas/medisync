@@ -1,46 +1,93 @@
-# CareNest 🏥✨
-> **Your Intelligent Personal Healthcare & Recovery Companion**
+# MediSync 🏥✨
+> **Intelligent Personal Healthcare & Post-Discharge Recovery Companion**
 
-CareNest is a modern, responsive, and privacy-first digital healthcare platform designed to streamline patient discharge recovery, medicine affordability, disease-specific nutrition, and daily medication adherence.
-
----
-
-## 🌟 Key Features & Portals
-
-### 1. 📋 Discharge Summary Assistant (`discharge.html`)
-- **Vertical Master-Detail Navigation**: Seamlessly navigate across 7 post-discharge clinical modules.
-- **Medicine Schedule**: Chronological medication guide with food timing warnings and clinical purposes.
-- **Wound Care Instructions**: Step-by-step sterile dressing protocols with visual alert badges.
-- **Can I Eat This? - Food Safety Finder**: Live interactive search for permitted, restricted, and prohibited foods.
-- **Warning Signs & Emergency Hub**: Red-flag symptoms and 24/7 emergency hotline directory.
-- **1-Click Printable Care Sheet**: Dedicated high-contrast printer-friendly recovery document.
-
-### 2. 💊 Generic Medicine Finder (`medicine-finder.html`)
-- **Bioequivalent Drug Matching**: Search by brand name or active salt to find WHO-GMP and Jan Aushadhi generic equivalents.
-- **Cost Savings Calculator**: Live monthly and annual savings metrics (up to 80% price reduction).
-- **Search-Driven Exploration**: Clean initial interface with quick-action chips (*Metformin*, *Pan 40*, *Atorvastatin*, *Dolo 650*).
-- **Simulated OCR Scanner**: Visual camera demo simulating optical strip recognition and salt detection.
-
-### 3. 🥗 Disease-Based Food Advice (`food-advice.html`)
-- **8 Chronic Health Conditions**: Type 2 Diabetes, Hypertension, CKD, High Cholesterol, Heart Disease, Fatty Liver, Thyroid, and GERD.
-- **3-Tier Food Categorization**: Recommended (🟢), Limit (🟡), and Strictly Avoid (🔴) lists.
-- **Simplified 3-Card Dual Condition Consensus**: Compares any two health issues simultaneously and provides clear clinical priority rules.
-
-### 4. 🍽️ Personalized Daily Diet Planner (`diet-planner.html`)
-- **Nutritional Profiling**: Input age, height, weight, activity level, and medical conditions to calculate daily calorie & macro targets.
-- **5 Daily Meal Slots**: Breakfast, Mid-Morning Snack, Lunch, Evening Snack, Dinner with SVG meal graphics.
-- **Equal-Nutrient Food Swapper**: Swap any disliked meal item with a nutritionally equivalent alternative.
-- **End-of-Day Nutrient & Deficiency Tracker**: Full vitamin & mineral absorption analysis and clinical deficiency alerts.
-- **Adaptive Satiety & Hunger Feedback**: Automatic next-day plan calibration (+175 to +300 kcal high-satiety foods) based on daily hunger assessment.
-
-### 5. ⏰ Medicine Reminder & Alarm Hub (`reminders.html`)
-- **Custom Dose Management**: Add medications with exact times, tablet photo previews, dosage, and food instructions.
-- **Live Interactive Demo Alarm**: Visual and audio alarm simulation with Snooze (5 min) and "Mark Taken" buttons.
-- **Real-Time Adherence Logging**: Visual streak tracker and weekly compliance rates.
-
-### 6. 📁 Secure Medical Document Vault (`document-vault.html`)
-- Encrypted local storage simulation for prescriptions, lab reports, discharge cards, and insurance claims.
+MediSync is a full-stack, bilingual (**English & తెలుగు**), privacy-focused digital healthcare platform built to help patients and families manage post-hospital discharge recovery, generic medicine affordability, condition-specific Indian nutrition, medication alarms, and medical records from one unified workspace.
 
 ---
 
+## 🌟 Core Modules & Portals
 
+| Module | File | Highlights |
+| :--- | :--- | :--- |
+| **Authentication & Per-User Isolation** | `index.html`, `api-config.js` | Login & registration with credential validation, demo access, and strict per-user `localStorage` + backend data isolation. |
+| **Portal Hub** | `dashboard.html` | Clean 6-portal healthcare dashboard with user profile header and quick access to all recovery tools. |
+| **Discharge Summary Assistant** | `discharge.html`, `discharge-data.js`, `clinical-drug-master.js` | OCR/text parsing for discharge summaries, 7 recovery modules, drug-timing staggering, conflict alerts, 1-click printable Care Sheet, and direct sync to Medicine Reminders. |
+| **Generic Medicine Finder** | `medicine-finder.html`, `medicines-data.js` | Bioequivalent generic search by brand or active salt, Jan Aushadhi cost-savings calculator, and simulated strip scanner. |
+| **Disease-Based Food Advice** | `food-advice.html` | Diet guidance across 8 chronic conditions with Recommended / Limit / Avoid tiers and side-by-side dual-condition consensus rules. |
+| **Personalized Daily Diet Planner** | `diet-planner.html` | BMI/calorie/hydration calculator, 5 daily Indian meal slots, equal-nutrient dish swapper, deficiency tracking, and printable diet sheet. |
+| **Medicine Reminders & Voice Alarms** | `reminders.html`, `carenest-alarm.js`, `telegram-service.js` | Real-time browser alarm modal, bilingual English & Telugu voice alerts (`SpeechSynthesis`), duplicate prevention, and optional Telegram bot reminders. |
+| **Medical Document Vault** | `document-vault.html` | Upload, preview, filter, export CSV, and manage clinical documents with real-time storage quota tracking. |
+| **Seasonal Prevention & Profile** | `seasonal.html`, `profile.html` | Weather-triggered illness checklists, health profile preferences, and JSON data export. |
+| **Multilingual Engine** | `carenest-language.js` | Offline English (`EN`) and Telugu (`తెలుగు`) translation engine across pages, print sheets, and voice alerts. |
+
+---
+
+## 📁 Repository Structure
+
+```text
+MediSync/
+├── index.html                 # Sign In / Create Account entry page
+├── dashboard.html             # Main 6-portal healthcare dashboard
+├── discharge.html             # Discharge Summary Assistant & Care Sheet generator
+├── medicine-finder.html       # Generic Medicine & Bioequivalence Finder
+├── food-advice.html           # Disease-Based Food Advice & Dual-Condition Consensus
+├── diet-planner.html          # Personalized Indian Daily Diet & Hydration Planner
+├── reminders.html             # Medicine Reminders, Voice Timetable & Alarm Hub
+├── document-vault.html        # Medical Document Vault (upload, preview, CSV export)
+├── seasonal.html              # Seasonal Disease Prevention & Checklists
+├── profile.html               # User Profile, Language & Health Preferences
+├── styles.css                 # Shared design system & responsive portal styling
+├── api-config.js              # API base URL helper & per-user session isolation
+├── carenest-language.js       # Offline English / Telugu translation engine
+├── carenest-alarm.js          # Cross-portal medicine alarm & TTS voice scheduler
+├── discharge-data.js          # Sample clinical cases & discharge parser
+├── clinical-drug-master.js    # Clinical drug dictionary & fuzzy OCR matcher
+├── medicines-data.js          # Generic medicine & Jan Aushadhi reference catalog
+├── server.js                  # Express REST API, static server & persistence layer
+├── telegram-service.js        # Optional Telegram medicine reminder bot & scheduler
+├── data/                      # Local JSON persistence (auto-created on first run)
+├── uploads/                   # Uploaded documents & tablet photos
+├── .env.example               # Environment variable template
+├── render.yaml                # Render deployment blueprint
+└── package.json               # Node.js dependencies & scripts
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript, Web Audio API, Web Speech API (`te-IN` / `en-IN`), Tesseract.js
+- **Backend**: Node.js (`>=18`), Express.js, Multer (file uploads), CORS
+- **Persistence**: Local JSON (`data/db.json`, auto-initialized) with optional MongoDB Atlas (`Mongoose`) cloud sync
+- **Alerts**: Real-time cross-portal browser alarms + optional Telegram Bot API scheduler
+
+---
+
+## 🚀 Quick Start (Local)
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/satyaprabhas/medisync.git
+   cd medisync
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment (optional)**
+   ```bash
+   cp .env.example .env
+   ```
+   *(Works out-of-the-box without `.env`: defaults to port `8080` and local JSON persistence in `data/db.json`.)*
+
+4. **Start the server**
+   ```bash
+   npm start
+   ```
+
+5. **Open in browser**
+   - Visit `http://localhost:8080`
+   - **Demo Login**: `demo@medisync.com` / `demo123` (or click **One-Click Login**)
+   - **New Accounts**: Click **Create Account** to register a fresh account with completely isolated data.

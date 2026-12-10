@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareNest - Your Personal Healthcare Companion</title>
+  <title>MediSync - Your Personal Healthcare Companion</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -565,7 +565,7 @@
       <!-- LEFT SIDE: Image Fills Completely Half of the Page -->
       <aside class="auth-brand-side">
         <!-- Background Hero Image Filling 100% of this half -->
-        <img src="login-hero.jpg?v=clean" alt="CareNest Healthcare Companion" class="brand-hero-full-bg" />
+        <img src="login-hero.jpg?v=clean" alt="MediSync Healthcare Companion" class="brand-hero-full-bg" />
 
         <!-- Overlaid Brand Elements Above & Below the visual -->
         <div class="brand-content-layer">
@@ -579,7 +579,7 @@
               </svg>
             </div>
             <div class="brand-headline-group">
-              <h1>CareNest</h1>
+              <h1>MediSync</h1>
               <span>Healthcare Companion</span>
             </div>
           </div>
@@ -647,23 +647,26 @@
         <div class="demo-oneclick-box">
           <div class="demo-info-text">
             <strong>🚀 Instant Review Access</strong>
-            <span>Pre-filled demo: <code>demo@carenest.com</code> / <code>demo123</code></span>
+            <span>Pre-filled demo: <code>demo@medisync.com</code> / <code>demo123</code></span>
           </div>
           <button type="button" class="btn-oneclick-demo" onclick="performDemoLogin()">
             One-Click Login →
           </button>
         </div>
 
+        <!-- Auth Error Message Banner -->
+        <div id="auth-error-msg" role="alert" style="display: none; width: 100%; max-width: 440px; margin: 0 auto 14px; padding: 11px 14px; border-radius: 10px; background: #fef2f2; border: 1.5px solid #fecaca; color: #b91c1c; font-size: 13px; font-weight: 600; box-sizing: border-box;"></div>
+
         <!-- SIGN IN FORM -->
         <form id="login-form-element" onsubmit="handleFormLogin(event)">
-          <h2 class="form-heading-title">Welcome to CareNest</h2>
+          <h2 class="form-heading-title">Welcome to MediSync</h2>
           <p class="form-subtext">Access your 6 healthcare portals and health records.</p>
 
           <div class="form-field">
             <label for="input-email">Email or Username</label>
             <div class="input-icon-box">
               <svg class="prefix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <input type="email" id="input-email" class="auth-input" placeholder="demo@carenest.com" required value="demo@carenest.com">
+              <input type="email" id="input-email" class="auth-input" placeholder="demo@medisync.com" required value="demo@medisync.com">
             </div>
           </div>
 
@@ -694,7 +697,7 @@
         <!-- REGISTER FORM (Hidden by default) -->
         <form id="register-form-element" style="display: none;" onsubmit="handleFormRegister(event)">
           <h2 class="form-heading-title">Create Your Account</h2>
-          <p class="form-subtext">Join CareNest to manage your personal & family health.</p>
+          <p class="form-subtext">Join MediSync to manage your personal & family health.</p>
 
           <div class="form-field">
             <label for="reg-name">Full Name</label>
@@ -729,7 +732,7 @@
         </form>
 
         <div style="margin-top: 18px; text-align: center; font-size: 12px; color: #94a3b8; display: flex; justify-content: center; align-items: center; gap: 10px;">
-          <span>© 2026 CareNest</span>
+          <span>© 2026 MediSync</span>
           <span>•</span>
         </div>
       </main>
@@ -738,7 +741,106 @@
   </div>
 
   <script>
+    const MEDISYNC_LOCAL_USERS_KEY = 'medisync_registered_users';
+    const BUILTIN_DEMO_ACCOUNTS = [
+      {
+        name: 'Santhosh Kumar',
+        email: 'demo@medisync.com',
+        password: 'demo123',
+        language: 'en',
+        dietPreference: 'vegetarian',
+        joinDate: '2026-01-15'
+      },
+      {
+        name: 'Dr. Santhosh Kumar',
+        email: 'santhosh@medisync.org',
+        password: 'password123',
+        language: 'en',
+        dietPreference: 'vegetarian',
+        joinDate: '2026-01-15'
+      }
+    ];
+
+    function showAuthError(msg) {
+      const box = document.getElementById('auth-error-msg');
+      if (box) {
+        box.textContent = '⚠️ ' + msg;
+        box.style.display = 'block';
+      } else {
+        alert(msg);
+      }
+    }
+
+    function clearAuthError() {
+      const box = document.getElementById('auth-error-msg');
+      if (box) {
+        box.textContent = '';
+        box.style.display = 'none';
+      }
+    }
+
+    function getLocalRegisteredUsers() {
+      try {
+        const raw = localStorage.getItem(MEDISYNC_LOCAL_USERS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalRegisteredUser(userRec) {
+      try {
+        const users = getLocalRegisteredUsers();
+        const normEmail = String(userRec.email || '').trim().toLowerCase();
+        const idx = users.findIndex(u => String(u.email || '').trim().toLowerCase() === normEmail);
+        const entry = {
+          name: userRec.name,
+          email: normEmail,
+          password: userRec.password,
+          language: userRec.language || 'en',
+          dietPreference: userRec.dietPreference || 'vegetarian',
+          joinDate: userRec.joinDate || new Date().toISOString().split('T')[0],
+          localOnly: !!userRec.localOnly
+        };
+        if (idx !== -1) {
+          users[idx] = entry;
+        } else {
+          users.push(entry);
+        }
+        localStorage.setItem(MEDISYNC_LOCAL_USERS_KEY, JSON.stringify(users));
+      } catch (e) {}
+    }
+
+    function findLocalCredentialMatch(email, password) {
+      const normEmail = String(email || '').trim().toLowerCase();
+      const allUsers = [...BUILTIN_DEMO_ACCOUNTS, ...getLocalRegisteredUsers()];
+      return allUsers.find(
+        u => String(u.email || '').trim().toLowerCase() === normEmail && u.password === password
+      ) || null;
+    }
+
+    function findLocalUserByEmail(email) {
+      const normEmail = String(email || '').trim().toLowerCase();
+      const allUsers = [...BUILTIN_DEMO_ACCOUNTS, ...getLocalRegisteredUsers()];
+      return allUsers.find(u => String(u.email || '').trim().toLowerCase() === normEmail) || null;
+    }
+
+    function toPublicUser(u) {
+      return {
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        initials: u.initials,
+        role: u.role,
+        language: u.language || 'en',
+        dietPreference: u.dietPreference || 'vegetarian',
+        joinDate: u.joinDate || new Date().toISOString().split('T')[0]
+      };
+    }
+
     function toggleAuthMode(mode) {
+      clearAuthError();
       const loginTab = document.getElementById('tab-login');
       const regTab = document.getElementById('tab-register');
       const loginForm = document.getElementById('login-form-element');
@@ -769,88 +871,153 @@
     }
 
     function performDemoLogin() {
+      clearAuthError();
       const demoUser = {
         name: 'Santhosh Kumar',
-        email: 'demo@carenest.com',
+        email: 'demo@medisync.com',
         language: 'en',
         dietPreference: 'vegetarian',
         joinDate: '2026-01-15'
       };
-      localStorage.setItem('carenest_user', JSON.stringify(demoUser));
+      switchMediSyncUserSession(demoUser);
       localStorage.setItem('carenest_logged_in', 'true');
       window.location.href = 'dashboard.html';
     }
 
     async function handleFormLogin(e) {
       e.preventDefault();
-      const email = document.getElementById('input-email').value.trim();
+      clearAuthError();
+      const email = document.getElementById('input-email').value.trim().toLowerCase();
       const password = document.getElementById('input-password').value;
 
+      if (!email || !password) {
+        showAuthError('Please enter both your email and password.');
+        return;
+      }
+
+      let serverReachable = false;
       try {
         const res = await fetch(getCareNestApiUrl('/api/auth/login'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
         });
+        serverReachable = true;
+
         if (res.ok) {
           const data = await res.json();
-          localStorage.setItem('carenest_user', JSON.stringify(data.user));
+          const safeUser = toPublicUser(data.user || { email, name: email.split('@')[0] });
+          saveLocalRegisteredUser({ ...safeUser, password, localOnly: false });
+          switchMediSyncUserSession(safeUser);
           localStorage.setItem('carenest_logged_in', 'true');
           window.location.href = 'dashboard.html';
           return;
         }
+
+        const localOnlyMatch = getLocalRegisteredUsers().find(
+          u => u.localOnly && String(u.email || '').trim().toLowerCase() === email && u.password === password
+        );
+        if (localOnlyMatch) {
+          switchMediSyncUserSession(toPublicUser(localOnlyMatch));
+          localStorage.setItem('carenest_logged_in', 'true');
+          window.location.href = 'dashboard.html';
+          return;
+        }
+
+        let errMsg = 'Invalid email or password. Please check your credentials or create an account.';
+        try {
+          const errData = await res.json();
+          if (errData && errData.error) errMsg = errData.error;
+        } catch (_) {}
+        showAuthError(errMsg);
+        return;
       } catch (err) {
-        console.log('Backend offline or static mode, logging in locally:', err);
+        if (serverReachable) return;
+        console.log('Backend offline or static mode, validating credentials locally:', err);
       }
 
-      // Local fallback
-      const user = {
-        name: email.includes('@') ? email.split('@')[0].replace('.', ' ') : 'Santhosh Kumar',
-        email: email,
-        language: 'en',
-        dietPreference: 'vegetarian',
-        joinDate: '2026-01-15'
-      };
-      localStorage.setItem('carenest_user', JSON.stringify(user));
+      const matched = findLocalCredentialMatch(email, password);
+      if (!matched) {
+        showAuthError('Invalid email or password. No registered account matched — please Create Account first.');
+        return;
+      }
+
+      switchMediSyncUserSession(toPublicUser(matched));
       localStorage.setItem('carenest_logged_in', 'true');
       window.location.href = 'dashboard.html';
     }
 
     async function handleFormRegister(e) {
       e.preventDefault();
+      clearAuthError();
       const name = document.getElementById('reg-name').value.trim();
-      const email = document.getElementById('reg-email').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
       const password = document.getElementById('reg-password').value;
 
+      if (!name || !email || !password) {
+        showAuthError('Please fill in your full name, email, and password.');
+        return;
+      }
+      if (password.length < 6) {
+        showAuthError('Password must be at least 6 characters long.');
+        return;
+      }
+
+      let serverReachable = false;
       try {
         const res = await fetch(getCareNestApiUrl('/api/auth/register'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, password })
         });
+        serverReachable = true;
+
         if (res.ok) {
           const data = await res.json();
-          localStorage.setItem('carenest_user', JSON.stringify(data.user));
+          const safeUser = toPublicUser({
+            ...(data.user || {}),
+            name: (data.user && data.user.name) || name,
+            email: (data.user && data.user.email) || email,
+            joinDate: new Date().toISOString().split('T')[0]
+          });
+          saveLocalRegisteredUser({ ...safeUser, password, localOnly: false });
+          switchMediSyncUserSession(safeUser);
           localStorage.setItem('carenest_logged_in', 'true');
-          alert("✅ Registration successful on CareNest Backend! Welcome.");
+          alert("✅ Registration successful! Welcome to MediSync.");
           window.location.href = 'dashboard.html';
           return;
         }
+
+        let errMsg = 'Registration failed. Please check your details.';
+        try {
+          const errData = await res.json();
+          if (errData && errData.error) errMsg = errData.error;
+        } catch (_) {}
+        showAuthError(errMsg);
+        return;
       } catch (err) {
+        if (serverReachable) return;
         console.log('Backend offline or static mode, registering locally:', err);
       }
 
-      // Local fallback
-      const user = {
-        name: name || 'Santhosh Kumar',
-        email: email || 'user@carenest.com',
+      if (findLocalUserByEmail(email)) {
+        showAuthError('An account with this email already exists. Please Sign In instead.');
+        return;
+      }
+
+      const newUser = {
+        name,
+        email,
+        password,
         language: 'en',
         dietPreference: 'vegetarian',
-        joinDate: new Date().toISOString().split('T')[0]
+        joinDate: new Date().toISOString().split('T')[0],
+        localOnly: true
       };
-      localStorage.setItem('carenest_user', JSON.stringify(user));
+      saveLocalRegisteredUser(newUser);
+      switchMediSyncUserSession(toPublicUser(newUser));
       localStorage.setItem('carenest_logged_in', 'true');
-      alert("✅ Registration successful! Welcome to CareNest.");
+      alert("✅ Registration successful! Welcome to MediSync.");
       window.location.href = 'dashboard.html';
     }
   </script>

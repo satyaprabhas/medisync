@@ -1,5 +1,5 @@
 /**
- * CareNest Comprehensive Clinical Drug Master & Fuzzy OCR Matcher
+ * MediSync Comprehensive Clinical Drug Master & Fuzzy OCR Matcher
  * Contains 220+ widely prescribed Indian medications with brand aliases, generic salts,
  * standard dosages, clinical indications, daypart slots, and OCR typo correction.
  */
@@ -7,9 +7,13 @@
 (function (root) {
   'use strict';
 
-  // Strict Blacklist: Lines containing these administrative, vital, or lab terms
-  // must NEVER be mistakenly identified as prescribed medicines.
-  const NON_MED_BLACKLIST_REGEX = /\b(investigation|laboratory|creatinine|hemoglobin|haemoglobin|platelet|bilirubin|wbc|rbc|tlc|dlc|urea|serum|blood\s*sugar|fbs|ppbs|rbs|hba1c|lipid|cholesterol|triglyceride|electrolyte|sodium|potassium|urine|culture|bp|pulse|spo2|temperature|temp|afebrile|vitals|examination|admission|discharge|consultant|department|ward|bed\s*no|ipd|opd|mrn|history|complaint|diagnos|impression|course|operative|procedure|incision|anesthesia|dressing|suture|normal\s*saline|fluid|instruction|warning|review|doctor|signature|seal|reg\s*no|summary|patient\s*name|hospital|address|phone|email)\b/i;
+  // Strict Blacklist: Administrative, vitals, and lab lines must never match as medications
+  // Strict Blacklist: Administrative, vitals, IV fluids, and diagnostic notations must never match as oral discharge pills
+  const LAB_OR_HEADER_VALUE_REGEX = /\b(?:mg\/dl|g\/dl|gm\/dl|mmol\/l|meq\/l|u\/l|iu\/l|mmhg|beats\/min|bpm|cells\/cumm|\/cu\.?mm|ml\/hr|gtt\/min)\b|^\s*(?:bp|hr|pr|rr|wt|ht|bmi|bsl|spo2|temp|temperature|hb|hba1c|wbc|rbc|tlc|dlc|cbc|lft|kft|rft|ecg|cxr|usg|mri|ct|tsh|urea|creatinine|bilirubin|fbs|ppbs|rbs|vitals?|investigations?|laboratory|address|phone|email|reg\.?\s*no|uhid|mrn|ipd|opd|bed\s*no|patient\s*name|admission|discharge\s*date|final\s*diagnosis|diagnosis|dietary\s*advice|wound\s*care|hospital\s*course|follow[\s-]*up|warning\s*signs|s\.?\s*no\.?\s*\||sr\.?\s*no\.?\s*\|)\b/i;
+  const PHARM_FORM_REGEX = /\b(?:tab|tabs|tabl|tah|7ab|tablet|tablets|cap|caps|cop|capsule|capsules|inj|lnj|injection|syp|syr|syrup|susp|suspension|sol|solution|oint|ointment|ung|drop|drops|gtt|gel|cr|cream|lot|lotion|inhal|inhaler|rotacap|spray|sachet|powd|powder|gran|granules|supp|suppository|pess|pessary|garg|gargle|mouthwash|neb|nebulizer|amp|ampoule|vial|patch|ors|ophth|otic|sr|cr|er|xr|dr|mr|ec|dt|odt|chew|rx)\b|℞|^\s*(?:\d+[\.\)\-]\s*)?[TC]\.\s+[A-Za-z]/i;
+  const MED_STRENGTH_OR_FREQ_REGEX = /\b(?:\d+(?:\.\d+)?\s*(?:mg|mq|mcg|μg|µg|gm|g|ml|l|mmol|meq|units?|iu|u|tsp|tbsp)|1-0-1|1-0-0|0-0-1|0-1-0|1-1-1|1-1-0|0-1-1|1-1-1-1|(?:½|¼|1½)-0-(?:½|¼)|od|bd|bid|tid|tds|qid|qds|qd|qod|hs|sos|prn|stat|om|on|mane|nocte?|qh|q\d+h|ac|pc|bbf|abf|bbl|abl|bbd|abd|a\/f|b\/f|po|sl|bucc|inh|neb|oph|otic|td|gtt)\b/i;
+  const NON_MED_BLACKLIST_REGEX = /\b(investigation|laboratory|creatinine|hemoglobin|haemoglobin|platelet|bilirubin|wbc|rbc|tlc|dlc|cbc|lft|kft|rft|ecg|cxr|usg|mri|tsh|urea|serum|blood\s*sugar|bsl|fbs|ppbs|rbs|hba1c|lipid|cholesterol|triglyceride|electrolyte|sodium|potassium|urine|culture|bp|pulse|spo2|temperature|temp|afebrile|vitals|examination|admission|discharge|consultant|department|ward|bed\s*no|ipd|opd|mrn|history|complaint|diagnos|impression|course|operative|procedure|incision|anesthesia|dressing|suture|normal\s*saline|fluid|instruction|warning|review|doctor|signature|seal|reg\s*no|summary|patient\s*name|hospital|address|phone|email|avoid|spicy|curries|fruits|vegetables|water|dietary|dehydration|sprain|ivf|dns|rl)\b/i;
+  const GENERIC_CHEMICAL_NOISE_WORDS = /^(?:tablet|tablets|tabs|tab|capsule|capsules|caps|cap|syrup|solution|injection|ointment|cream|powder|sachet|concentrate|retard|plus|forte|daily|chewable|release|extended|sustained|prolonged|coated|plain|topical|oral|liquid|spray|gel|drops|eye|ear|nasal|wash|pack|strip|gargle|mouthwash|pessary|suppository|granules|ampoule|vial|patch|nebulizer|dispersible|ophthalmic|otic|sublingual|buccal|transdermal|sodium|calcium|potassium|chloride|phosphate|sulfate|sulphate|oxide|carbonate|hydroxide|maleate|tartrate|succinate|fumarate|besylate|mesylate|gluconate|citrate|hydrate|monohydrate|trihydrate|acid|water|milk|sugar|salt|zinc|iron|vitamin|vitamins|saline|tract|normal|clean|wound|acidity|spicy|fever|cough|pain|fluid|mild|acute|food|meal|meals|with|after|before|take|days|week|weeks|high|good|once|twice|thrice|night|morning|evening|afternoon|bedtime|mane|nocte|stat|alternate)$/i;
 
   const CLINICAL_DRUG_MASTER = [
     // ----------------------------------------------------
@@ -1370,6 +1374,18 @@
       relation: 'After Food (Morning, Evening)',
       slots: ['morning', 'evening'],
       purpose: 'Triple action: relieves incision pain, reduces hematoma, and resolves surgical edema'
+    },
+    {
+      id: 'cd-emanzend',
+      name: 'Emanzen-D (Diclofenac 50mg + Serratiopeptidase 10mg)',
+      brand: 'Emanzen-D',
+      generic: 'Diclofenac Sodium + Serratiopeptidase',
+      aliases: ['emanzen d', 'emanzen', 'emanzol d'],
+      dose: '1 Tablet (50mg/10mg)',
+      category: 'Anti-inflammatory Enzyme',
+      relation: 'After Food (Morning, Evening)',
+      slots: ['morning', 'evening'],
+      purpose: 'Anti-inflammatory enzyme & analgesic reducing surgical swelling and post-op pain'
     },
     {
       id: 'cd-tram50',
@@ -2925,16 +2941,18 @@
 }
   ];
 
-  // Helper: Normalize OCR noisy text strings
+  // Helper: Normalize OCR noisy text strings consistently regardless of UPPER/lowercase
   function normalizeOcrToken(str) {
     if (!str) return '';
     return str
-      .replace(/[0oO]/g, 'o')
-      .replace(/[1lI|!]/g, 'l')
-      .replace(/[5sS$]/g, 's')
-      .replace(/[@]/g, 'a')
-      .replace(/[8B]/g, 'b')
       .toLowerCase()
+      .replace(/[0o]/g, 'o')
+      .replace(/[1li|!]/g, 'l')
+      .replace(/[5s$]/g, 's')
+      .replace(/[@]/g, 'a')
+      .replace(/[8b]/g, 'b')
+      .replace(/rn/g, 'm')
+      .replace(/vv/g, 'w')
       .replace(/[^a-z0-9]/g, '');
   }
 
@@ -2972,146 +2990,415 @@
     return (longer.length - dist) / longer.length;
   }
 
+  function extractExplicitTimesFromLine(text) {
+    const timesMap = {};
+    if (!text) return timesMap;
+    const re = /\b(\d{1,2}):(\d{2})\s*(AM|PM)\b/gi;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      let hr = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      const ap = m[3].toUpperCase();
+      if (hr < 1 || hr > 12 || min < 0 || min > 59) continue;
+      const formatted = `${String(hr).padStart(2, '0')}:${String(min).padStart(2, '0')} ${ap}`;
+      let hr24 = hr;
+      if (ap === 'AM') hr24 = hr === 12 ? 0 : hr;
+      else hr24 = hr === 12 ? 12 : hr + 12;
+
+      const leftSeg = text.slice(Math.max(0, m.index - 22), m.index).split(/[,;]|\band\b|\bor\b|\|/i).pop() || '';
+      const rightSeg = (text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 24)).split(/[,;]|\band\b|\bor\b|\|/i)[0]) || '';
+      const ctxWindow = rightSeg + ' ' + leftSeg;
+      let targetSlot = '';
+      if (/\bbedtime\b|\bnight\b|\bhs\b|\bnocte?\b/i.test(ctxWindow) && !/\bmorning\b|\bafternoon\b|\bevening\b/i.test(ctxWindow)) targetSlot = 'bedtime';
+      else if (/\bafternoon\b/i.test(ctxWindow) && !/\bmorning\b|\bevening\b|\bnight\b|\bbedtime\b/i.test(ctxWindow)) targetSlot = 'afternoon';
+      else if (/\bevening\b/i.test(ctxWindow) && !/\bmorning\b|\bafternoon\b|\bnight\b|\bbedtime\b/i.test(ctxWindow)) targetSlot = 'evening';
+      else if (/\bmorning\b/i.test(ctxWindow) && !/\bafternoon\b|\bevening\b|\bnight\b|\bbedtime\b/i.test(ctxWindow)) targetSlot = 'morning';
+
+      if (!targetSlot) {
+        if (hr24 >= 4 && hr24 < 12) targetSlot = 'morning';
+        else if (hr24 >= 12 && hr24 < 17) targetSlot = 'afternoon';
+        else if (hr24 >= 17 && hr24 < 22) targetSlot = 'evening';
+        else targetSlot = 'bedtime';
+      }
+
+      if (!timesMap[targetSlot]) timesMap[targetSlot] = formatted;
+    }
+    return timesMap;
+  }
+
+  function extractExplicitDoseFromLine(text) {
+    if (!text) return null;
+    const normT = text.replace(/[μµ]g/gi, 'mcg');
+    // Check combination doses like "100mg + 325mg" or "500mg / 125mg" or "40mg/5mg"
+    const combo = normT.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mq|mcg|gm|g|ml|iu|u|units|meq|mmol)?\s*[+/]\s*\d+(?:\.\d+)?\s*(?:mg|mq|mcg|gm|g|ml|iu|u|units|meq|mmol))\b/i);
+    if (combo) return combo[1].replace(/\bmq\b/gi, 'mg').replace(/\s+/g, ' ').replace(/\s*\/\s*/g, '/');
+    const single = normT.match(/\b(\d+(?:,\d{3})*(?:\.\d+)?\s*(?:mg|mq|mcg|gm|g|ml|l|meq|mmol|units?|iu|u|%))(?=\b|\s|$|\/)/i);
+    if (single) {
+      return single[1]
+        .replace(/\bmq\b/gi, 'mg')
+        .replace(/(\d)\s*u$/i, '$1 Units')
+        .replace(/\s+/g, '');
+    }
+    const gttMatch = normT.match(/\bgtt\.?\s*(III|II|I|\d+)\b/i);
+    if (gttMatch) {
+      const romanMap = { I: '1', II: '2', III: '3' };
+      const cnt = romanMap[gttMatch[1].toUpperCase()] || gttMatch[1];
+      return `${cnt} Drop${cnt === '1' ? '' : 's'}`;
+    }
+    const fracMatch = normT.match(/(?:^|\s)(\d+\s*½|½|¼|¾|\d+\/\d+)\s*(?:tab|tablet|cap|capsule|tsp|tbsp)?\b/i)
+      || normT.match(/\b(\d+\s*(?:tsp|tbsp|puffs?|drops?|gtt|sachets?|tabs?|tablets?|caps?|capsules?))\b/i);
+    if (fracMatch && (PHARM_FORM_REGEX.test(normT) || /[½¼¾]/.test(fracMatch[1]))) return fracMatch[1].trim();
+    return null;
+  }
+
   // Master Matching Function:
-  // Given a raw scanned line, checks whether it is a real medicine, matches against 220+ catalog,
-  // normalizes OCR misreads, and returns clean structured clinical entity or null.
+  // Given a raw scanned line, checks whether it is a real medicine, matches against 200+ catalog,
+  // preserves exact scanned dosage/timings, and rejects irrelevant non-medication lines.
   function matchPrescriptionLine(line) {
     if (!line || typeof line !== 'string') return null;
-    const trimmed = line.trim();
+    const trimmed = line.replace(/\s*\|\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
     if (trimmed.length < 3) return null;
 
-    // Check Blacklist: administrative, vitals, or laboratory words must NEVER be medicines
-    if (NON_MED_BLACKLIST_REGEX.test(trimmed)) {
+    // Reject table header rows
+    if (/^(?:s\.?\s*no|sr\.?\s*no|sl\.?\s*no|#)?\s*(?:medicine|drug|medication|brand)\s+(?:name)?.*(?:dose|dosage|freq|frequency|timing|duration)/i.test(trimmed)) {
+      return null;
+    }
+
+    // Strict lab/vitals/diagnosis/diet prose checks
+    const hasPharmForm = /^\s*(?:\d+[\.\)\-]\s*)?(?:tab|tablet|tablets|cap|capsule|capsules|inj|injection|syp|syrup|susp|suspension|oint|ointment|drop|drops|gel|inhaler|rotacap|spray|cream|sachet|powder|rx)\b/i.test(trimmed) ||
+      PHARM_FORM_REGEX.test(trimmed);
+    const hasDoseOrFreq = MED_STRENGTH_OR_FREQ_REGEX.test(trimmed);
+
+    if (!hasPharmForm && LAB_OR_HEADER_VALUE_REGEX.test(trimmed)) {
+      return null;
+    }
+    // Reject nutrition / care prose lines like "Avoid acidity", "Low salt diet", "Normal Saline 100ml daily"
+    if (/\b(?:normal\s*saline|avoid\s+|keep\s+salt|drink\s+\d|sugar\s*>|rbs\s*[:=]|hba1c\s*[:=]|spo2|oxygen\s+saturation|blood\s+pressure|return\s+if|follow[\s-]*up|review\s+with)\b/i.test(trimmed) && !/^\s*(?:\d+[\.\)\-]\s*)?(?:tab|tablet|cap|capsule|inj|injection|syp|syrup|rx)\b/i.test(trimmed)) {
+      return null;
+    }
+    if (NON_MED_BLACKLIST_REGEX.test(trimmed) && !hasPharmForm && !hasDoseOrFreq) {
       return null;
     }
 
     const cleanLine = trimmed
-      .replace(/^\d+[\.\)\-]\s*/, '')
-      .replace(/^(?:tab|cap|inj|syp|susp|oint|rx|r\/)[\.\s]*/i, '')
+      .replace(/^\d+[\.\)\-\s]+/, '')
+      .replace(/^(?:tablets?|tabl?|tabs?|tah|7ab|tab|capsules?|caps?|cop|cap|injections?|inj|lnj|syrups?|syp|syr|suspension|susp|ointment|oint|drops?|rx|r\/|[TC])\s*[\.:]?\s+/i, '')
       .trim();
 
-    const normalizedLine = normalizeOcrToken(cleanLine);
+    const explicitDose = extractExplicitDoseFromLine(trimmed);
+    const explicitDoseNum = explicitDose ? (explicitDose.match(/(\d+(?:\.\d+)?)/) || [])[1] : null;
 
-    // 1. Exact or Alias Match in Master Catalog
+    // Tokenize scanned line cleanly on word/punctuation boundaries (no cross-word concatenation false matches!)
+    const rawTokens = cleanLine.split(/[\s,;/()\[\]\-:]+/).filter(Boolean);
+    const normWordTokens = rawTokens
+      .map(t => normalizeOcrToken(t))
+      .filter(t => t.length >= 2 && !/^\d+(?:mg|mcg|gm|ml|iu|units)?$/i.test(t));
+
+    // Also include adjacent token bigrams for hyphenated/spaced brands ("pan d", "telma am", "zerodol p")
+    const bigramTokens = [];
+    for (let k = 0; k < rawTokens.length - 1; k++) {
+      const a = normalizeOcrToken(rawTokens[k]);
+      const b = normalizeOcrToken(rawTokens[k + 1]);
+      if (a && b && !/^\d+$/.test(a)) {
+        bigramTokens.push(a + b);
+      }
+    }
+
+    // 1. Exact Token/Phrase or Strict OCR-Fuzzy Match in Master Catalog
     let bestMatch = null;
     let highestScore = 0;
 
     for (let i = 0; i < CLINICAL_DRUG_MASTER.length; i++) {
       const med = CLINICAL_DRUG_MASTER[i];
-      const matchTargets = [med.name, med.brand, med.generic, ...(med.aliases || [])];
-      const allTargets = [];
+      const primaryTargets = [med.name, med.brand, med.generic, ...(med.aliases || [])];
+      const targetsToCheck = [];
 
-      matchTargets.forEach(tgt => {
+      primaryTargets.forEach(tgt => {
         if (!tgt) return;
-        allTargets.push(tgt);
-        // Add single constituent root words (e.g. "Cefuroxime" from "Cefuroxime Axetil", "Lactulose" from "Lactulose Solution")
-        tgt.split(/[\s,+/]+/).forEach(word => {
+        // Clean target without strength tokens like "40mg", "500mg"
+        const cleanedTargetPhrase = tgt
+          .replace(/\b\d+(?:,\d{3})*(?:\.\d+)?\s*(?:mg|mcg|gm|g|ml|iu|units|%)\b/gi, '')
+          .replace(/[+/]/g, ' ')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+
+        const normPhrase = normalizeOcrToken(cleanedTargetPhrase);
+        if (normPhrase.length >= 3 && !GENERIC_CHEMICAL_NOISE_WORDS.test(cleanedTargetPhrase)) {
+          targetsToCheck.push({ norm: normPhrase, isFull: true });
+        }
+
+        // Individual constituent root words (>= 4 chars, strictly excluding doses & generic fillers)
+        cleanedTargetPhrase.split(/[\s,+/()-]+/).forEach(word => {
           const cleanW = word.trim();
-          if (cleanW.length >= 5 && !/^(tablet|tablets|syrup|capsule|capsules|solution|injection|ointment|cream|powder|concentrate|retard|plus|forte|daily|chewable|release|prolonged)$/i.test(cleanW)) {
-            allTargets.push(cleanW);
+          const normW = normalizeOcrToken(cleanW);
+          if (normW.length >= 4 && !/^\d+$/.test(normW) && !GENERIC_CHEMICAL_NOISE_WORDS.test(cleanW)) {
+            targetsToCheck.push({ norm: normW, isFull: false });
           }
         });
       });
 
-      for (let t = 0; t < allTargets.length; t++) {
-        const target = allTargets[t];
-        const normTarget = normalizeOcrToken(target);
+      const medHasExactDoseMatch = !!(explicitDoseNum && (
+        (med.name && med.name.includes(explicitDoseNum)) ||
+        (med.dose && med.dose.includes(explicitDoseNum))
+      ));
 
-        // Substring token match
-        if (normalizedLine.includes(normTarget) && normTarget.length >= 4) {
-          const score = 0.95 + (normTarget.length / 100);
-          if (score > highestScore) {
-            highestScore = score;
-            bestMatch = med;
-          }
+      for (let t = 0; t < targetsToCheck.length; t++) {
+        const { norm: normTarget, isFull } = targetsToCheck[t];
+        let matchedScore = 0;
+
+        // Exact token or bigram match
+        if (normWordTokens.includes(normTarget) || bigramTokens.includes(normTarget)) {
+          matchedScore = (isFull ? 0.98 : 0.93) + Math.min(0.05, normTarget.length / 200);
         } else {
-          // Token fuzzy match
-          const lineTokens = cleanLine.split(/[\s,/-]+/);
-          for (let k = 0; k < lineTokens.length; k++) {
-            const token = normalizeOcrToken(lineTokens[k]);
-            if (token.length >= 4 && normTarget.length >= 4) {
+          // Prefix match only when merged with digits like "Metformin850mg"
+          const mergedMatch = normWordTokens.some(tok =>
+            tok.startsWith(normTarget) &&
+            normTarget.length >= 5 &&
+            /^\d/.test(tok.slice(normTarget.length))
+          );
+          if (mergedMatch) {
+            matchedScore = 0.96;
+          } else if (normTarget.length >= 5) {
+            // OCR typo tolerance: 0.78 when Rx form/dose/freq present, 0.86 on bare lines
+            const minSim = (hasPharmForm || hasDoseOrFreq) ? 0.78 : 0.86;
+            for (let k = 0; k < normWordTokens.length; k++) {
+              const token = normWordTokens[k];
+              if (token.length < 4 || GENERIC_CHEMICAL_NOISE_WORDS.test(token)) continue;
               const sim = similarityScore(token, normTarget);
-              if (sim >= 0.78 && sim > highestScore) {
-                highestScore = sim;
-                bestMatch = med;
+              if (sim >= minSim && sim > matchedScore) {
+                matchedScore = sim;
               }
             }
+          }
+        }
+
+        if (matchedScore > 0) {
+          if (medHasExactDoseMatch) matchedScore += 0.08;
+          if (matchedScore > highestScore) {
+            highestScore = matchedScore;
+            bestMatch = med;
           }
         }
       }
     }
 
-    // 2. If no high-confidence match found in database,
-    // only accept if line has explicit pharmaceutical form AND valid dosage unit
-    if (!bestMatch || highestScore < 0.75) {
+    // 2. If no genuine high-confidence catalog match (>= 0.78), preserve EXACT medication written on prescription line!
+    if (!bestMatch || highestScore < 0.78) {
       const lineWithoutNumber = trimmed.replace(/^\d+[\.\)\-]\s*/, '');
-      const hasFormPrefix = /^(?:tab|tablet|cap|capsule|inj|injection|syp|syrup|susp|oint|ointment|drop|drops|rx)\b/i.test(lineWithoutNumber);
-      const hasDosage = /\b\d+(?:\.\d+)?\s*(?:mg|mcg|gm|ml|units|iu)\b/i.test(trimmed);
+      const hasExplicitRxForm = /^(?:tab|tabs|tabl|tah|7ab|tablet|tablets|cap|caps|cop|capsule|capsules|inj|lnj|injection|syp|syr|syrup|susp|suspension|oint|ointment|drop|drops|spray|cream|gel|sachet|powder|ors|rx|[TC]\.)\b/i.test(lineWithoutNumber) ||
+        /\b(?:spray|inhaler|rotacap|sachet|syrup|ointment|drops)\b/i.test(trimmed);
+      const hasStrongDose = /\b\d+(?:\.\d+)?\s*(?:mg|mq|mcg|gm|g|ml|units?|iu|u)\b/i.test(trimmed) || /\b(?:1-0-1|1-0-0|0-0-1|0-1-0|1-1-1|od|bd|tid|tds|hs)\b/i.test(trimmed);
 
-      if (!hasFormPrefix || !hasDosage) {
-        return null; // Reject noisy non-prescription line!
+      if (!hasExplicitRxForm && !(hasDoseOrFreq && /^\d+[\.\)\-]\s*/.test(trimmed)) && !hasStrongDose) {
+        return null; // Reject noisy non-prescription prose!
+      }
+      if (!hasExplicitRxForm && !hasStrongDose) {
+        return null;
       }
 
-      // Extract cleaned custom drug name
-      const nameParts = cleanLine.split(/[\s-]+/);
-      const customName = nameParts.slice(0, 3).join(' ');
-      const doseMatch = trimmed.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|gm|ml|units|iu))\b/i);
+      // Reject pure prose/lab lines that happen to contain digits/mg without an Rx prefix
+      if (!hasExplicitRxForm && (NON_MED_BLACKLIST_REGEX.test(trimmed) || LAB_OR_HEADER_VALUE_REGEX.test(trimmed))) {
+        return null;
+      }
+
+      // Extract clean drug name up to dosage, dash, frequency, or meal words
+      let customNameRaw = cleanLine
+        .replace(/^(?:ors|rx)\s*[:.-]?\s*/i, (m) => (/ors/i.test(m) ? 'ORS ' : ''))
+        .split(/\s+(?:-|–|—|\b(?:1-0-1|1-0-0|0-0-1|0-1-0|1-1-1|od|bd|bid|tid|tds|qid|hs|sos|once|twice|thrice|apply|take|after|before|for|at)\b)/i)[0]
+        .trim();
+
+      // Strip trailing dose from customNameRaw so we re-attach cleanly without duplication
+      const baseDrugOnly = customNameRaw
+        .replace(/\b\d+(?:,\d{3})*(?:\.\d+)?\s*(?:mg|mcg|gm|g|ml|units|iu|%)(?:\s*[+/]\s*[A-Za-z ]+\s+\d+(?:\.\d+)?\s*(?:mg|mcg|gm|ml|units|iu))?/gi, '')
+        .replace(/[()]/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+
+      if (!baseDrugOnly || baseDrugOnly.length < 3 || GENERIC_CHEMICAL_NOISE_WORDS.test(baseDrugOnly)) {
+        return null;
+      }
+
+      const displayDose = explicitDose || '1 Dose';
+      const displayTitle = explicitDose ? `${customNameRaw.replace(/\s{2,}/g, ' ').trim()}` : customNameRaw;
 
       bestMatch = {
-        name: customName + (doseMatch ? ' ' + doseMatch[1] : ''),
-        brand: customName,
-        generic: customName,
-        dose: doseMatch ? doseMatch[1] : '1 Dose',
-        category: 'Prescribed Recovery Formulation',
+        name: displayTitle.length >= 3 ? displayTitle : (baseDrugOnly + (explicitDose ? ' ' + explicitDose : '')),
+        brand: baseDrugOnly,
+        generic: baseDrugOnly,
+        dose: displayDose,
+        category: 'Prescribed Medication',
         relation: 'After Food',
         slots: ['morning'],
-        purpose: 'Prescribed outpatient therapeutic medication'
+        purpose: 'Prescribed in your discharge summary'
       };
+      highestScore = 0.90;
     }
 
-    // 3. Extract Schedule / Frequencies from the actual scanned line
+    // 3. Extract Explicit Clock Times, Complete Doctor Schedules & Context-Aware Ophthalmic/Otic Disambiguation
+    const times = extractExplicitTimesFromLine(trimmed);
+    const timeSlotsFound = Object.keys(times);
+
+    const isEyeEarContext = /\b(?:eye|eyes|ophth(?:almic)?|otic|ear|ears|gtt|ung|drops|os|ou|ad|as|au)\b/i.test(trimmed);
+    let routeNote = '';
+    if (isEyeEarContext) {
+      if (/\bOU\b/.test(trimmed)) routeNote = 'Both Eyes (OU)';
+      else if (/\bOS\b/.test(trimmed)) routeNote = 'Left Eye (OS)';
+      else if (/\bOD\b/.test(trimmed) && /\b(?:eye|ophth|gtt|drops|ung)\b/i.test(trimmed)) routeNote = 'Right Eye (OD)';
+      else if (/\bAU\b/.test(trimmed)) routeNote = 'Both Ears (AU)';
+      else if (/\bAS\b/.test(trimmed)) routeNote = 'Left Ear (AS)';
+      else if (/\bAD\b/.test(trimmed)) routeNote = 'Right Ear (AD)';
+    } else if (/\bSL\b|\bsublingual\b/i.test(trimmed)) routeNote = 'Sublingual (Under Tongue)';
+    else if (/\bPR\b/i.test(trimmed)) routeNote = 'Rectal (PR)';
+    else if (/\bPV\b/i.test(trimmed)) routeNote = 'Vaginal (PV)';
+    else if (/\bSC\b|\bSQ\b|\bsubcutaneous\b/i.test(trimmed)) routeNote = 'Subcutaneous (SC)';
+    else if (/\bIM\b|\bintramuscular\b/i.test(trimmed)) routeNote = 'Intramuscular (IM)';
+    else if (/\bIV\b|\bintravenous\b/i.test(trimmed)) routeNote = 'Intravenous (IV)';
+    else if (/\bINH\b|\binhaler\b/i.test(trimmed)) routeNote = 'Inhalation';
+    else if (/\bNEB\b|\bnebuli[sz]/i.test(trimmed)) routeNote = 'Nebulization';
+    else if (/\bTOP\b|\bEXT\b|\bapply\s+locally\b/i.test(trimmed)) routeNote = 'Topical Application';
+
     let slots = [...(bestMatch.slots || ['morning'])];
-    if (/\b1-0-1\b|\bbd\b|\bbid\b|\btwice daily\b/i.test(trimmed)) {
-      slots = ['morning', 'evening'];
-    } else if (/\b1-1-1\b|\btds\b|\btid\b|\bthrice daily\b/i.test(trimmed)) {
+    let isExplicitFreq = false;
+    let safetyHint = '';
+
+    if (/\b1-1-1-1\b|\bqid\b|\bqds\b|\bfour\s*times\b|\bq[246]h\b|\bqh\b/i.test(trimmed)) {
+      slots = ['morning', 'afternoon', 'evening', 'bedtime'];
+      isExplicitFreq = true;
+    } else if (/\b1-1-1\b|\btds\b|\btid\b|\bthrice(?:\s+daily|\s+a\s+day)?\b|\bthree\s+times(?:\s+daily|\s+a\s+day)?\b|\b3\s*times\b|\bq8h\b/i.test(trimmed)) {
       slots = ['morning', 'afternoon', 'evening'];
-    } else if (/\b1-0-0\b|\bod\b|\bonce daily\b|\bin morning\b/i.test(trimmed)) {
-      slots = ['morning'];
-    } else if (/\b0-1-0\b|\bafter lunch\b/i.test(trimmed)) {
-      slots = ['afternoon'];
-    } else if (/\b0-0-1\b|\bhs\b|\bbedtime\b|\bat night\b/i.test(trimmed)) {
+      isExplicitFreq = true;
+    } else if (/\b1-0-1\b|\b(?:½|¼|1\/2)-0-(?:½|¼|1\/2)\b|\bbd\b|\bbid\b|\btwice(?:\s+daily|\s+a\s+day)?\b|\btwo\s+times(?:\s+daily|\s+a\s+day)?\b|\bq12h\b/i.test(trimmed)) {
+      slots = ['morning', 'evening'];
+      isExplicitFreq = true;
+    } else if (/\b1-1-0\b/i.test(trimmed)) {
+      slots = ['morning', 'afternoon'];
+      isExplicitFreq = true;
+    } else if (/\b0-1-1\b/i.test(trimmed)) {
+      slots = ['afternoon', 'bedtime'];
+      isExplicitFreq = true;
+    } else if (/\b0-0-1\b|\bhs\b|\bnocte?\b|\bON\b|\bbedtime\b|\bat\s+night\b/i.test(trimmed)) {
       slots = ['bedtime'];
-    } else if (/\bsos\b|\bprn\b|\bas needed\b/i.test(trimmed)) {
+      isExplicitFreq = true;
+    } else if (/\b0-1-0\b|\bbbl\b|\babl\b|\bafternoon\b|\b(?:before|after)\s+lunch\b/i.test(trimmed)) {
       slots = ['afternoon'];
+      isExplicitFreq = true;
+    } else if (/\b(?:bbd|abd|evening)\b|\b(?:before|after)\s+dinner\b/i.test(trimmed)) {
+      slots = ['evening'];
+      isExplicitFreq = true;
+    } else if (/\b1-0-0\b|\bmane\b|\bOM\b|\bq24h\b|\bqd\b|\bonce(?:\s+daily|\s+a\s+day)?\b|\b(?:in\s+(?:the\s+)?morning|every\s+morning|bbf|abf)\b/i.test(trimmed) ||
+               (!isEyeEarContext && /\bod\b/i.test(trimmed))) {
+      slots = ['morning'];
+      isExplicitFreq = true;
+      if (/\bqd\b/i.test(trimmed)) safetyHint = 'QD notation — verify Once Daily with pharmacist';
+    } else if (/\bsos\b|\bprn\b|\bas\s+needed\b|\bif\s+(?:pain|fever|vomiting|required|constipation)\b/i.test(trimmed)) {
+      slots = ['afternoon'];
+      isExplicitFreq = true;
     }
 
-    // 4. Extract Food Timing
-    let relation = bestMatch.relation;
-    if (/\b(?:a\/f|pc|after food|after meals)\b/i.test(trimmed)) {
-      relation = 'After Food';
-    } else if (/\b(?:b\/f|ac|before food|empty stomach)\b/i.test(trimmed)) {
+    if (/\bqod\b|\balternate\s+days\b/i.test(trimmed)) {
+      safetyHint = 'Alternate Days';
+    } else if (/\btwice\s+weekly\b/i.test(trimmed)) {
+      safetyHint = 'Twice Weekly';
+    } else if (/\bweekly\b|\bonce\s+a\s+week\b/i.test(trimmed)) {
+      safetyHint = 'Once Weekly';
+    } else if (/\bmonthly\b|\bonce\s+a\s+month\b/i.test(trimmed)) {
+      safetyHint = 'Once Monthly';
+    } else if (/\bstat\b/i.test(trimmed)) {
+      safetyHint = 'STAT (Take Immediately)';
+    }
+
+    if (timeSlotsFound.length > 0 && !isExplicitFreq) {
+      slots = timeSlotsFound;
+    } else if (timeSlotsFound.length > 0 && isExplicitFreq) {
+      // Ensure explicit written clock time slots are included accurately
+      timeSlotsFound.forEach(ts => {
+        if (!slots.includes(ts)) slots.push(ts);
+      });
+    }
+
+    // 4. Extract Complete Meal & Timing Notations (AC, PC, BBF, ABF, BBL, ABL, BBD, ABD, HS, Nocte)
+    let relation = bestMatch.relation || 'After Food';
+    if (/\b\d+\s*min(?:s|utes)?\s+before\b|\b(?:b\/f|ac|before\s+food|before\s+meals|empty\s+stomach)\b/i.test(trimmed)) {
       relation = 'Before Food (Empty Stomach)';
+    } else if (/\bbbf\b|\bbefore\s+breakfast\b/i.test(trimmed)) {
+      relation = 'Before Breakfast (Before Food)';
+    } else if (/\babf\b|\bafter\s+breakfast\b/i.test(trimmed)) {
+      relation = 'After Breakfast';
+    } else if (/\bbbl\b|\bbefore\s+lunch\b/i.test(trimmed)) {
+      relation = 'Before Lunch (Before Food)';
+    } else if (/\babl\b|\bafter\s+lunch\b/i.test(trimmed)) {
+      relation = 'After Lunch';
+    } else if (/\bbbd\b|\bbefore\s+dinner\b/i.test(trimmed)) {
+      relation = 'Before Dinner (Before Food)';
+    } else if (/\babd\b|\bafter\s+dinner\b/i.test(trimmed)) {
+      relation = 'After Dinner';
+    } else if (/\bbetween\s+meals\b/i.test(trimmed)) {
+      relation = 'Between Meals';
+    } else if (/\bwith\s+(?:food|meals)\b/i.test(trimmed)) {
+      relation = 'With Food';
+    } else if (/\b(?:a\/f|pc|after\s+food|after\s+meals)\b/i.test(trimmed)) {
+      relation = 'After Food';
+    } else if (/\b(?:0-0-1|hs|nocte?|ON|bedtime|at\s+night)\b/i.test(trimmed)) {
+      relation = 'At Bedtime';
+    }
+    if (routeNote && !relation.includes(routeNote)) {
+      relation = relation + ' • ' + routeNote;
+    }
+    const normExplicitDose = explicitDose
+      ? explicitDose
+          .replace(/\b(\d+(?:\.\d+)?)\s*(MG|MCG|GM|G|ML|IU)\b/gi, (_, n, u) => n + u.toLowerCase())
+          .replace(/(\d)Units\b/i, '$1 Units')
+      : null;
+
+    if (/\b(?:sos|prn|in\s+case\s+of)\b/i.test(trimmed) && !/sos/i.test(relation)) {
+      relation = relation + ' (SOS)';
     }
 
-    // 5. Extract Specific Dosage if present in line
-    const explicitDose = trimmed.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|gm|ml|units|iu))\b/i);
-    const finalDose = explicitDose ? explicitDose[1] : (bestMatch.dose || '1 Dose');
+    // 5. Extract Exact Dosage & Preserve Exact Brand Written on Prescription alongside Generic Clarity
+    const finalDose = normExplicitDose || (bestMatch.dose || '1 Dose');
+    let finalName = bestMatch.name;
+    if (normExplicitDose && !finalName.toLowerCase().includes(normExplicitDose.toLowerCase())) {
+      // Replace mismatched catalog strength (e.g. "Metformin 500mg" -> "Metformin 850mg")
+      if (/\b\d+(?:\.\d+)?\s*(?:mg|mcg|gm|ml|units|iu|%)\b/i.test(finalName)) {
+        finalName = finalName.replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|gm|ml|units|iu|%)\b/i, normExplicitDose);
+      } else {
+        finalName = finalName + ' ' + normExplicitDose;
+      }
+    }
+
+    // If the scanned paper wrote the brand/alias (e.g. Taxim-O, Pan 40, Duphalac) instead of generic salt,
+    // display both clearly with written brand first so user immediately sees exact match to their paper!
+    if (bestMatch.brand) {
+      const brandLabel = bestMatch.brand.split('/')[0].replace(/\s+\d+(?:mg|mcg|ml|gm|g)?\b/gi, '').trim();
+      const brandNorm = normalizeOcrToken(brandLabel);
+      const writtenHasBrand = brandNorm.length >= 3 && (normWordTokens.includes(brandNorm) || bigramTokens.includes(brandNorm));
+      const writtenHasGeneric = normalizeOcrToken(bestMatch.generic || '').split(/\s+/).some(g => g.length >= 5 && normWordTokens.includes(g));
+      const brandBoundaryRe = new RegExp('(?:^|[^a-z])' + brandLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:[^a-z]|$)', 'i');
+      if (writtenHasBrand && !writtenHasGeneric && !brandBoundaryRe.test(finalName)) {
+        const genericShort = (bestMatch.generic || finalName).replace(/\s*\+\s*$/, '').trim();
+        const doseSuffix = normExplicitDose || (bestMatch.dose && /\d/.test(bestMatch.dose) ? bestMatch.dose : '');
+        finalName = `${brandLabel}${doseSuffix ? ' ' + doseSuffix : ''} (${genericShort})`;
+      }
+    }
 
     // 6. Extract Duration if present
-    const durMatch = trimmed.match(/(?:for|x)\s*(\d+\s*(?:days|weeks|months|d))\b/i);
-    const finalDuration = durMatch ? durMatch[1] : '5 to 7 days';
+    const durMatch = trimmed.match(/(?:for|x|\|)?\s*(\d+\s*(?:days?|weeks?|months?)|continuous|ongoing)\b/i);
+    const finalDuration = durMatch ? durMatch[1].trim() : 'As prescribed';
 
     return {
-      name: bestMatch.name,
+      name: finalName,
       brand: bestMatch.brand,
       generic: bestMatch.generic,
       dose: finalDose,
       category: bestMatch.category,
       relation: relation,
       slots: slots,
+      times: times,
+      route: routeNote || '',
+      safetyHint: safetyHint || '',
       purpose: bestMatch.purpose,
       duration: finalDuration,
-      confidence: highestScore ? Math.round(highestScore * 100) : 90
+      confidence: highestScore ? Math.min(100, Math.round(highestScore * 100)) : 90
     };
   }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Discharge Summary Assistant - CareNest</title>
+  <title>Discharge Summary Assistant - MediSync</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1563,14 +1563,16 @@
       }
     }
   </style>
+  <script src="api-config.js"></script>
   <script src="carenest-language.js"></script>
+  <script src="carenest-alarm.js"></script>
 </head>
 <body>
 
   <!-- PORTAL TOP BAR -->
   <header class="portal-topbar" role="banner">
     <div class="topbar-left">
-      <a href="dashboard.html" class="back-dashboard-btn" id="backDashboardBtn" title="Return to CareNest Main Dashboard">
+      <a href="dashboard.html" class="back-dashboard-btn" id="backDashboardBtn" title="Return to MediSync Main Dashboard">
         <span>←</span>
         <span data-i18n="back_to_dashboard">Back to Dashboard</span>
       </a>
@@ -1585,11 +1587,10 @@
     </div>
 
     <div class="topbar-right">
-      <div class="lang-select-wrapper" title="Change Language / భాష మార్చండి / भाषा बदलें / மொழியை மாற்றவும்">
+      <div class="lang-select-wrapper" title="Change Language / భాష మార్చండి">
         <select id="languageSelect" class="lang-select" aria-label="Select Language">
           <option value="en">English</option>
           <option value="te">తెలుగు (Telugu)</option>
-          <option value="hi">हिन्दी (Hindi)</option>
           <option value="ta">தமிழ் (Tamil)</option>
         </select>
       </div>
@@ -1739,7 +1740,8 @@
 
           <!-- Drag & Drop Zone -->
           <div class="upload-zone-wrapper" id="dropZone" style="padding: 30px 20px;">
-          <input type="file" id="fileUploadInput" accept=".pdf, .jpg, .jpeg, .png, .txt" style="display:none;" />
+          <input type="file" id="fileUploadInput" multiple accept=".pdf, .jpg, .jpeg, .png, .webp, .txt" style="display:none;" />
+          <input type="file" id="addMoreImagesInput" multiple accept="image/*" style="display:none;" />
           <div class="upload-icon-circle" style="width: 60px; height: 60px; background: #e6f4f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0d7377" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -1754,6 +1756,10 @@
             <button type="button" class="btn btn-primary" id="btnBrowseFiles">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
               <span data-i18n="browse_files_btn">Browse Files</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnAddMoreImages" title="Select or append multiple page images">
+              <span>🖼️</span>
+              <span>Add Multiple Images</span>
             </button>
           </div>
         </div>
@@ -1796,7 +1802,10 @@
               <span style="font-weight:700; font-size:15px; color:#0f172a;" id="uploadedPreviewTitle">Uploaded Document Scanned Preview</span>
               <span class="badge badge-teal" id="uploadedPreviewBadge">Optical OCR Extracted</span>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnPreviewAddMoreImages" style="display:none;" onclick="triggerAddMoreImages()">
+                <span>➕</span> <span>Add More Images</span>
+              </button>
               <button type="button" class="btn btn-secondary btn-sm" id="btnToggleZoomImage" onclick="toggleZoomUploadedImage()">
                 <span>🔍</span> <span id="btnZoomText">Expand View</span>
               </button>
@@ -1805,6 +1814,8 @@
               </button>
             </div>
           </div>
+
+          <div id="uploadedPagesStrip" style="display:none; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center;"></div>
 
           <div style="position:relative; width:100%; max-height:420px; overflow:hidden; border-radius:10px; border:1px solid #e2e8f0; background:#0f172a; text-align:center; transition:max-height 0.3s ease;" id="uploadedImageFrame">
             <!-- Laser scanning animation line -->
@@ -1865,7 +1876,7 @@
             <label style="font-size:12px; font-weight:700; color:#475569;">
               💊 Verified Discharge Medications (<span id="detectedMedsCount">0</span> found in prescription):
             </label>
-            <span style="font-size:11px; color:#0d7377; font-weight:600;">Click ✕ to remove • Real-time schedule sync</span>
+            <span style="font-size:11px; color:#0d7377; font-weight:600;">Click ✎ to edit medicine/timing or ✕ to remove • Real-time sync</span>
           </div>
           <div id="detectedMedsChipsWrap" style="display:flex; flex-wrap:wrap; gap:8px; max-height:140px; overflow-y:auto; padding:8px; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:10px;">
             <!-- Populated dynamically -->
@@ -1878,6 +1889,7 @@
               <span>+ Add to Care Plan</span>
             </button>
           </div>
+          <div id="quickAddMedErrorBox" style="display:none; margin-top:8px; padding:8px 12px; background:#fef2f2; border:2px solid #dc2626; border-radius:8px; color:#991b1b; font-size:12.5px; font-weight:700;"></div>
         </div>
       </div>
       </div> <!-- end custom-upload-section -->
@@ -3093,14 +3105,14 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
             <span>🧪</span> <span data-i18n="required_tests_title">Required Tests Before Doctor Visits</span>
           </h3>
           <div class="step-list">
-            <div class="step-item" style="cursor:pointer;" onclick="toggleTestCheck('test1')">
+            <div class="step-item" style="cursor:pointer;" onclick="toggleTestCheck('test1', event)">
               <input type="checkbox" id="test1" style="width:18px; height:18px; cursor:pointer;" />
               <div class="step-details">
                 <strong>HbA1c (Glycated Hemoglobin) Blood Test</strong>
                 <p>Must be drawn at City General Diagnostic Lab before your Oct 26 visit with Dr. Joshi. Reflects average 90-day sugar levels.</p>
               </div>
             </div>
-            <div class="step-item" style="cursor:pointer;" onclick="toggleTestCheck('test2')">
+            <div class="step-item" style="cursor:pointer;" onclick="toggleTestCheck('test2', event)">
               <input type="checkbox" id="test2" style="width:18px; height:18px; cursor:pointer;" />
               <div class="step-details">
                 <strong>Daily Blood Sugar Log (Fasting & Post-Prandial)</strong>
@@ -3308,7 +3320,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
     <div style="border-bottom: 2px solid #0d7377; padding-bottom: 12px; margin-bottom: 20px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <h1 style="color:#0d7377; margin:0; font-size:24px;">CareNest • Patient Care Sheet</h1>
+          <h1 style="color:#0d7377; margin:0; font-size:24px;">MediSync • Patient Care Sheet</h1>
           <p style="margin:2px 0 0 0; color:#555; font-size:14px;">Personalized Post-Discharge Recovery & Medication Roadmap</p>
         </div>
         <div style="text-align:right; font-size:12px; color:#555;">
@@ -3459,13 +3471,19 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
     </div>
 
     <div style="margin-top:20px; font-size:11px; color:#777; text-align:center; border-top:1px solid #ddd; padding-top:8px;">
-      CareNest Universal Healthcare Portal • Discharge Summary Assistant • Confidential Medical Document
+      MediSync Universal Healthcare Portal • Discharge Summary Assistant • Confidential Medical Document
     </div>
   </div>
 
-  <!-- Include Client-Side OCR Optical Scanning Engine -->
+  <!-- Include Client-Side OCR Optical Scanning & PDF Extraction Engines -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <!-- Include CareNest Clinical Drug Master & Fuzzy Matcher -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script>
+    if (typeof pdfjsLib !== 'undefined' && pdfjsLib.GlobalWorkerOptions) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    }
+  </script>
+  <!-- Include MediSync Clinical Drug Master & Fuzzy Matcher -->
   <script src="clinical-drug-master.js"></script>
   <!-- Include Comprehensive Discharge Cases & Clinical Data -->
   <script src="discharge-data.js"></script>
@@ -3475,10 +3493,148 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
   <!-- ======================================================== -->
   <script>
     /* ==========================================================
+       0. SECURITY & STATE HELPERS
+       ========================================================== */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function deepCloneCase(obj) {
+      if (!obj) return null;
+      try {
+        return JSON.parse(JSON.stringify(obj));
+      } catch (e) {
+        return obj;
+      }
+    }
+
+    function saveCustomCaseToStorage(caseData) {
+      if (!caseData) return;
+      try {
+        localStorage.setItem("carenest_active_case_key", caseData.key || 'custom_upload');
+        localStorage.setItem("carenest_custom_case_data", JSON.stringify(caseData));
+      } catch (err) {
+        // QuotaExceededError when uploaded base64 image is huge: strip preview blob and persist extracted data
+        try {
+          const lite = deepCloneCase(caseData);
+          if (lite) {
+            lite.imagePreviewUrl = null;
+            localStorage.setItem("carenest_custom_case_data", JSON.stringify(lite));
+          }
+        } catch (e2) {
+          console.warn("Unable to persist custom discharge case in localStorage:", e2);
+        }
+      }
+    }
+
+    function getDiagnosisFlags(caseData) {
+      const cKey = ((caseData && caseData.key) || '').toLowerCase();
+      const diag = ((caseData && caseData.diagnosis) || '').toLowerCase();
+      return {
+        isCardiac: cKey === 'cardiac_angioplasty' || /cardiac|heart|angio|stent|coronary|hypertens|myocardial|ptca|cad\b/i.test(diag),
+        isSurg: cKey === 'lap_appendectomy' || /append|cholecyst|gallbladder|lap|surgery|surgical|hernia|abdomen|bowel|gastro/i.test(diag),
+        isOrtho: cKey === 'knee_replacement' || /knee|ortho|joint|bone|arthroplasty|fracture|hip|spine|osteoarthritis|tkr|thr/i.test(diag),
+        isDiabetic: cKey === 'diabetic_foot' || /diabet|sugar|ulcer|foot|glycem/i.test(diag)
+      };
+    }
+
+    function normalizeMedEntityKey(m) {
+      if (!m) return '';
+      return String(m.generic || m.brand || m.rawName || m.name || '')
+        .split('(')[0]
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function normalizeMedVariantKey(m) {
+      if (!m) return '';
+      const base = normalizeMedEntityKey(m) || (m.name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const doseNorm = String(m.dose || m.dosage || '').toLowerCase().replace(/[^a-z0-9½¼]/g, '');
+      const formNorm = String(m.form || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      return `${base}|${doseNorm}|${formNorm}`;
+    }
+
+    function ensureExtractedMedsArray(caseData) {
+      if (!caseData) return [];
+      if (Array.isArray(caseData.extractedMeds) && caseData.extractedMeds.length > 0) {
+        // Deduplicate true duplicates while preserving varied dosages/forms or per-slot conflict entries
+        const deduped = [];
+        const seenMap = new Map();
+        caseData.extractedMeds.forEach(item => {
+          if (!item || !item.name) return;
+          const k = normalizeMedVariantKey(item);
+          const cleanSlots = Array.from(new Set(Array.isArray(item.slots) && item.slots.length > 0 ? item.slots : ['morning']));
+          if (seenMap.has(k) && !item.conflictWarning) {
+            const existing = seenMap.get(k);
+            const overlapsWithDiffTime = cleanSlots.some(s =>
+              existing.slots.includes(s) && item.times && item.times[s] && existing.times && existing.times[s] && item.times[s] !== existing.times[s]
+            );
+            if (!overlapsWithDiffTime) {
+              cleanSlots.forEach(s => { if (!existing.slots.includes(s)) existing.slots.push(s); });
+              if (item.times) existing.times = Object.assign({}, existing.times || {}, item.times);
+              if (item.slotDetails) existing.slotDetails = Object.assign({}, existing.slotDetails || {}, item.slotDetails);
+              return;
+            }
+          }
+          const clone = {
+            ...item,
+            slots: cleanSlots,
+            times: Object.assign({}, item.times || {}),
+            slotDetails: Object.assign({}, item.slotDetails || {})
+          };
+          if (!seenMap.has(k)) seenMap.set(k, clone);
+          deduped.push(clone);
+        });
+        caseData.extractedMeds = deduped;
+        return caseData.extractedMeds;
+      }
+      const medsMap = new Map();
+      const periodOrder = ['morning', 'afternoon', 'evening', 'bedtime'];
+      const slotMap = caseData.medications || {};
+      periodOrder.forEach(slot => {
+        const list = Array.isArray(slotMap[slot]) ? slotMap[slot] : [];
+        list.forEach(item => {
+          if (!item || !item.name) return;
+          const normKey = normalizeMedVariantKey(item);
+          if (medsMap.has(normKey)) {
+            const existing = medsMap.get(normKey);
+            if (!existing.slots.includes(slot)) existing.slots.push(slot);
+            if (item.time) {
+              existing.times = existing.times || {};
+              existing.times[slot] = item.time;
+            }
+          } else {
+            medsMap.set(normKey, {
+              name: item.name,
+              brand: item.brand || item.name,
+              generic: item.generic || item.name,
+              dose: item.dose || item.dosage || '1 Dose',
+              category: item.badge || 'Prescribed Medication',
+              relation: item.relation || item.foodRelation || 'After Food',
+              slots: [slot],
+              times: item.time ? { [slot]: item.time } : {},
+              purpose: item.purpose || 'Prescribed therapeutic medication',
+              duration: item.duration || 'As advised',
+              confidence: 100
+            });
+          }
+        });
+      });
+      caseData.extractedMeds = Array.from(medsMap.values());
+      return caseData.extractedMeds;
+    }
+
+    /* ==========================================================
        1. ACTIVE CASE STATE & FOOD DATABASE
        ========================================================== */
     let activeCaseKey = 'diabetic_foot';
-    let currentDischargeCase = (window.DISCHARGE_CASES && window.DISCHARGE_CASES.diabetic_foot) ? window.DISCHARGE_CASES.diabetic_foot : null;
+    let currentDischargeCase = (window.DISCHARGE_CASES && window.DISCHARGE_CASES.diabetic_foot) ? deepCloneCase(window.DISCHARGE_CASES.diabetic_foot) : null;
     let FOOD_DATABASE = (window.getFoodDatabaseForCase ? window.getFoodDatabaseForCase('diabetic_foot') : null) || [
       {
         name: "Rice",
@@ -3655,7 +3811,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         stay_dates_label: "Admission & Discharge Dates",
         diagnosis_label: "Primary Clinical Diagnosis",
         sec_inpatient_treatment: "Inpatient Treatment Rendered",
-        sec_meds_summary: "Discharge Medications (6 Prescribed)",
+        sec_meds_summary: "Discharge Medications",
         sec_diet_summary: "Dietary Instructions",
         sec_wound_summary: "Wound Care & Activity Restrictions",
         careplan_title: "My Personalized Care Plan",
@@ -3693,7 +3849,26 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         warn_4_title: "Sudden Chest Pain or Breathlessness",
         warn_5_title: "Numbness or Dark Discoloration of Foot",
         warn_6_title: "Severe Headache or Vision Changes",
-        emergency_hub_title: "Emergency Helpline Contacts"
+        warn_1_desc: "High body temperature, persistent shivering, or chills indicates systemic spread of infection requiring prompt medical reassessment.",
+        warn_2_desc: "Spreading warmth, throbbing pain, foul-smelling yellow/green drainage, or swelling extending up the ankle from the right foot ulcer.",
+        warn_3_desc: "Dangerously high blood glucose (>300) risks ketoacidosis. Extremely low sugar (<70) causes shakiness, confusion, and fainting.",
+        warn_4_desc: "Tightness, crushing pressure in the chest, pain radiating to the left arm or jaw, or unexplained sudden difficulty breathing.",
+        warn_5_desc: "Right foot or toes turning purple, bluish, black, or suddenly cold and pale, indicating arterial blood flow blockage.",
+        warn_6_desc: "Sudden blurry vision, double vision, loss of peripheral sight, intense unusual headache, dizziness, or loss of balance.",
+        general_emergency_guidance_title: "General First-Aid & Emergency Action Guidance",
+        emergency_hub_title: "Emergency Helpline Contacts",
+        quick_care_plan: "Open My Care Plan",
+        quick_meds: "View Scheduled Medicines",
+        quick_diet: "Diet Guidelines",
+        quick_warnings: "Review Red-Flag Warning Signs",
+        raw_ocr_title: "📄 Raw Document Extracted OCR Transcript",
+        ask_food_checker: "🔍 Search Specific Foods",
+        meal_schedule_heading: "🍽️ Sample Meal Plan (Strictly adhering to restrictions)",
+        app1_title: "Wound Care Clinic Follow-up",
+        app2_title: "Diabetologist Review Visit",
+        required_tests_title: "Required Tests Before Doctor Visits",
+        activity_restrictions_title: "🛑 Prescribed Activity Restrictions & Durations",
+        recovery_roadmap_title: "📈 Visual Recovery Roadmap"
       },
       te: {
         back_to_dashboard: "డాష్‌బోర్డ్‌కు తిరిగి వెళ్లండి",
@@ -3720,7 +3895,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         stay_dates_label: "చేరిన మరియు డిశ్చార్జ్ తేదీలు",
         diagnosis_label: "రోగ నిర్ధారణ",
         sec_inpatient_treatment: "ఆసుపత్రిలో అందించిన చికిత్స",
-        sec_meds_summary: "డిశ్చార్జ్ మందులు (6 సూచించినవి)",
+        sec_meds_summary: "డిశ్చార్జ్ మందులు",
         sec_diet_summary: "ఆహార మార్గదర్శకాలు",
         sec_wound_summary: "గాయం సంరక్షణ & విశ్రాంతి సూచనలు",
         careplan_title: "నా సంరక్షణ ప్రణాళిక (సరళ భాషలో)",
@@ -3733,7 +3908,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         acc_6_title: "6. కోలుకునే సమయరేఖ",
         view_orig_text: "అసలు డాక్టర్ వాక్యాలను చూడండి",
         medicine_title: "రోజువారీ మందుల సమయ పట్టిక",
-        medicine_desc: "సమయాన్ని బట్టి అమర్చబడింది. తీసుకున్న తర్వాత 'Mark Taken' పై క్లిక్ చేయండి.",
+        medicine_desc: "సమయాన్ని బట్టి అమర్చబడింది. తీసుకున్న తర్వాత 'మార్క్ టేకెన్' పై క్లిక్ చేయండి.",
         print_schedule_btn: "మందుల పట్టికను ప్రింట్ చేయండి",
         morning_period: "ఉదయం సమయం",
         afternoon_period: "మధ్యాహ్నం సమయం",
@@ -3758,72 +3933,27 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         warn_4_title: "ఛాతీ నొప్పి లేదా శ్వాస తీసుకోవడంలో ఇబ్బంది",
         warn_5_title: "కాలు లేదా పాదం మొద్దుబారడం, నల్లబడటం",
         warn_6_title: "తీవ్రమైన తలనొప్పి లేదా కంటి చూపులో మార్పు",
+        warn_1_desc: "అధిక జ్వరం మరియు వణుకు శరీరంలో ఇన్ఫెక్షన్ పెరుగుతున్నదనడానికి సంకేతం; వెంటనే డాక్టర్‌ను సంప్రదించాలి.",
+        warn_2_desc: "గాయం చుట్టూ వేడి పెరగడం, వాపు, తీవ్రమైన నొప్పి లేదా చీము కారడం ఇన్ఫెక్షన్ వ్యాప్తిని సూచిస్తుంది.",
+        warn_3_desc: "షుగర్ 300 కంటే ఎక్కువ లేదా 70 కంటే తక్కువగా ఉండటం ప్రమాదకరం — వెంటనే వైద్య సహాయం పొందండి.",
+        warn_4_desc: "ఛాతీలో బిగుతు, ఎడమ చేతికి పాకే నొప్పి లేదా అకస్మాత్తుగా శ్వాస తీసుకోవడంలో ఇబ్బంది.",
+        warn_5_desc: "కాలు లేదా కాలి వేళ్లు నీలం/నలుపు రంగులోకి మారడం లేదా చల్లగా మారడం రక్త ప్రసరణ లోపాన్ని సూచిస్తుంది.",
+        warn_6_desc: "అకస్మాత్తుగా చూపు మసకబారడం, తీవ్రమైన తలనొప్పి, తలతిరగడం లేదా సమతుల్యత కోల్పోవడం.",
+        general_emergency_guidance_title: "సాధారణ ప్రథమ చికిత్స & అత్యవసర సూచనలు",
+        emergency_hub_title: "అత్యవసర హెల్ప్‌లైన్ నంబర్లు",
+        quick_care_plan: "నా సంరక్షణ ప్రణాళిక చూడండి",
+        quick_meds: "మందుల పట్టిక చూడండి",
+        quick_diet: "ఆహార నియమాలు",
+        quick_warnings: "హెచ్చరిక సంకేతాలు చూడండి",
+        raw_ocr_title: "📄 స్కాన్ చేసిన అసలు డాక్యుమెంట్ టెక్స్ట్",
+        ask_food_checker: "🔍 ఆహార పదార్థాలను వెతకండి",
+        meal_schedule_heading: "🍽️ నమూనా ఆహార పట్టిక (నియమాల ప్రకారం)",
+        app1_title: "గాయం సంరక్షణ క్లినిక్ ఫాలో-అప్",
+        app2_title: "డయాబెటాలజిస్ట్ పునఃపరిశీలన సందర్శన",
+        required_tests_title: "డాక్టర్ సందర్శనకు ముందు అవసరమైన పరీక్షలు",
+        activity_restrictions_title: "🛑 సూచించిన విశ్రాంతి & కదలిక నియమాలు",
+        recovery_roadmap_title: "📈 కోలుకునే సమయరేఖ",
         emergency_hub_title: "అత్యవసర హెల్ప్‌లైన్ నంబర్లు"
-      },
-      hi: {
-        back_to_dashboard: "डैशबोर्ड पर वापस जाएं",
-        portal_title: "डिस्चार्ज समरी सहायक",
-        portal_subtitle: "मेडिकल रिकॉर्ड्स का सरल अनुवाद और देखभाल मार्गदर्शिका",
-        download_care_sheet: "केयर शीट डाउनलोड करें",
-        disclaimer_text: "महत्वपूर्ण सूचना: यह सारांश केवल आपकी सुविधा और संदर्भ के लिए है। अनुवाद केवल मार्गदर्शन हेतु है। हमेशा अपने चिकित्सक के लिखित निर्देशों का ही पालन करें।",
-        tab_upload: "अपलोड और सारांश",
-        tab_careplan: "मेरी देखभाल योजना",
-        tab_medicine: "दवाओं का समय",
-        tab_diet: "आहार योजना",
-        tab_can_i_eat: "क्या मैं यह खा सकता हूँ?",
-        tab_recovery: "फॉलो-अप और सुधार",
-        tab_warnings: "खतरे के संकेत",
-        upload_card_title: "डिस्चार्ज सारांश अपलोड करें",
-        upload_card_desc: "अस्पताल का डिस्चार्ज पेपर (PDF या फोटो) अपलोड करें। मुख्य दवाइयां, खान-पान और घाव की देखभाल की जानकारी स्वतः दिखेगी।",
-        try_sample_btn: "नमूना सारांश देखें",
-        drag_drop_text: "अपनी फ़ाइल यहाँ खींचकर छोड़ें",
-        supported_formats: "स्वीकृत प्रारूप: PDF, JPG, PNG (अधिकतम: 10 MB)",
-        browse_files_btn: "फ़ाइलें चुनें",
-        remove_file: "हटाएं",
-        patient_label: "मरीज का विवरण",
-        hospital_label: "अस्पताल का नाम",
-        stay_dates_label: "भर्ती और डिस्चार्ज तिथि",
-        diagnosis_label: "मुख्य बीमारी (डायग्नोसिस)",
-        sec_inpatient_treatment: "अस्पताल में किया गया उपचार",
-        sec_meds_summary: "डिस्चार्ज पर दी गई दवाएं (6 दवाइयां)",
-        sec_diet_summary: "खान-पान के निर्देश",
-        sec_wound_summary: "घाव की देखभाल और आराम के नियम",
-        careplan_title: "मेरी व्यक्तिगत देखभाल योजना",
-        careplan_desc: "कठिन मेडिकल भाषा को सरल घरेलू निर्देशों में बदला गया है ताकि आप और आपका परिवार आसानी से समझ सकें।",
-        acc_1_title: "1. बीमारी का सरल विवरण",
-        acc_2_title: "2. अस्पताल में क्या उपचार हुआ",
-        acc_3_title: "3. घर पर देखभाल के निर्देश",
-        acc_4_title: "4. आराम और चलने-फिरने के नियम",
-        acc_5_title: "5. घाव की ड्रेसिंग के चरण",
-        acc_6_title: "6. ठीक होने की समय-सीमा",
-        view_orig_text: "मूल डॉक्टर का विवरण देखें",
-        medicine_title: "दैनिक दवा समय-सारणी",
-        medicine_desc: "समय के अनुसार व्यवस्थित। खुराक लेने के बाद 'Mark Taken' पर क्लिक करें।",
-        print_schedule_btn: "दवा अनुसूची प्रिंट करें",
-        morning_period: "सुबह का समय",
-        afternoon_period: "दोपहर का समय",
-        evening_period: "शाम का समय",
-        bedtime_period: "सोते समय",
-        diet_title: "डायबिटीज और घाव भरने हेतु डाइट प्लान",
-        diet_desc: "डिस्चार्ज पेपर के अनुसार क्या खाना चाहिए और किन चीजों से पूर्ण परहेज रखना चाहिए।",
-        foods_recommended: "खाने योग्य अनुशंसित खाद्य",
-        foods_avoid: "पूरी तरह वर्जित खाद्य",
-        foods_limit: "सीमित मात्रा में लें",
-        food_checker_title: "क्या मैं यह खा सकता हूँ? - खाद्य सुरक्षा खोज",
-        food_checker_desc: "किसी भी भोजन का नाम लिखें और जानें कि वह आपकी सेहत के लिए सुरक्षित है या नहीं।",
-        search_btn: "खोजें",
-        full_food_db_title: "संपूर्ण खाद्य डेटाबेस ब्राउज़ करें",
-        followup_title: "फॉलो-अप तारीखें और सुधार का रास्ता",
-        followup_desc: "डॉक्टर के चेक-अप की तारीख कभी न भूलें। समय पर जांच संक्रमण को दोबारा होने से रोकती है।",
-        warning_signs_title: "खतरे के लाल संकेत - तुरंत डॉक्टर से संपर्क करें",
-        warning_signs_desc: "यदि इनमें से कोई भी लक्षण दिखाई दे, तो तारीख का इंतजार न करें, तुरंत आपातकालीन विभाग जाएँ।",
-        warn_1_title: "तेज बुखार > 101°F (38.3°C)",
-        warn_2_title: "घाव में लालिमा, सूजन या मवाद बढ़ना",
-        warn_3_title: "ब्लड शुगर > 300 या < 70 mg/dL",
-        warn_4_title: "अचानक सीने में दर्द या सांस फूलना",
-        warn_5_title: "पैर का सुन्न होना या काला पड़ना",
-        warn_6_title: "गंभीर सिरदर्द या धुंधला दिखाई देना",
-        emergency_hub_title: "आपातकालीन संपर्क नंबर"
       },
       ta: {
         back_to_dashboard: "டாஷ்போர்டுக்குத் திரும்பு",
@@ -3917,10 +4047,10 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         } catch (e) {}
       }
       if (!initialCase && window.DISCHARGE_CASES && window.DISCHARGE_CASES[storedCaseKey]) {
-        initialCase = window.DISCHARGE_CASES[storedCaseKey];
+        initialCase = deepCloneCase(window.DISCHARGE_CASES[storedCaseKey]);
       }
       if (!initialCase && window.DISCHARGE_CASES) {
-        initialCase = window.DISCHARGE_CASES.diabetic_foot;
+        initialCase = deepCloneCase(window.DISCHARGE_CASES.diabetic_foot);
       }
 
       if (initialCase) {
@@ -3928,6 +4058,18 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         activeCaseKey = initialCase.key || storedCaseKey;
         renderDischargeAllTabs(initialCase);
         if (storedCaseKey && storedCaseKey.startsWith('custom_upload')) {
+          document.querySelectorAll('.case-preset-card').forEach(card => {
+            card.classList.remove('active');
+            card.style.border = '1px solid #cbd5e1';
+            card.style.boxShadow = 'none';
+            const badge = card.querySelector('.preset-active-indicator');
+            if (badge) {
+              const cKey = card.getAttribute('data-case');
+              badge.textContent = (cKey === 'lap_appendectomy' ? 'Surgery' : (cKey === 'cardiac_angioplasty' ? 'Cardiology' : (cKey === 'knee_replacement' ? 'Ortho' : 'Sample')));
+              badge.style.background = '#f1f5f9';
+              badge.style.color = '#64748b';
+            }
+          });
           const upBanner = document.getElementById("uploadedDocActiveBanner");
           const upTitle = document.getElementById("uploadedDocBannerTitle");
           if (upBanner) {
@@ -3965,10 +4107,10 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       if (!user) {
         user = {
           name: "Dr. Santhosh Kumar",
-          email: "santhosh@carenest.org",
+          email: "santhosh@medisync.org",
           role: "Patient",
           patientId: "CN-88421",
-          hospital: "CareNest Health"
+          hospital: "MediSync Health"
         };
         localStorage.setItem("carenest_user", JSON.stringify(user));
       }
@@ -3977,7 +4119,9 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       const avatarEl = document.getElementById("userAvatarText");
       const roleEl = document.getElementById("userRoleSmall");
       if (nameEl && user.name) nameEl.textContent = user.name;
-      if (roleEl && user.patientId) roleEl.textContent = "Patient #" + user.patientId;
+      if (roleEl) {
+        roleEl.textContent = user.patientId ? ("Patient #" + user.patientId) : (user.role || user.email || "MediSync Patient");
+      }
       if (avatarEl && user.name) {
         const parts = user.name.trim().split(" ");
         const initials = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
@@ -4033,10 +4177,97 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
     /* ==========================================================
        5. FILE UPLOAD & SAMPLE DATA LOADER
        ========================================================== */
+    let uploadedImagePages = [];
+    let activePreviewPageIdx = 0;
+    let activeMultiOcrToken = 0;
+
+    function triggerAddMoreImages() {
+      const addInput = document.getElementById("addMoreImagesInput");
+      if (addInput) {
+        addInput.value = "";
+        addInput.click();
+      }
+    }
+
+    function clearUploadedImagePages() {
+      uploadedImagePages = [];
+      activePreviewPageIdx = 0;
+      activeMultiOcrToken++;
+      const addInput = document.getElementById("addMoreImagesInput");
+      if (addInput) addInput.value = "";
+      const strip = document.getElementById("uploadedPagesStrip");
+      if (strip) {
+        strip.innerHTML = "";
+        strip.style.display = "none";
+      }
+      const btnPrevAdd = document.getElementById("btnPreviewAddMoreImages");
+      if (btnPrevAdd) btnPrevAdd.style.display = "none";
+    }
+
+    function renderUploadedPagesStrip() {
+      const strip = document.getElementById("uploadedPagesStrip");
+      const btnPrevAdd = document.getElementById("btnPreviewAddMoreImages");
+      if (btnPrevAdd) {
+        btnPrevAdd.style.display = uploadedImagePages.length > 0 ? "inline-flex" : "none";
+      }
+      if (!strip) return;
+      if (uploadedImagePages.length <= 1) {
+        strip.innerHTML = "";
+        strip.style.display = "none";
+        return;
+      }
+      strip.style.display = "flex";
+      strip.innerHTML = uploadedImagePages.map((p, idx) => {
+        const isActive = idx === activePreviewPageIdx;
+        return `
+          <span style="display:inline-flex; align-items:center; gap:4px; border:1px solid ${isActive ? '#0d7377' : '#cbd5e1'}; background:${isActive ? '#e0f2f1' : '#f8fafc'}; color:${isActive ? '#0d7377' : '#334155'}; border-radius:8px; padding:3px 8px; font-size:12px; font-weight:${isActive ? '700' : '600'};">
+            <button type="button" onclick="selectUploadedPreviewPage(${idx})" style="background:none; border:none; padding:0; cursor:pointer; color:inherit; font:inherit;">Page ${idx + 1}: ${escapeHtml(p.name.slice(0, 18))}</button>
+            <button type="button" onclick="removeUploadedImagePage(${idx})" style="background:none; border:none; padding:0 2px; cursor:pointer; color:#ef4444; font-weight:bold; font-size:13px; line-height:1;" title="Remove Page ${idx + 1}">✕</button>
+          </span>
+        `;
+      }).join('');
+    }
+
+    function selectUploadedPreviewPage(idx) {
+      if (idx < 0 || idx >= uploadedImagePages.length) return;
+      activePreviewPageIdx = idx;
+      const page = uploadedImagePages[idx];
+      const previewImg = document.getElementById("uploadedImagePreviewImg");
+      const previewTitle = document.getElementById("uploadedPreviewTitle");
+      const dimSpan = document.getElementById("uploadedImageDimensions");
+      if (previewImg) previewImg.src = page.dataUrl;
+      if (previewTitle) {
+        previewTitle.textContent = uploadedImagePages.length > 1
+          ? `Uploaded Images (${idx + 1}/${uploadedImagePages.length}): ${page.name}`
+          : `Uploaded Document Scanned Preview: ${page.name}`;
+      }
+      if (dimSpan && page.width && page.height) {
+        dimSpan.textContent = `Page ${idx + 1}/${uploadedImagePages.length} • Resolution: ${page.width} × ${page.height} px • ${(page.size / (1024 * 1024)).toFixed(2)} MB`;
+      }
+      renderUploadedPagesStrip();
+    }
+
+    function removeUploadedImagePage(idx) {
+      if (idx < 0 || idx >= uploadedImagePages.length) return Promise.resolve();
+      uploadedImagePages.splice(idx, 1);
+      if (uploadedImagePages.length === 0) {
+        const btnRem = document.getElementById("btnRemoveFile");
+        if (btnRem) btnRem.click();
+        return Promise.resolve();
+      }
+      if (activePreviewPageIdx >= uploadedImagePages.length) {
+        activePreviewPageIdx = uploadedImagePages.length - 1;
+      }
+      selectUploadedPreviewPage(activePreviewPageIdx);
+      return processMultipleImagesWithOCR(uploadedImagePages);
+    }
+
     function initFileUpload() {
       const dropZone = document.getElementById("dropZone");
       const fileInput = document.getElementById("fileUploadInput");
+      const addMoreInput = document.getElementById("addMoreImagesInput");
       const btnBrowse = document.getElementById("btnBrowseFiles");
+      const btnAddMore = document.getElementById("btnAddMoreImages");
       const btnSample = document.getElementById("btnTrySampleSummary");
       const btnRemove = document.getElementById("btnRemoveFile");
       const fileStatusCard = document.getElementById("fileStatusCard");
@@ -4046,9 +4277,21 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       const errorAlert = document.getElementById("uploadErrorAlert");
       const errorMsg = document.getElementById("uploadErrorMsg");
 
-      btnBrowse.addEventListener("click", () => fileInput.click());
+      btnBrowse.addEventListener("click", () => {
+        fileInput.value = "";
+        fileInput.click();
+      });
+      if (btnAddMore) {
+        btnAddMore.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerAddMoreImages();
+        });
+      }
       dropZone.addEventListener("click", (e) => {
-        if (e.target !== btnBrowse && !btnBrowse.contains(e.target)) {
+        const clickedActionBtn = (e.target === btnBrowse || btnBrowse.contains(e.target)) ||
+          (btnAddMore && (e.target === btnAddMore || btnAddMore.contains(e.target)));
+        if (!clickedActionBtn) {
+          fileInput.value = "";
           fileInput.click();
         }
       });
@@ -4073,15 +4316,23 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       dropZone.addEventListener("drop", (e) => {
         const files = e.dataTransfer.files;
         if (files && files.length > 0) {
-          handleFileSelection(files[0]);
+          handleFileSelection(files, { append: false });
         }
       });
 
       fileInput.addEventListener("change", function () {
         if (this.files && this.files.length > 0) {
-          handleFileSelection(this.files[0]);
+          handleFileSelection(this.files, { append: false });
         }
       });
+
+      if (addMoreInput) {
+        addMoreInput.addEventListener("change", function () {
+          if (this.files && this.files.length > 0) {
+            handleFileSelection(this.files, { append: uploadedImagePages.length > 0 });
+          }
+        });
+      }
 
       btnSample.addEventListener("click", () => {
         simulateDischargeScan('diabetic_foot');
@@ -4097,6 +4348,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
 
       btnRemove.addEventListener("click", () => {
         fileInput.value = "";
+        clearUploadedImagePages();
         fileStatusCard.style.display = "none";
         progressContainer.style.display = "none";
         progressText.style.display = "none";
@@ -4105,6 +4357,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         const previewImg = document.getElementById("uploadedImagePreviewImg");
         if (previewContainer) previewContainer.style.display = "none";
         if (previewImg) previewImg.src = "";
+        try { localStorage.removeItem("carenest_custom_case_data"); } catch (e) {}
         simulateDischargeScan('diabetic_foot');
         showNotificationToast("File removed. Reverted to standard sample scenario.");
       });
@@ -4169,68 +4422,566 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       }
     }
 
-    function handleFileSelection(file) {
-      const allowedTypes = ["application/pdf", "image/jpeg", "image/jpg", "image/png", "text/plain"];
-      const allowedExts = [".pdf", ".jpg", ".jpeg", ".png", ".txt"];
+    function isImageFileObj(file) {
+      return Boolean(file && ((file.type && file.type.startsWith('image/')) || /\.(jpg|jpeg|png|webp)$/i.test(file.name || '')));
+    }
+
+    function readImagePageEntry(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read ' + file.name));
+        reader.onload = function(e) {
+          const dataUrl = e.target.result;
+          const entry = {
+            file,
+            name: file.name,
+            size: file.size || 0,
+            dataUrl,
+            width: 0,
+            height: 0,
+            ocrDone: false,
+            text: '',
+            conf: 90
+          };
+          const tempImg = new Image();
+          tempImg.onload = function() {
+            entry.width = tempImg.naturalWidth || tempImg.width || 0;
+            entry.height = tempImg.naturalHeight || tempImg.height || 0;
+            resolve(entry);
+          };
+          tempImg.onerror = () => resolve(entry);
+          tempImg.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFileSelection(filesInput, opts = {}) {
+      const files = (filesInput && typeof filesInput.length === 'number')
+        ? Array.from(filesInput)
+        : (filesInput ? [filesInput] : []);
+      if (files.length === 0) return;
+
+      const allowedTypes = ["application/pdf", "image/jpeg", "image/jpg", "image/png", "image/webp", "text/plain"];
+      const allowedExts = [".pdf", ".jpg", ".jpeg", ".png", ".webp", ".txt"];
       const maxSizeBytes = 10 * 1024 * 1024; // 10 MB
 
       const errorAlert = document.getElementById("uploadErrorAlert");
       const errorMsg = document.getElementById("uploadErrorMsg");
       if (errorAlert) errorAlert.style.display = "none";
 
-      const fileExt = "." + file.name.split(".").pop().toLowerCase();
-      const isAllowedType = allowedTypes.includes(file.type) || allowedExts.includes(fileExt);
-
-      if (!isAllowedType) {
-        if (errorMsg) errorMsg.textContent = "Unsupported file format. Please upload a PDF, JPG, JPEG, PNG, or TXT discharge summary.";
-        if (errorAlert) errorAlert.style.display = "flex";
-        return;
+      const validFiles = [];
+      const errors = [];
+      for (const file of files) {
+        const fileExt = "." + (file.name || "").split(".").pop().toLowerCase();
+        const isAllowedType = allowedTypes.includes(file.type) || allowedExts.includes(fileExt);
+        if (!isAllowedType) {
+          errors.push(`Unsupported format (${file.name}). Allowed: PDF, JPG, JPEG, PNG, WEBP, TXT.`);
+          continue;
+        }
+        if (file.size > maxSizeBytes) {
+          errors.push(`File exceeds 10 MB limit (${file.name}: ${(file.size / (1024 * 1024)).toFixed(1)} MB).`);
+          continue;
+        }
+        validFiles.push(file);
       }
 
-      if (file.size > maxSizeBytes) {
-        if (errorMsg) errorMsg.textContent = "File size exceeds 10 MB limit (" + (file.size / (1024 * 1024)).toFixed(1) + " MB). Please choose a smaller file.";
-        if (errorAlert) errorAlert.style.display = "flex";
-        return;
+      if (errors.length > 0 && errorAlert && errorMsg) {
+        errorMsg.textContent = errors[0];
+        errorAlert.style.display = "flex";
       }
+      if (validFiles.length === 0) return;
 
-      // Check if image for visual preview and OCR scanning
-      const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp)$/i.test(file.name);
-      const isText = file.type === "text/plain" || fileExt === ".txt";
+      const imageFiles = validFiles.filter(isImageFileObj);
+      const nonImageFiles = validFiles.filter(f => !isImageFileObj(f));
 
-      if (isImage) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const dataUrl = e.target.result;
-          const previewImg = document.getElementById("uploadedImagePreviewImg");
-          const previewContainer = document.getElementById("uploadedImagePreviewContainer");
-          const previewTitle = document.getElementById("uploadedPreviewTitle");
-          const dimSpan = document.getElementById("uploadedImageDimensions");
-
-          if (previewImg) previewImg.src = dataUrl;
-          if (previewContainer) previewContainer.style.display = "block";
-          if (previewTitle) previewTitle.textContent = "Uploaded Document Scanned Preview: " + file.name;
-
-          // Check image resolution
-          const tempImg = new Image();
-          tempImg.onload = function() {
-            if (dimSpan) dimSpan.textContent = `Resolution: ${tempImg.naturalWidth} × ${tempImg.naturalHeight} px • ${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+      // Single PDF or TXT workflow
+      if (!opts.append && imageFiles.length === 0 && nonImageFiles.length > 0) {
+        clearUploadedImagePages();
+        const docFile = nonImageFiles[0];
+        const ext = "." + (docFile.name || "").split(".").pop().toLowerCase();
+        if (docFile.type === "text/plain" || ext === ".txt") {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            processDocumentWithOCR(docFile, null, e.target.result, '100.0');
           };
-          tempImg.src = dataUrl;
+          reader.readAsText(docFile);
+        } else {
+          processPdfWithExtraction(docFile);
+        }
+        return;
+      }
 
-          // Process with optical character recognition & synthesis
-          processDocumentWithOCR(file, dataUrl, null);
+      if (imageFiles.length === 0) return;
+
+      try {
+        const newEntries = await Promise.all(imageFiles.map(readImagePageEntry));
+        if (opts.append && uploadedImagePages.length > 0) {
+          const firstNewIdx = uploadedImagePages.length;
+          uploadedImagePages = [...uploadedImagePages, ...newEntries];
+          activePreviewPageIdx = firstNewIdx;
+        } else {
+          uploadedImagePages = newEntries;
+          activePreviewPageIdx = 0;
+        }
+
+        const previewContainer = document.getElementById("uploadedImagePreviewContainer");
+        if (previewContainer) previewContainer.style.display = "block";
+        selectUploadedPreviewPage(activePreviewPageIdx);
+        await processMultipleImagesWithOCR(uploadedImagePages);
+      } catch (readErr) {
+        console.warn("Multi-image read notice:", readErr);
+        if (errorAlert && errorMsg) {
+          errorMsg.textContent = "Could not load one or more selected images cleanly.";
+          errorAlert.style.display = "flex";
+        }
+      }
+    }
+
+    let sharedOcrWorkerPromise = null;
+    let activeOcrLogger = null;
+
+    async function getSharedOcrWorker() {
+      if (typeof Tesseract === 'undefined' || typeof Tesseract.createWorker !== 'function') return null;
+      if (!sharedOcrWorkerPromise) {
+        sharedOcrWorkerPromise = (async () => {
+          try {
+            const worker = await Tesseract.createWorker('eng', 1, {
+              logger: m => {
+                if (typeof activeOcrLogger === 'function') activeOcrLogger(m);
+              }
+            });
+            if (typeof worker.setParameters === 'function') {
+              await worker.setParameters({ preserve_interword_spaces: '1' });
+            }
+            return worker;
+          } catch (workerErr) {
+            sharedOcrWorkerPromise = null;
+            return null;
+          }
+        })();
+      }
+      return sharedOcrWorkerPromise;
+    }
+
+    async function runTesseractOcrPass(target, loggerFn) {
+      if (typeof Tesseract === 'undefined') return null;
+      activeOcrLogger = typeof loggerFn === 'function' ? loggerFn : null;
+      try {
+        const worker = await getSharedOcrWorker();
+        if (worker && typeof worker.recognize === 'function') {
+          return await worker.recognize(target);
+        }
+      } catch (wErr) {
+        sharedOcrWorkerPromise = null;
+      }
+      return await Tesseract.recognize(target, 'eng', loggerFn ? { logger: loggerFn } : {});
+    }
+
+    function scoreOcrReadableQuality(str) {
+      if (!str || typeof str !== 'string') return 0;
+      const wordMatches = str.match(/[A-Za-z0-9]{2,}/g) || [];
+      const clinicalHits = str.match(/\b(?:patient|name|age|sex|gender|diagnosis|hospital|doctor|dr|medications?|tab|cap|syp|inj|mg|mcg|ml|od|bd|tid|hs|after|before|food)\b/gi) || [];
+      return wordMatches.length + (clinicalHits.length * 6);
+    }
+
+    function recognizeSingleImageForOcr(pageEntry, onProg) {
+      return new Promise((resolve) => {
+        if (pageEntry.ocrDone) {
+          resolve({ text: pageEntry.text || '', conf: pageEntry.conf || 90 });
+          return;
+        }
+        if (typeof Tesseract === 'undefined' || !pageEntry.dataUrl) {
+          pageEntry.ocrDone = true;
+          pageEntry.text = '';
+          pageEntry.conf = 75;
+          resolve({ text: '', conf: 75 });
+          return;
+        }
+
+        let settled = false;
+        let bestTxtSoFar = '';
+        let bestConfSoFar = 75;
+        const safetyTimer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            pageEntry.ocrDone = true;
+            pageEntry.text = bestTxtSoFar || pageEntry.text || '';
+            pageEntry.conf = bestConfSoFar;
+            resolve({ text: pageEntry.text, conf: bestConfSoFar });
+          }
+        }, 60000);
+
+        const imgEl = new Image();
+        imgEl.onerror = () => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(safetyTimer);
+            pageEntry.ocrDone = true;
+            resolve({ text: '', conf: 70 });
+          }
         };
-        reader.readAsDataURL(file);
-      } else if (isText) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const rawText = e.target.result;
-          processDocumentWithOCR(file, null, rawText);
+        imgEl.onload = () => {
+          runTesseractOcrPass(imgEl, m => {
+            if (typeof onProg === 'function' && m && m.status === 'recognizing text' && typeof m.progress === 'number') {
+              onProg(m.progress);
+            }
+          }).then(res => {
+            if (settled) return;
+            let txt = (res && res.data && res.data.text) ? res.data.text.trim() : '';
+            let confNum = (res && res.data && typeof res.data.confidence === 'number') ? res.data.confidence : 90;
+            bestTxtSoFar = txt;
+            bestConfSoFar = confNum;
+
+            // Enhance shadows & upscale if raw pass yielded sparse/moderate-confidence text
+            if (txt.length < 150 || confNum < 85) {
+              let preprocessedCanvas = null;
+              try {
+                preprocessedCanvas = preprocessImageForOCR(imgEl);
+              } catch (prepErr) {
+                preprocessedCanvas = null;
+              }
+              if (preprocessedCanvas) {
+                runTesseractOcrPass(preprocessedCanvas, null).then(altRes => {
+                  if (settled) return;
+                  settled = true;
+                  clearTimeout(safetyTimer);
+                  const altText = (altRes && altRes.data && altRes.data.text) ? altRes.data.text.trim() : '';
+                  const altConf = (altRes && altRes.data && typeof altRes.data.confidence === 'number') ? altRes.data.confidence : 0;
+                  if (scoreOcrReadableQuality(altText) > scoreOcrReadableQuality(txt) || (altText.length > txt.length && altConf >= confNum)) {
+                    txt = altText;
+                    confNum = altConf || confNum;
+                  }
+                  pageEntry.text = txt;
+                  pageEntry.conf = confNum;
+                  pageEntry.ocrDone = true;
+                  resolve({ text: txt, conf: confNum });
+                }).catch(() => {
+                  if (!settled) {
+                    settled = true;
+                    clearTimeout(safetyTimer);
+                    pageEntry.text = txt;
+                    pageEntry.conf = confNum;
+                    pageEntry.ocrDone = true;
+                    resolve({ text: txt, conf: confNum });
+                  }
+                });
+                return;
+              }
+            }
+
+            settled = true;
+            clearTimeout(safetyTimer);
+            pageEntry.text = txt;
+            pageEntry.conf = confNum;
+            pageEntry.ocrDone = true;
+            resolve({ text: txt, conf: confNum });
+          }).catch(() => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(safetyTimer);
+              pageEntry.text = bestTxtSoFar || '';
+              pageEntry.conf = bestConfSoFar;
+              pageEntry.ocrDone = true;
+              resolve({ text: pageEntry.text, conf: bestConfSoFar });
+            }
+          });
         };
-        reader.readAsText(file);
+        imgEl.src = pageEntry.dataUrl;
+      });
+    }
+
+    async function processMultipleImagesWithOCR(pages) {
+      if (!Array.isArray(pages) || pages.length === 0) return;
+      const runToken = ++activeMultiOcrToken;
+      const pageCount = pages.length;
+      const totalBytes = pages.reduce((acc, p) => acc + (p.size || 0), 0);
+      const displayLabel = pageCount === 1
+        ? pages[0].name
+        : `${pageCount} Images (${pages[0].name} + ${pageCount - 1} more)`;
+
+      const fileStatusCard = document.getElementById("fileStatusCard");
+      const fileNameDisplay = document.getElementById("fileNameDisplay");
+      const fileMetaDisplay = document.getElementById("fileMetaDisplay");
+      const progressContainer = document.getElementById("uploadProgressBarContainer");
+      const progressFill = document.getElementById("uploadProgressBarFill");
+      const progressText = document.getElementById("uploadProgressText");
+      const overlay = document.getElementById("ocrScanningOverlay");
+      const overlayText = document.getElementById("ocrOverlayText");
+      const laser = document.getElementById("ocrLaserLine");
+
+      if (fileStatusCard) fileStatusCard.style.display = "flex";
+      if (fileNameDisplay) fileNameDisplay.textContent = displayLabel;
+      if (fileMetaDisplay) fileMetaDisplay.textContent = (totalBytes / (1024 * 1024)).toFixed(2) + ` MB • Scanning ${pageCount} image(s)...`;
+      if (progressContainer) progressContainer.style.display = "block";
+      if (progressText) progressText.style.display = "block";
+      if (overlay) overlay.style.display = "flex";
+      if (laser) laser.style.display = "block";
+
+      const setProg = (pct, msg) => {
+        if (progressFill) {
+          progressFill.style.backgroundColor = "#0d7377";
+          progressFill.style.width = pct + "%";
+        }
+        if (progressText) progressText.textContent = msg;
+        if (overlayText) overlayText.textContent = msg;
+      };
+
+      setProg(12, `Step 1/4: Preparing ${pageCount} discharge image${pageCount > 1 ? 's' : ''} for OCR...`);
+
+      document.querySelectorAll('.case-preset-card').forEach(card => {
+        card.classList.remove('active');
+        card.style.border = '1px solid #cbd5e1';
+        card.style.boxShadow = 'none';
+        const badge = card.querySelector('.preset-active-indicator');
+        if (badge) {
+          badge.textContent = 'Sample';
+          badge.style.background = '#f1f5f9';
+          badge.style.color = '#64748b';
+        }
+      });
+
+      let confSum = 0;
+      for (let i = 0; i < pageCount; i++) {
+        if (runToken !== activeMultiOcrToken) return;
+        const basePct = 15 + Math.round((i / pageCount) * 70);
+        const spanPct = Math.round(70 / pageCount);
+        setProg(basePct, `Step 2/4: Scanning image ${i + 1} of ${pageCount} (${pages[i].name})...`);
+        const res = await recognizeSingleImageForOcr(pages[i], (p) => {
+          if (runToken !== activeMultiOcrToken) return;
+          setProg(basePct + Math.round(p * spanPct), `Step 2/4: Reading image ${i + 1}/${pageCount} (${Math.round(p * 100)}%)...`);
+        });
+        confSum += (Number(res.conf) || 88);
+      }
+
+      if (runToken !== activeMultiOcrToken) return;
+      setProg(90, `Step 3/4: Combining ${pageCount} page(s) & extracting medicines, dosage and schedule...`);
+
+      const combinedRawText = pages.map((p, idx) => (
+        pageCount > 1
+          ? `--- Page ${idx + 1} (${p.name}) ---\n${p.text || ''}`
+          : (p.text || '')
+      )).join('\n\n').trim();
+
+      const normalizedCombined = (typeof window.normalizeOcrMedicalText === 'function')
+        ? window.normalizeOcrMedicalText(combinedRawText)
+        : combinedRawText;
+
+      const avgConf = pageCount > 0 ? (confSum / pageCount).toFixed(1) : '88.0';
+      const metaFile = pageCount === 1
+        ? pages[0].file
+        : { name: `${pageCount}_Pages_${pages[0].name}`, size: totalBytes };
+
+      const caseData = window.parseCustomDischargeFile(
+        metaFile,
+        normalizedCombined,
+        (pages[activePreviewPageIdx] || pages[0]).dataUrl
+      );
+      caseData.uploadedPagesCount = pageCount;
+
+      if (progressFill) progressFill.style.backgroundColor = "#4caf50";
+      if (progressFill) progressFill.style.width = "100%";
+      if (progressText) progressText.textContent = `Extraction complete across ${pageCount} image${pageCount > 1 ? 's' : ''}!`;
+      if (overlay) overlay.style.display = "none";
+      if (laser) laser.style.display = "none";
+      if (fileMetaDisplay) fileMetaDisplay.textContent = (totalBytes / (1024 * 1024)).toFixed(2) + ` MB • ${pageCount} Image(s) Extracted`;
+
+      activeCaseKey = caseData.key || 'custom_upload';
+      currentDischargeCase = caseData;
+      saveCustomCaseToStorage(caseData);
+
+      const upBanner = document.getElementById("uploadedDocActiveBanner");
+      const upTitle = document.getElementById("uploadedDocBannerTitle");
+      if (upBanner) {
+        upBanner.style.display = "block";
+        if (upTitle) upTitle.textContent = "Uploaded Document Active: " + displayLabel;
+      }
+
+      renderDischargeAllTabs(caseData);
+      selectUploadedPreviewPage(activePreviewPageIdx);
+
+      const verifyCard = document.getElementById("scannedVerificationCard");
+      const editPatient = document.getElementById("editPatientField");
+      const editHospital = document.getElementById("editHospitalField");
+      const editDiag = document.getElementById("editDiagnosisField");
+      const confBadge = document.getElementById("ocrConfidenceBadge");
+
+      if (verifyCard && editPatient && editHospital && editDiag) {
+        editPatient.value = `${caseData.patient}${caseData.age ? ', ' + caseData.age : ''}${caseData.gender ? ', ' + caseData.gender : ''}`;
+        editHospital.value = caseData.hospital || 'Hospital';
+        editDiag.value = caseData.diagnosis || '';
+        if (confBadge) {
+          confBadge.innerHTML = `⚡ ${avgConf}% OCR Confidence • ${pageCount} Image${pageCount > 1 ? 's' : ''} Scanned`;
+        }
+        renderDetectedMedsChips();
+        verifyCard.style.display = "block";
+      }
+
+      const unresolvedIdx = (caseData.extractedMeds || []).findIndex(em => em && em.duplicateTimeCollision && !em.allowDuplicateTime);
+      if (unresolvedIdx !== -1) {
+        const dupEm = caseData.extractedMeds[unresolvedIdx];
+        showNotificationToast(`⛔ ERROR: "${dupEm.name}" has same repeat time (${dupEm.duplicateTimeCollision.time}) in ${dupEm.duplicateTimeCollision.slots.join(' & ')} — confirm required!`);
+        setTimeout(() => openMedEditorByExtractedIdx(unresolvedIdx), 250);
       } else {
-        // PDF document
-        processDocumentWithOCR(file, null, null);
+        showNotificationToast(`✨ Processed ${pageCount} image${pageCount > 1 ? 's' : ''}! Post-discharge plan prepared for ${caseData.patient}`);
+      }
+    }
+
+    function extractAsciiFallbackFromPdfBuffer(arrayBuffer) {
+      try {
+        const bytes = new Uint8Array(arrayBuffer);
+        const rawStr = new TextDecoder('latin1').decode(bytes);
+        const literals = [];
+        const litRegex = /\(([^()\\]{3,200})\)/g;
+        let m;
+        while ((m = litRegex.exec(rawStr)) !== null) {
+          const cleaned = m[1].replace(/[^\x20-\x7E]/g, ' ').trim();
+          if (/[A-Za-z]{3,}/.test(cleaned)) literals.push(cleaned);
+        }
+        return literals.join('\n').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function reconstructLinesFromPdfItems(items) {
+      if (!Array.isArray(items) || items.length === 0) return '';
+      const rows = [];
+      items.forEach(item => {
+        if (!item || !item.str || !item.str.trim()) return;
+        const y = item.transform ? item.transform[5] : 0;
+        const x = item.transform ? item.transform[4] : 0;
+        const w = typeof item.width === 'number' ? item.width : 0;
+        let row = rows.find(r => Math.abs(r.y - y) <= 5);
+        if (!row) {
+          row = { y, parts: [] };
+          rows.push(row);
+        }
+        row.parts.push({ x, w, text: item.str.trim() });
+      });
+      rows.sort((a, b) => b.y - a.y);
+      return rows.map(r => {
+        r.parts.sort((a, b) => a.x - b.x);
+        let line = '';
+        for (let i = 0; i < r.parts.length; i++) {
+          const part = r.parts[i];
+          if (i === 0) {
+            line = part.text;
+          } else {
+            const prev = r.parts[i - 1];
+            const prevEnd = prev.x + (prev.w || 0);
+            const gap = prev.w > 0 ? (part.x - prevEnd) : (part.x - prev.x);
+            const isTableColGap = prev.w > 0 ? gap > 18 : gap > 90;
+            line += (isTableColGap ? ' | ' : ' ') + part.text;
+          }
+        }
+        return line.replace(/\s{2,}/g, ' ').trim();
+      }).filter(Boolean).join('\n');
+    }
+
+    async function processPdfWithExtraction(file) {
+      const fileStatusCard = document.getElementById("fileStatusCard");
+      const fileNameDisplay = document.getElementById("fileNameDisplay");
+      const fileMetaDisplay = document.getElementById("fileMetaDisplay");
+      const progressContainer = document.getElementById("uploadProgressBarContainer");
+      const progressFill = document.getElementById("uploadProgressBarFill");
+      const progressText = document.getElementById("uploadProgressText");
+      const errorAlert = document.getElementById("uploadErrorAlert");
+      const errorMsg = document.getElementById("uploadErrorMsg");
+
+      if (fileStatusCard) fileStatusCard.style.display = "flex";
+      if (fileNameDisplay) fileNameDisplay.textContent = file.name;
+      if (fileMetaDisplay) fileMetaDisplay.textContent = (file.size / (1024 * 1024)).toFixed(2) + " MB • Reading PDF document...";
+      if (progressContainer) progressContainer.style.display = "block";
+      if (progressText) progressText.style.display = "block";
+
+      const setPdfProg = (pct, msg) => {
+        if (progressFill) {
+          progressFill.style.backgroundColor = "#0d7377";
+          progressFill.style.width = pct + "%";
+        }
+        if (progressText) progressText.textContent = msg;
+      };
+
+      setPdfProg(15, "Step 1/4: Loading PDF document pages...");
+
+      try {
+        const buffer = await file.arrayBuffer();
+        if (typeof pdfjsLib === 'undefined') {
+          const fallbackTxt = extractAsciiFallbackFromPdfBuffer(buffer);
+          if (fallbackTxt.length >= 20) {
+            processDocumentWithOCR(file, null, fallbackTxt, '94.0');
+          } else {
+            if (errorMsg) errorMsg.textContent = "PDF engine is unavailable offline for image-based PDFs. Please try uploading as PNG/JPG image or TXT.";
+            if (errorAlert) errorAlert.style.display = "flex";
+            processDocumentWithOCR(file, null, fallbackTxt, '60.0');
+          }
+          return;
+        }
+
+        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+        const maxPages = Math.min(pdf.numPages, 8);
+        let combinedEmbeddedText = '';
+        let firstPageDataUrl = null;
+        const pageCanvases = [];
+
+        for (let p = 1; p <= maxPages; p++) {
+          setPdfProg(15 + Math.round((p / maxPages) * 30), `Step 2/4: Reading PDF page ${p} of ${maxPages}...`);
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          const pageText = reconstructLinesFromPdfItems(content.items || []);
+          if (pageText) combinedEmbeddedText += (combinedEmbeddedText ? '\n' : '') + pageText;
+
+          // Render page 1 for visual preview, or render up to 4 pages if scanned PDF
+          if (p === 1 || combinedEmbeddedText.replace(/\s+/g, '').length < 40) {
+            const viewport = page.getViewport({ scale: p === 1 ? 1.8 : 2.0 });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            if (p === 1) {
+              firstPageDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+              const previewImg = document.getElementById("uploadedImagePreviewImg");
+              const previewContainer = document.getElementById("uploadedImagePreviewContainer");
+              const previewTitle = document.getElementById("uploadedPreviewTitle");
+              const dimSpan = document.getElementById("uploadedImageDimensions");
+              if (previewImg) previewImg.src = firstPageDataUrl;
+              if (previewContainer) previewContainer.style.display = "block";
+              if (previewTitle) previewTitle.textContent = "Uploaded PDF Preview (Page 1): " + file.name;
+              if (dimSpan) dimSpan.textContent = `${pdf.numPages} page(s) • ${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+            }
+            if (p <= 4) pageCanvases.push(canvas);
+          }
+        }
+
+        const cleanEmbedded = combinedEmbeddedText.trim();
+        if (cleanEmbedded.replace(/\s+/g, '').length >= 40) {
+          processDocumentWithOCR(file, firstPageDataUrl, cleanEmbedded, '100.0');
+          return;
+        }
+
+        // Scanned image PDF -> run Tesseract OCR on rendered page canvases
+        if (typeof Tesseract !== 'undefined' && pageCanvases.length > 0) {
+          let ocrTextAll = '';
+          let confSum = 0;
+          for (let i = 0; i < pageCanvases.length; i++) {
+            setPdfProg(50 + Math.round(((i + 1) / pageCanvases.length) * 40), `Step 3/4: Running Optical OCR on scanned PDF page ${i + 1}/${pageCanvases.length}...`);
+            const res = await runTesseractOcrPass(pageCanvases[i], null);
+            if (res && res.data && res.data.text) {
+              ocrTextAll += (ocrTextAll ? '\n' : '') + res.data.text.trim();
+              if (typeof res.data.confidence === 'number') confSum += res.data.confidence;
+            }
+          }
+          const avgConf = (confSum > 0 ? (confSum / pageCanvases.length).toFixed(1) : '88.0');
+          processDocumentWithOCR(file, firstPageDataUrl, ocrTextAll || ' ', avgConf);
+        } else {
+          processDocumentWithOCR(file, firstPageDataUrl, cleanEmbedded || ' ', '75.0');
+        }
+      } catch (err) {
+        console.warn('PDF extraction error:', err);
+        if (errorMsg) errorMsg.textContent = "Could not fully read this PDF (" + (err.message || 'parse error') + "). Switched to manual clinical verification.";
+        if (errorAlert) errorAlert.style.display = "flex";
+        processDocumentWithOCR(file, null, ' ', '60.0');
       }
     }
 
@@ -4238,14 +4989,16 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
     // Preserves full multi-level grayscale dynamic range with contrast stretch and Laplacian edge sharpening
     function preprocessImageForOCR(imgElement) {
       const canvas = document.createElement('canvas');
+      if (!canvas || typeof canvas.getContext !== 'function') return null;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return null;
 
       let w = imgElement.naturalWidth || imgElement.width || 1200;
       let h = imgElement.naturalHeight || imgElement.height || 1600;
 
-      // Resolution Normalization: Upscale small fonts for maximum optical character readability
-      const minDim = 1200;
-      const maxDim = 2400;
+      // Resolution Normalization: Upscale small phone photo fonts for sharper character readability
+      const minDim = 1600;
+      const maxDim = 2600;
       let scale = 1.0;
 
       if (Math.min(w, h) < minDim) {
@@ -4271,41 +5024,74 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         const d = imgData.data;
         const totalPixels = w * h;
 
-        // Grayscale conversion & luminance range analysis
-        const lums = new Uint8Array(totalPixels);
-        let minLum = 255;
-        let maxLum = 0;
+        // Grayscale conversion
+        const lums = new Float32Array(totalPixels);
         for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-          const l = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
-          lums[p] = l;
-          if (l < minLum) minLum = l;
-          if (l > maxLum) maxLum = l;
+          lums[p] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
         }
 
-        const lumRange = (maxLum - minLum) || 1;
+        // Local illumination / paper-shadow estimation grid so shadowed phone photos brighten evenly
+        const gridCols = 20;
+        const gridRows = 20;
+        const cellW = Math.max(1, Math.ceil(w / gridCols));
+        const cellH = Math.max(1, Math.ceil(h / gridRows));
+        const cellBg = new Float32Array(gridCols * gridRows);
 
-        // Contrast Stretch & Laplacian Edge Sharpening
-        // Retains continuous grayscale values for Tesseract's native Leptonica Otsu binarizer
-        for (let y = 1; y < h - 1; y++) {
-          const rowOffset = y * w;
-          for (let x = 1; x < w - 1; x++) {
-            const p = rowOffset + x;
-            const current = ((lums[p] - minLum) * 255) / lumRange;
-            const top = ((lums[p - w] - minLum) * 255) / lumRange;
-            const bottom = ((lums[p + w] - minLum) * 255) / lumRange;
-            const left = ((lums[p - 1] - minLum) * 255) / lumRange;
-            const right = ((lums[p + 1] - minLum) * 255) / lumRange;
-
-            // Gentle edge enhancement without harsh 1-bit clipping
-            const laplacian = 5 * current - top - bottom - left - right;
-            const finalVal = Math.min(255, Math.max(0, Math.round(laplacian)));
-
-            const idx = p * 4;
-            d[idx] = finalVal;
-            d[idx + 1] = finalVal;
-            d[idx + 2] = finalVal;
-            d[idx + 3] = 255;
+        for (let gy = 0; gy < gridRows; gy++) {
+          const yStart = gy * cellH;
+          const yEnd = Math.min(h, yStart + cellH);
+          for (let gx = 0; gx < gridCols; gx++) {
+            const xStart = gx * cellW;
+            const xEnd = Math.min(w, xStart + cellW);
+            let localMax = 80;
+            for (let y = yStart; y < yEnd; y += 2) {
+              const rowOff = y * w;
+              for (let x = xStart; x < xEnd; x += 2) {
+                const v = lums[rowOff + x];
+                if (v > localMax) localMax = v;
+              }
+            }
+            cellBg[gy * gridCols + gx] = localMax;
           }
+        }
+
+        // Build histogram on illumination-corrected grayscale for robust 2%-98% percentile contrast stretch
+        const corrected = new Uint8Array(totalPixels);
+        const hist = new Uint32Array(256);
+        for (let y = 0; y < h; y++) {
+          const gy = Math.min(gridRows - 1, Math.floor(y / cellH));
+          const rowOff = y * w;
+          for (let x = 0; x < w; x++) {
+            const gx = Math.min(gridCols - 1, Math.floor(x / cellW));
+            const bg = cellBg[gy * gridCols + gx];
+            const p = rowOff + x;
+            const normVal = Math.min(255, Math.max(0, Math.round((lums[p] / bg) * 255)));
+            corrected[p] = normVal;
+            hist[normVal]++;
+          }
+        }
+
+        let lowCut = 0, highCut = 255;
+        const lowTarget = Math.floor(totalPixels * 0.02);
+        const highTarget = Math.floor(totalPixels * 0.98);
+        let acc = 0;
+        for (let k = 0; k < 256; k++) {
+          acc += hist[k];
+          if (acc >= lowTarget) { lowCut = k; break; }
+        }
+        acc = 0;
+        for (let k = 0; k < 256; k++) {
+          acc += hist[k];
+          if (acc >= highTarget) { highCut = k; break; }
+        }
+        const stretchRange = Math.max(20, highCut - lowCut);
+
+        for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+          const val = Math.min(255, Math.max(0, Math.round(((corrected[p] - lowCut) * 255) / stretchRange)));
+          d[i] = val;
+          d[i + 1] = val;
+          d[i + 2] = val;
+          d[i + 3] = 255;
         }
 
         ctx.putImageData(imgData, 0, 0);
@@ -4316,7 +5102,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       return canvas;
     }
 
-    function processDocumentWithOCR(file, dataUrl, preloadedText) {
+    function processDocumentWithOCR(file, dataUrl, preloadedText, explicitConf) {
       const fileStatusCard = document.getElementById("fileStatusCard");
       const fileNameDisplay = document.getElementById("fileNameDisplay");
       const fileMetaDisplay = document.getElementById("fileMetaDisplay");
@@ -4332,8 +5118,8 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       if (fileMetaDisplay) fileMetaDisplay.textContent = (file ? (file.size / (1024 * 1024)).toFixed(2) + " MB" : "2.4 MB") + " • Running Optical Character Recognition...";
       if (progressContainer) progressContainer.style.display = "block";
       if (progressText) progressText.style.display = "block";
-      if (overlay && dataUrl) overlay.style.display = "flex";
-      if (laser && dataUrl) laser.style.display = "block";
+      if (overlay && dataUrl && preloadedText === null) overlay.style.display = "flex";
+      if (laser && dataUrl && preloadedText === null) laser.style.display = "block";
 
       const setProg = (pct, msg) => {
         if (progressFill) progressFill.style.width = pct + "%";
@@ -4356,77 +5142,101 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         }
       });
 
-      // If preloaded text is available (e.g. from text file)
-      if (preloadedText) {
-        setProg(60, "Step 2/4: Extracting medications, surgical care & restrictions...");
+      // If preloaded text is available (from .txt file or extracted PDF)
+      if (preloadedText !== null && preloadedText !== undefined) {
+        setProg(65, "Step 2/4: Extracting medications, surgical care & restrictions...");
         setTimeout(() => {
-          setProg(90, "Step 3/4: Formulating individualized diet, follow-up & warning signs...");
+          setProg(92, "Step 3/4: Formulating individualized diet, follow-up & warning signs...");
           setTimeout(() => {
-            finishScanAndRender(window.parseDischargeTextToCase(preloadedText, file, dataUrl));
-          }, 350);
-        }, 300);
+            const parsedText = preloadedText.trim();
+            finishScanAndRender(
+              window.parseDischargeTextToCase(parsedText, file, dataUrl),
+              explicitConf || '100.0'
+            );
+          }, 250);
+        }, 200);
         return;
       }
 
-      // If Tesseract.js is loaded and file is an image, run true OCR with Preprocessed Canvas
+      // If Tesseract.js is loaded and file is an image, run true OCR with Preprocessed Canvas fallback
       if (typeof Tesseract !== 'undefined' && dataUrl) {
         setProg(25, "Step 2/4: Initializing optical character recognition neural engine...");
         let ocrCompleted = false;
 
-        // Safety timer: generous 35s timeout for optical scanning & model downloading
+        let bestSingleTxt = '';
+        let bestSingleConf = 75;
+        // Safety timer: generous 60s timeout for optical scanning & model downloading
         const fallbackTimer = setTimeout(() => {
           if (!ocrCompleted) {
             ocrCompleted = true;
-            console.log("OCR timeout, formulating clinical case from document metadata");
-            finishScanAndRender(window.parseCustomDischargeFile(file, "", dataUrl), "93.5");
+            console.warn("OCR timeout reached; keeping extracted text so far");
+            finishScanAndRender(window.parseCustomDischargeFile(file, bestSingleTxt || "", dataUrl), String(bestSingleConf));
           }
-        }, 35000);
+        }, 60000);
 
-        // Use clean original image directly for maximum optical fidelity
         const preImg = new Image();
+        preImg.onerror = function() {
+          if (!ocrCompleted) {
+            ocrCompleted = true;
+            clearTimeout(fallbackTimer);
+            finishScanAndRender(window.parseCustomDischargeFile(file, "", dataUrl), "70.0");
+          }
+        };
         preImg.onload = function() {
-          const ocrTarget = preImg;
-
-          Tesseract.recognize(ocrTarget, 'eng', {
-            logger: m => {
-              if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-                const p = Math.round(30 + (m.progress * 55));
-                setProg(p, `Step 2/4: Reading document text (${Math.round(m.progress * 100)}% recognized)...`);
-              } else if (m.status) {
-                const formatted = m.status.replace(/_/g, ' ');
-                const label = formatted.charAt(0).toUpperCase() + formatted.slice(1);
-                setProg(25, `Step 2/4: Optical Engine: ${label}...`);
-              }
+          runTesseractOcrPass(preImg, m => {
+            if (m && m.status === 'recognizing text' && typeof m.progress === 'number') {
+              const p = Math.round(30 + (m.progress * 55));
+              setProg(p, `Step 2/4: Reading document text (${Math.round(m.progress * 100)}% recognized)...`);
+            } else if (m && m.status) {
+              const formatted = m.status.replace(/_/g, ' ');
+              const label = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+              setProg(25, `Step 2/4: Optical Engine: ${label}...`);
             }
           }).then(result => {
-            if (!ocrCompleted) {
-              ocrCompleted = true;
-              clearTimeout(fallbackTimer);
-              let extracted = (result && result.data && result.data.text) ? result.data.text.trim() : '';
-              let conf = (result && result.data && result.data.confidence) ? result.data.confidence.toFixed(1) : '96.2';
+            if (ocrCompleted) return;
+            let extracted = (result && result.data && result.data.text) ? result.data.text.trim() : '';
+            let confNum = (result && result.data && typeof result.data.confidence === 'number') ? result.data.confidence : 90;
+            let conf = confNum.toFixed(1);
+            bestSingleTxt = extracted;
+            bestSingleConf = confNum;
 
-              // If original image yielded few words, fallback to preprocessed canvas
-              if (extracted.length < 15) {
-                const preprocessedCanvas = preprocessImageForOCR(preImg);
-                if (preprocessedCanvas) {
-                  Tesseract.recognize(preprocessedCanvas, 'eng').then(rawRes => {
-                    if (rawRes && rawRes.data && rawRes.data.text && rawRes.data.text.trim().length > extracted.length) {
-                      extracted = rawRes.data.text.trim();
-                      if (rawRes.data.confidence) conf = rawRes.data.confidence.toFixed(1);
-                    }
+            // If original image yielded sparse text or moderate confidence, run enhanced local shadow/contrast pass
+            if (extracted.length < 150 || confNum < 85) {
+              let preprocessedCanvas = null;
+              try { preprocessedCanvas = preprocessImageForOCR(preImg); } catch (e) {}
+              if (preprocessedCanvas) {
+                setProg(86, "Step 2/4: Enhancing scan contrast for sharper medical text recognition...");
+                runTesseractOcrPass(preprocessedCanvas, null).then(rawRes => {
+                  if (ocrCompleted) return;
+                  ocrCompleted = true;
+                  clearTimeout(fallbackTimer);
+                  const altText = (rawRes && rawRes.data && rawRes.data.text) ? rawRes.data.text.trim() : '';
+                  const altConf = (rawRes && rawRes.data && typeof rawRes.data.confidence === 'number') ? rawRes.data.confidence : 0;
+                  if (scoreOcrReadableQuality(altText) > scoreOcrReadableQuality(extracted) || (altText.length > extracted.length && altConf >= confNum)) {
+                    extracted = altText;
+                    conf = altConf ? altConf.toFixed(1) : conf;
+                  }
+                  finalizeCase(extracted, conf);
+                }).catch(() => {
+                  if (!ocrCompleted) {
+                    ocrCompleted = true;
+                    clearTimeout(fallbackTimer);
                     finalizeCase(extracted, conf);
-                  }).catch(() => finalizeCase(extracted, conf));
-                  return;
-                }
+                  }
+                });
+                return;
               }
-              finalizeCase(extracted, conf);
             }
+
+            ocrCompleted = true;
+            clearTimeout(fallbackTimer);
+            finalizeCase(extracted, conf);
           }).catch(err => {
             if (!ocrCompleted) {
               ocrCompleted = true;
               clearTimeout(fallbackTimer);
               console.warn("Tesseract notice:", err);
-              finishScanAndRender(window.parseCustomDischargeFile(file, "", dataUrl), "93.8");
+              finishScanAndRender(window.parseCustomDischargeFile(file, bestSingleTxt || "", dataUrl), String(bestSingleConf));
             }
           });
         };
@@ -4435,34 +5245,20 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         function finalizeCase(extractedText, confScore) {
           setProg(90, "Step 3/4: Formulating personalized medication timetable & diet rules...");
           setTimeout(() => {
-            const normalizedText = (typeof normalizeOcrMedicalText === 'function')
-              ? normalizeOcrMedicalText(extractedText)
-              : ((typeof window !== 'undefined' && typeof window.normalizeOcrMedicalText === 'function')
-                  ? window.normalizeOcrMedicalText(extractedText)
-                  : extractedText);
+            const normalizedText = (typeof window.normalizeOcrMedicalText === 'function')
+              ? window.normalizeOcrMedicalText(extractedText)
+              : extractedText;
             const caseData = window.parseCustomDischargeFile(file, normalizedText, dataUrl);
             finishScanAndRender(caseData, confScore);
-          }, 300);
+          }, 200);
         }
       } else {
-        // Fast synthesized scanning fallback if Tesseract is not available
-        const steps = [
-          { pct: 35, msg: "Step 2/4: Detecting hospital letterhead & patient demographics..." },
-          { pct: 70, msg: "Step 3/4: Decoding discharge medications, intervals & wound guidelines..." },
-          { pct: 95, msg: "Step 4/4: Formulating clinical diet rules & red-flag warning thresholds..." }
-        ];
-
-        let idx = 0;
-        const timer = setInterval(() => {
-          if (idx < steps.length) {
-            setProg(steps[idx].pct, steps[idx].msg);
-            idx++;
-          } else {
-            clearInterval(timer);
-            const caseData = window.parseCustomDischargeFile(file, "", dataUrl);
-            finishScanAndRender(caseData, "96.4");
-          }
-        }, 300);
+        // Fallback when Tesseract CDN is unavailable offline
+        setProg(90, "Step 3/4: Formulating clinical structure...");
+        setTimeout(() => {
+          const caseData = window.parseCustomDischargeFile(file, "", dataUrl);
+          finishScanAndRender(caseData, explicitConf || "75.0");
+        }, 250);
       }
 
       function finishScanAndRender(caseData, confScore) {
@@ -4475,10 +5271,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
 
         activeCaseKey = caseData.key || 'custom_upload';
         currentDischargeCase = caseData;
-        try {
-          localStorage.setItem("carenest_active_case_key", activeCaseKey);
-          localStorage.setItem("carenest_custom_case_data", JSON.stringify(caseData));
-        } catch (e) {}
+        saveCustomCaseToStorage(caseData);
 
         // Display Active Uploaded Document Banner
         const upBanner = document.getElementById("uploadedDocActiveBanner");
@@ -4508,8 +5301,6 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         const editPatient = document.getElementById("editPatientField");
         const editHospital = document.getElementById("editHospitalField");
         const editDiag = document.getElementById("editDiagnosisField");
-        const medsCount = document.getElementById("detectedMedsCount");
-        const chipsWrap = document.getElementById("detectedMedsChipsWrap");
         const confBadge = document.getElementById("ocrConfidenceBadge");
 
         if (verifyCard && editPatient && editHospital && editDiag) {
@@ -4517,14 +5308,25 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
           editHospital.value = caseData.hospital || 'Hospital';
           editDiag.value = caseData.diagnosis || '';
 
-          const score = confScore || '96.2';
-          if (confBadge) confBadge.innerHTML = `⚡ ${score}% OCR Confidence • Clean Scan`;
+          const score = confScore || '95.0';
+          if (confBadge) {
+            confBadge.innerHTML = Number(score) >= 99.5
+              ? `⚡ 100% Direct Document Text • Verified`
+              : `⚡ ${score}% OCR Confidence • Clean Scan`;
+          }
 
           renderDetectedMedsChips();
           verifyCard.style.display = "block";
         }
 
-        showNotificationToast("✨ Scanned from uploaded image! Post-discharge plan prepared for " + caseData.patient);
+        const unresolvedIdx = (caseData.extractedMeds || []).findIndex(em => em && em.duplicateTimeCollision && !em.allowDuplicateTime);
+        if (unresolvedIdx !== -1) {
+          const dupEm = caseData.extractedMeds[unresolvedIdx];
+          showNotificationToast(`⛔ ERROR: "${dupEm.name}" has same repeat time (${dupEm.duplicateTimeCollision.time}) in ${dupEm.duplicateTimeCollision.slots.join(' & ')} — confirm required!`);
+          setTimeout(() => openMedEditorByExtractedIdx(unresolvedIdx), 250);
+        } else {
+          showNotificationToast("✨ Report processed! Post-discharge plan prepared for " + caseData.patient);
+        }
       }
     }
 
@@ -4532,127 +5334,602 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       if (!currentDischargeCase) return;
       const chipsWrap = document.getElementById("detectedMedsChipsWrap");
       const medsCount = document.getElementById("detectedMedsCount");
-      const allMeds = currentDischargeCase.extractedMeds || [];
+      const allMeds = ensureExtractedMedsArray(currentDischargeCase);
 
       if (medsCount) medsCount.textContent = allMeds.length;
 
       if (chipsWrap) {
         if (allMeds.length > 0) {
-          chipsWrap.innerHTML = allMeds.map((m, idx) => `
-            <span class="med-chip-badge" style="display:inline-flex; align-items:center; gap:6px; background:#f0fdf4; border:1px solid #86efac; border-radius:20px; padding:4px 10px; font-size:12px;">
+          chipsWrap.innerHTML = allMeds.map((m, idx) => {
+            const slotLabels = (m.slots && m.slots.length > 0 ? m.slots : ['morning']).map(s => {
+              const sd = m.slotDetails && m.slotDetails[s];
+              const sDose = (sd && sd.dose && sd.dose !== m.dose) ? (' ' + sd.dose) : '';
+              const sTime = (sd && sd.time) || (m.times && m.times[s]) || '';
+              return s + sDose + (sTime ? ' (' + sTime + ')' : '');
+            }).join(', ');
+            const hasDupErr = Boolean(m.duplicateTimeCollision && !m.allowDuplicateTime);
+            const warnBadge = hasDupErr
+              ? `<button type="button" onclick="openMedEditorByExtractedIdx(${idx})" title="${escapeHtml(m.conflictWarning || 'Error: Duplicate repeat time — permission required')}" style="font-size:11px; color:#991b1b; background:#fee2e2; border:1px solid #dc2626; padding:1px 7px; border-radius:6px; font-weight:700; cursor:pointer;">⛔ ERROR (${escapeHtml(m.duplicateTimeCollision.time)} Repeat) • Ask Permission</button>`
+              : (m.conflictWarning
+                ? `<span title="${escapeHtml(m.conflictWarning)}" style="font-size:11px; color:#b45309; background:#fef3c7; padding:1px 6px; border-radius:6px; font-weight:700;">⚠️ Check</span>`
+                : '');
+            return `
+            <span class="med-chip-badge" style="display:inline-flex; align-items:center; gap:6px; background:${hasDupErr ? '#fef2f2' : (m.conflictWarning ? '#fffbeb' : '#f0fdf4')}; border:${hasDupErr ? '2px solid #dc2626' : ('1px solid ' + (m.conflictWarning ? '#f59e0b' : '#86efac'))}; border-radius:20px; padding:4px 10px; font-size:12px;">
               <span>💊</span>
               <strong>${escapeHtml(m.name)}</strong>
+              ${m.dose ? `<span style="font-size:11px; color:#0f766e; font-weight:600;">${escapeHtml(m.dose)}</span>` : ''}
               <span style="font-size:11px; opacity:0.85;">[${escapeHtml(m.relation || 'Prescribed')}]</span>
-              <span style="font-size:10px; background:#ccfbf1; padding:1px 5px; border-radius:6px; color:#0f766e;">${(m.slots || ['daily']).join(', ')}</span>
+              <span style="font-size:10px; background:#ccfbf1; padding:1px 5px; border-radius:6px; color:#0f766e;">${escapeHtml(slotLabels)}</span>
+              ${warnBadge}
+              <button type="button" onclick="openMedEditorByExtractedIdx(${idx})" style="background:none; border:none; cursor:pointer; color:#0d7377; font-size:13px; font-weight:bold; line-height:1; padding:0 3px;" title="Edit medicine & timing">✎</button>
               <button type="button" onclick="removeDetectedMed(${idx})" style="background:none; border:none; cursor:pointer; color:#ef4444; font-size:14px; font-weight:bold; line-height:1; padding:0 3px;" title="Remove this medicine">✕</button>
             </span>
-          `).join('');
+          `;
+          }).join('');
         } else {
-          chipsWrap.innerHTML = '<span style="color:#94a3b8; font-size:12px; font-style:italic;">No medications in list. Use the input below to add prescribed medications.</span>';
+          chipsWrap.innerHTML = '<span style="color:#94a3b8; font-size:12px; font-style:italic;">No medications detected in summary. Use the input below if you need to add medicines manually.</span>';
         }
       }
     }
 
     function removeDetectedMed(idx) {
-      if (!currentDischargeCase || !currentDischargeCase.extractedMeds) return;
+      if (!currentDischargeCase) return;
+      ensureExtractedMedsArray(currentDischargeCase);
+      if (!currentDischargeCase.extractedMeds) return;
       currentDischargeCase.extractedMeds.splice(idx, 1);
       syncExtractedMedsToSchedule(currentDischargeCase);
-      try {
-        localStorage.setItem("carenest_custom_case_data", JSON.stringify(currentDischargeCase));
-      } catch (e) {}
+      saveCustomCaseToStorage(currentDischargeCase);
       renderDetectedMedsChips();
       renderDischargeAllTabs(currentDischargeCase);
       showNotificationToast("🗑️ Medication removed. Schedule updated.");
     }
 
+    function validateMedicineInputText(rawText, explicitDose) {
+      const text = String(rawText || '').trim();
+      if (!text || text.replace(/[^A-Za-z]/g, '').length < 3) {
+        return 'Invalid medicine name. Please enter a valid medication name (at least 3 letters).';
+      }
+      if (explicitDose !== undefined) {
+        const d = String(explicitDose || '').trim();
+        if (!d) return 'Dosage cannot be empty. Enter a valid dosage (e.g. 40mg, 15ml, 1 Tablet).';
+        if (/^\d+(?:\.\d+)?$/.test(d)) {
+          return `Invalid dosage "${d}" — missing unit! Please include mg, mcg, ml, IU, or Tablet (e.g. ${d}0mg or ${d}mg).`;
+        }
+      }
+      const matched = (typeof window.matchPrescriptionLine === 'function') ? window.matchPrescriptionLine(text) : null;
+      if (!matched) {
+        const strippedForNums = text
+          .replace(/\b\d{1,2}:\d{2}\s*(?:AM|PM)?\b/gi, ' ')
+          .replace(/\b(?:1-0-1|1-1-1|1-0-0|0-0-1|0-1-0|1-1-0|0-1-1|1-1-1-1)\b/g, ' ')
+          .replace(/\b(?:B12|B6|B1|B2|D3|Q10|K2|H1N1)\b/gi, ' ')
+          .replace(/\b\d+\s*(?:mg|mq|mcg|μg|µg|gm|g|ml|l|iu|units?|u|meq|mmol|%|days?|wks?|weeks?|months?)\b/gi, ' ');
+        const bareNumM = strippedForNums.match(/\b(\d+)\b/);
+        if (bareNumM) {
+          const hint = /\bpan\s*4\b/i.test(text) ? ' Did you mean "Pan 40mg"?' : (/\bdolo\s*6\b/i.test(text) ? ' Did you mean "Dolo 650mg"?' : '');
+          return `Invalid/incomplete medicine "${text}" (bare number "${bareNumM[1]}" without unit like mg/ml).${hint}`;
+        }
+        const hasFormOrUnit = /\b(?:tab|tablet|cap|capsule|syp|syr|syrup|inj|injection|drops|gtt|oint|cream|gel|spray|inhaler|mg|mcg|gm|ml|iu|units?)\b/i.test(text);
+        if (!hasFormOrUnit) {
+          return `Unrecognized medicine "${text}". Please select from the list or include form & dosage (e.g. "Pan 40mg" or "Tab. Pan 40mg").`;
+        }
+      }
+      return '';
+    }
+
     function addCustomVerifiedMed() {
       if (!currentDischargeCase) return;
       const input = document.getElementById("quickAddMedInput");
-      if (!input || !input.value.trim()) return;
+      const errBox = document.getElementById("quickAddMedErrorBox");
+      if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+      if (input) input.style.border = '1px solid #cbd5e1';
+      if (!input || !input.value.trim()) {
+        if (errBox) {
+          errBox.textContent = '⛔ ERROR: Please enter a medicine name and dosage (e.g. Pan 40mg).';
+          errBox.style.display = 'block';
+        }
+        showNotificationToast('⛔ ERROR: Please enter a medicine name first.');
+        return;
+      }
       const text = input.value.trim();
+
+      const validationErr = validateMedicineInputText(text);
+      if (validationErr) {
+        if (input) input.style.border = '2px solid #dc2626';
+        if (errBox) {
+          errBox.textContent = '⛔ ERROR: ' + validationErr;
+          errBox.style.display = 'block';
+        }
+        showNotificationToast('⛔ ERROR: ' + validationErr);
+        return;
+      }
 
       let medObj = null;
       if (typeof window.matchPrescriptionLine === 'function') {
         medObj = window.matchPrescriptionLine(text);
       }
 
+      // Parse explicit times typed in Quick Add (handles both "8:30 AM" and "morning 8:30 AM afternoon 8:30" or bare time across multi-slot)
+      const parseQuickAddTimes = (str, activeSlots) => {
+        const resTimes = {};
+        const hasAmTag = /\b\d{1,2}(?::\d{2})?\s*AM\b/i.test(str);
+        const slotTimeRe = /\b(morning|afternoon|evening|night|bedtime|hs)\b[^,;]{0,16}?\b(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\b|\b(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\b[^,;]{0,16}?\b(morning|afternoon|evening|night|bedtime|hs)\b/gi;
+        let sm;
+        while ((sm = slotTimeRe.exec(str)) !== null) {
+          const rawS = (sm[1] || sm[8] || '').toLowerCase();
+          const sk = /night|bedtime|hs/.test(rawS) ? 'bedtime' : rawS;
+          let h = parseInt(sm[2] || sm[5], 10);
+          const min = (sm[3] || sm[6] || '00').padStart(2, '0');
+          let mer = (sm[4] || sm[7] || '').toUpperCase();
+          if (!mer) {
+            if (h === 0) mer = 'AM';
+            else if (h >= 12) mer = 'PM';
+            else if (hasAmTag && (sk === 'morning' || sk === 'afternoon')) mer = 'AM';
+            else mer = (sk === 'morning') ? 'AM' : 'PM';
+          }
+          if (h > 12) { h -= 12; mer = 'PM'; }
+          const h12 = (h % 12) || 12;
+          resTimes[sk] = `${String(h12).padStart(2, '0')}:${min} ${mer}`;
+        }
+        const singleClockM = str.match(/\b(\d{1,2}):(\d{2})\s*(AM|PM)\b/i);
+        if (singleClockM && Object.keys(resTimes).length <= 1 && activeSlots.length > 0) {
+          const formattedSingle = normalizeAlertClockTime(singleClockM[0], activeSlots[0]);
+          const allExplicitClocks = str.match(/\b(\d{1,2}):(\d{2})\s*(AM|PM)?\b/gi) || [];
+          if (allExplicitClocks.length === 1) {
+            activeSlots.forEach(s => { if (!resTimes[s]) resTimes[s] = formattedSingle; });
+          } else {
+            const sk0 = getNaturalSlotForClock12(formattedSingle);
+            if (!resTimes[sk0]) resTimes[sk0] = formattedSingle;
+          }
+        }
+        return resTimes;
+      };
+
       if (!medObj) {
+        const doseM = text.match(/(\d+(?:\.\d+)?(?:\s*\+\s*\d+(?:\.\d+)?)?\s*(?:mg|mcg|gm|g|ml|iu|units|%))/i);
+        const doseVal = doseM ? doseM[1].replace(/\s+/g, '') : '1 Dose';
+        let slots = [];
+        if (/\b(?:1-1-1-1|qid|qds)\b/i.test(text)) slots = ['morning', 'afternoon', 'evening', 'bedtime'];
+        else if (/\b(?:1-1-1|tid|tds|thrice)\b/i.test(text)) slots = ['morning', 'afternoon', 'evening'];
+        else if (/\b(?:1-0-1|bd|bid|twice)\b/i.test(text)) slots = ['morning', 'evening'];
+        else if (/\b1-1-0\b/i.test(text)) slots = ['morning', 'afternoon'];
+        else if (/\b0-1-1\b/i.test(text)) slots = ['afternoon', 'bedtime'];
+        else {
+          if (/\b(?:morning|breakfast)\b/i.test(text)) slots.push('morning');
+          if (/\b(?:afternoon|lunch|0-1-0)\b/i.test(text)) slots.push('afternoon');
+          if (/\b(?:evening|dinner)\b/i.test(text)) slots.push('evening');
+          if (/\b(?:0-0-1|hs|bedtime|night)\b/i.test(text)) slots.push('bedtime');
+          if (slots.length === 0) slots = ['morning'];
+        }
+        const parsedQuickTimes = parseQuickAddTimes(text, slots);
+        Object.keys(parsedQuickTimes).forEach(k => { if (!slots.includes(k)) slots.push(k); });
+
+        const cleanName = text.replace(/\b(?:1-1-1-1|1-1-0|0-1-1|1-0-1|1-1-1|1-0-0|0-0-1|0-1-0|od|bd|tid|qid|hs|sos|morning|afternoon|evening|night|bedtime|before\s+food|after\s+food|at\s+bedtime|\d{1,2}:\d{2}\s*(?:AM|PM)?)\b/gi, '').replace(/\s{2,}/g, ' ').trim() || text;
         medObj = {
-          name: text,
-          brand: text,
-          generic: text,
-          dose: '1 Dose',
-          category: 'Prescribed Recovery Formulation',
-          relation: 'After Food',
-          slots: ['morning'],
-          purpose: 'Targeted recovery & symptom control',
-          duration: '5 to 7 days',
+          name: cleanName,
+          brand: cleanName,
+          generic: cleanName,
+          dose: doseVal,
+          category: 'Prescribed Medicine',
+          relation: /before\s+food|empty\s+stomach/i.test(text) ? 'Before Food (Empty Stomach)' : (/bedtime|night|hs/i.test(text) ? 'At Bedtime' : 'After Food'),
+          slots: slots,
+          times: parsedQuickTimes,
+          purpose: 'Prescribed recovery medication',
+          duration: 'As Prescribed',
           confidence: 100
         };
+      } else {
+        const extraQuickTimes = parseQuickAddTimes(text, medObj.slots || ['morning']);
+        if (Object.keys(extraQuickTimes).length > 0) {
+          medObj.times = Object.assign({}, medObj.times || {}, extraQuickTimes);
+          medObj.slots = Array.from(new Set([...(medObj.slots || []), ...Object.keys(extraQuickTimes)]));
+        }
       }
 
-      if (!currentDischargeCase.extractedMeds) currentDischargeCase.extractedMeds = [];
-      currentDischargeCase.extractedMeds.push(medObj);
+      ensureExtractedMedsArray(currentDischargeCase);
+      medObj.slots = Array.from(new Set((medObj.slots && medObj.slots.length > 0) ? medObj.slots : ['morning']));
+      medObj.times = medObj.times || {};
+      medObj.slots.forEach(sk => {
+        const rawT = medObj.times[sk] || '';
+        medObj.times[sk] = normalizeAlertClockTime(rawT, sk);
+      });
+
+      const detectDupCollision = (mObj) => {
+        const byT = {};
+        (mObj.slots || []).forEach(sk => {
+          const t = normalizeAlertClockTime((mObj.times && mObj.times[sk]) || '', sk);
+          byT[t] = byT[t] || [];
+          if (!byT[t].includes(sk)) byT[t].push(sk);
+        });
+        const hit = Object.entries(byT).find(([, list]) => list.length > 1);
+        return hit ? { time: hit[0], slots: hit[1] } : null;
+      };
+
+      const newKey = normalizeMedEntityKey(medObj) || medObj.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const existingIdx = currentDischargeCase.extractedMeds.findIndex(x => (normalizeMedEntityKey(x) || x.name.toLowerCase().replace(/[^a-z0-9]/g, '')) === newKey);
+      if (existingIdx !== -1) {
+        const existing = currentDischargeCase.extractedMeds[existingIdx];
+        const snapshot = JSON.parse(JSON.stringify(existing));
+        const mergedSlots = Array.from(new Set([...(existing.slots || ['morning']), ...medObj.slots]));
+        const mergedTimes = Object.assign({}, existing.times || {});
+        const mergedDetails = Object.assign({}, existing.slotDetails || {});
+        (existing.slots || ['morning']).forEach(sk => {
+          if (!mergedTimes[sk]) mergedTimes[sk] = normalizeAlertClockTime((mergedDetails[sk] && mergedDetails[sk].time) || '', sk);
+        });
+        medObj.slots.forEach(sk => {
+          mergedTimes[sk] = medObj.times[sk];
+          mergedDetails[sk] = Object.assign({}, mergedDetails[sk] || {}, {
+            dose: (medObj.dose && medObj.dose !== '1 Dose') ? medObj.dose : ((mergedDetails[sk] && mergedDetails[sk].dose) || existing.dose || '1 Dose'),
+            time: medObj.times[sk],
+            relation: medObj.relation || existing.relation || 'After Food',
+            form: existing.form || medObj.form || ''
+          });
+        });
+
+        const dupHit = detectDupCollision({ slots: mergedSlots, times: mergedTimes });
+        if (dupHit) {
+          activeMedRollbackState = { idx: existingIdx, mode: 'restore', snapshot };
+          existing.slots = mergedSlots;
+          existing.times = mergedTimes;
+          existing.slotDetails = mergedDetails;
+          existing.allowDuplicateTime = false;
+          existing.duplicateTimeCollision = dupHit;
+          existing.conflictWarning = `ERROR: Same tablet (${existing.name}) has ${dupHit.time} in ${dupHit.slots.join(' & ')} — user permission required`;
+          input.value = '';
+          openMedEditorByExtractedIdx(existingIdx);
+          saveMedEditorChanges();
+          return;
+        }
+
+        existing.slots = mergedSlots;
+        existing.times = mergedTimes;
+        existing.slotDetails = mergedDetails;
+        if (medObj.dose && medObj.dose !== '1 Dose') existing.dose = medObj.dose;
+      } else {
+        const dupHit = detectDupCollision(medObj);
+        if (dupHit) {
+          medObj.allowDuplicateTime = false;
+          medObj.duplicateTimeCollision = dupHit;
+          medObj.conflictWarning = `ERROR: Same tablet (${medObj.name}) has ${dupHit.time} in ${dupHit.slots.join(' & ')} — user permission required`;
+          const newIdx = currentDischargeCase.extractedMeds.length;
+          activeMedRollbackState = { idx: newIdx, mode: 'remove' };
+          currentDischargeCase.extractedMeds.push(medObj);
+          input.value = '';
+          openMedEditorByExtractedIdx(newIdx);
+          saveMedEditorChanges();
+          return;
+        }
+        currentDischargeCase.extractedMeds.push(medObj);
+      }
       input.value = '';
 
       syncExtractedMedsToSchedule(currentDischargeCase);
-      try {
-        localStorage.setItem("carenest_custom_case_data", JSON.stringify(currentDischargeCase));
-      } catch (e) {}
+      saveCustomCaseToStorage(currentDischargeCase);
       renderDetectedMedsChips();
       renderDischargeAllTabs(currentDischargeCase);
       showNotificationToast("✅ Added " + medObj.name + " to recovery plan!");
     }
 
-    function syncExtractedMedsToSchedule(caseData) {
-      if (!caseData) return;
-      const meds = caseData.extractedMeds || [];
-
-      // Rebuild summary
-      caseData.medicationsSummary = meds.map(m => {
-        return `<strong>${m.name}:</strong> Take ${m.slots.join(' & ')} (${m.relation}) — ${m.purpose}`;
-      });
-
-      // Rebuild dayparts
-      caseData.medications = { morning: [], afternoon: [], evening: [], bedtime: [] };
-
-      const slotTimes = {
-        morning: '08:00 AM',
+    function normalizeAlertClockTime(rawTime, slotKey) {
+      const defaults = {
+        morning: '08:30 AM',
         afternoon: '01:30 PM',
         evening: '08:00 PM',
-        bedtime: '10:00 PM'
+        bedtime: '10:00 PM',
+        night: '10:00 PM'
       };
+      if (!rawTime) return defaults[slotKey] || '08:30 AM';
+      const str = String(rawTime).trim();
+      const match = str.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
+      if (!match) return defaults[slotKey] || '08:30 AM';
+      let h = parseInt(match[1], 10);
+      const m = match[2] ? match[2].padStart(2, '0') : '00';
+      let mer = match[3] ? match[3].toUpperCase() : '';
+      if (!mer) {
+        if (h === 0) { h = 12; mer = 'AM'; }
+        else if (h === 12) mer = 'PM';
+        else if (h > 12 && h <= 23) { h -= 12; mer = 'PM'; }
+        else mer = (slotKey === 'morning') ? 'AM' : 'PM';
+      }
+      if (h < 1 || h > 12) return defaults[slotKey] || '08:30 AM';
+      return String(h).padStart(2, '0') + ':' + m + ' ' + mer;
+    }
+
+    function addMinutesTo12HourClock(clockStr, deltaMins) {
+      const m = String(clockStr || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (!m) return clockStr;
+      let h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      const mer = m[3].toUpperCase();
+      if (mer === 'PM' && h < 12) h += 12;
+      if (mer === 'AM' && h === 12) h = 0;
+      let total = (h * 60 + min + deltaMins) % (24 * 60);
+      if (total < 0) total += 24 * 60;
+      const nh24 = Math.floor(total / 60);
+      const nmin = total % 60;
+      const nmer = nh24 >= 12 ? 'PM' : 'AM';
+      let nh12 = nh24 % 12;
+      if (nh12 === 0) nh12 = 12;
+      return String(nh12).padStart(2, '0') + ':' + String(nmin).padStart(2, '0') + ' ' + nmer;
+    }
+
+    function getNaturalSlotForClock12(clockStr) {
+      const m = String(clockStr || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (!m) return 'morning';
+      let h = parseInt(m[1], 10);
+      const mer = m[3].toUpperCase();
+      if (mer === 'PM' && h < 12) h += 12;
+      if (mer === 'AM' && h === 12) h = 0;
+      if (h >= 5 && h < 12) return 'morning';
+      if (h >= 12 && h < 17) return 'afternoon';
+      if (h >= 17 && h < 21) return 'evening';
+      return 'bedtime';
+    }
+
+    function syncExtractedMedsToSchedule(caseData) {
+      if (!caseData) return;
+      const meds = ensureExtractedMedsArray(caseData);
+
+      // Rebuild dayparts preserving exact dose & explicit times, deduplicating same tablet at same repeat time (unless permitted by user),
+      // and staggering two different tablets at the same time by +5 minutes.
+      caseData.medications = { morning: [], afternoon: [], evening: [], bedtime: [] };
+      const seenSameMedTime = new Set();
+      const usedScheduleTimes = new Map();
 
       meds.forEach((m, idx) => {
-        const relationClass = (m.relation && m.relation.toLowerCase().includes('before'))
-          ? 'pill-before-food'
-          : ((m.relation && m.relation.toLowerCase().includes('bedtime')) ? 'pill-bedtime' : 'pill-after-food');
+        const slots = Array.from(new Set((m.slots && m.slots.length > 0) ? m.slots : ['morning']));
+        const times = m.times || {};
+        const slotDetails = m.slotDetails || {};
 
-        const itemObj = {
-          id: 'ocr_med_' + idx + '_' + Date.now(),
-          name: m.name,
-          brand: m.rawName || m.name,
-          generic: m.generic || m.name,
-          dose: m.dose || '1 Dose',
-          dosage: m.dose || '1 Dose',
-          time: '08:00 AM',
-          timing: '08:00 AM (' + (m.relation || 'After Food') + ')',
-          relation: m.relation || 'After Food',
-          foodRelation: m.relation || 'After Food',
-          relationClass: relationClass,
-          purpose: m.purpose || 'Prescribed therapeutic medication',
-          duration: m.duration || '5 to 7 days',
-          badge: m.category || 'Prescribed',
-          badgeClass: 'badge-teal',
-          warnings: 'Take as prescribed with adequate drinking water. Do not skip or alter dosage without physician consultation.'
+        const makeCardObj = (slotKey, defaultTime, idPrefix) => {
+          const sd = slotDetails[slotKey] || {};
+          const sRel = sd.relation || m.relation || 'After Food';
+          const sRelClass = sRel.toLowerCase().includes('before')
+            ? 'pill-before-food'
+            : (sRel.toLowerCase().includes('bedtime') ? 'pill-bedtime' : 'pill-after-food');
+          const sDose = sd.dose || m.dose || '1 Dose';
+          const sTime = normalizeAlertClockTime(sd.time || times[slotKey] || defaultTime, slotKey);
+          return {
+            id: idPrefix + idx,
+            extractedIdx: idx,
+            name: m.name,
+            brand: m.rawName || m.brand || m.name,
+            generic: m.generic || m.name,
+            dose: sDose,
+            dosage: sDose,
+            form: m.form || '',
+            time: sTime,
+            timing: sTime + ' (' + sRel + ')',
+            relation: sRel,
+            foodRelation: sRel,
+            relationClass: sRelClass,
+            purpose: m.purpose || 'Prescribed therapeutic medication',
+            duration: m.duration || 'As Prescribed',
+            badge: m.category || 'Prescribed',
+            badgeClass: 'badge-teal',
+            conflictWarning: m.conflictWarning || '',
+            warnings: m.conflictWarning
+              ? ('⚠️ ' + m.conflictWarning + '. Verify with doctor/pharmacist before taking.')
+              : 'Take exact prescribed dosage at the scheduled time with water. Do not alter dose without physician consultation.'
+          };
         };
 
-        const slots = (m.slots && m.slots.length > 0) ? m.slots : ['morning'];
-        if (slots.includes('morning')) caseData.medications.morning.push({ ...itemObj, time: slotTimes.morning, timing: slotTimes.morning + ' (' + itemObj.relation + ')', id: 'm_card_' + idx });
-        if (slots.includes('afternoon')) caseData.medications.afternoon.push({ ...itemObj, time: slotTimes.afternoon, timing: slotTimes.afternoon + ' (' + itemObj.relation + ')', id: 'a_card_' + idx });
-        if (slots.includes('evening')) caseData.medications.evening.push({ ...itemObj, time: slotTimes.evening, timing: slotTimes.evening + ' (' + itemObj.relation + ')', id: 'e_card_' + idx });
-        if (slots.includes('bedtime')) caseData.medications.bedtime.push({ ...itemObj, time: slotTimes.bedtime, timing: slotTimes.bedtime + ' (' + itemObj.relation + ')', id: 'b_card_' + idx });
+        const hasInArr = (arr, cand) => arr.some(x =>
+          normalizeMedVariantKey(x) === normalizeMedVariantKey(cand) && x.time === cand.time
+        );
+
+        const pushSlotCard = (slotKey, defaultTime, idPrefix, targetArr) => {
+          const cand = makeCardObj(slotKey, defaultTime, idPrefix);
+          const ownerKey = normalizeMedVariantKey(cand) || (cand.name || '').toLowerCase();
+          if (hasInArr(targetArr, cand)) return;
+        const sameMedTimeKey = ownerKey + '|' + (cand.dose || '') + '|' + cand.time;
+        if (seenSameMedTime.has(sameMedTimeKey) && !m.allowDuplicateTime) return;
+        seenSameMedTime.add(sameMedTimeKey);
+        const slotUsedMap = usedBySlot[slotKey] || (usedBySlot[slotKey] = new Map());
+        while ((slotUsedMap.has(cand.time) && slotUsedMap.get(cand.time) !== ownerKey) ||
+               (usedScheduleTimes.has(cand.time) && usedScheduleTimes.get(cand.time) !== ownerKey)) {
+          cand.time = addMinutesTo12HourClock(cand.time, 5);
+        }
+        cand.timing = cand.time + ' (' + cand.relation + ')';
+        slotUsedMap.set(cand.time, ownerKey);
+        usedScheduleTimes.set(cand.time, ownerKey);
+        m.times = m.times || {};
+        m.times[slotKey] = cand.time;
+        if (m.slotDetails && m.slotDetails[slotKey]) {
+          m.slotDetails[slotKey].time = cand.time;
+        }
+        targetArr.push(cand);
+      };
+
+      const usedBySlot = { morning: new Map(), afternoon: new Map(), evening: new Map(), bedtime: new Map() };
+
+        if (slots.includes('morning')) {
+          const relM = (slotDetails.morning && slotDetails.morning.relation) || m.relation || '';
+          pushSlotCard('morning', /before/i.test(relM) ? '07:30 AM' : '08:30 AM', 'm_card_', caseData.medications.morning);
+        }
+        if (slots.includes('afternoon')) {
+          pushSlotCard('afternoon', '01:30 PM', 'a_card_', caseData.medications.afternoon);
+        }
+        if (slots.includes('evening')) {
+          pushSlotCard('evening', '08:00 PM', 'e_card_', caseData.medications.evening);
+        }
+        if (slots.includes('bedtime')) {
+          pushSlotCard('bedtime', '10:00 PM', 'b_card_', caseData.medications.bedtime);
+        }
       });
+
+      // Rebuild summary cleanly from confirmed & staggered medicines
+      caseData.medicationsSummary = meds.map(m => {
+        const slotsList = (m.slots && m.slots.length > 0) ? m.slots : ['morning'];
+        const timeStr = slotsList.map(s => (m.times && m.times[s]) ? m.times[s] : s).join(', ');
+        return `<strong>${escapeHtml(m.name)} (${escapeHtml(m.dose || '1 Dose')}):</strong> ${escapeHtml(timeStr)} (${escapeHtml(m.relation || 'After Food')})${m.duration && m.duration !== 'As Prescribed' ? ' • ' + escapeHtml(m.duration) : ''}`;
+      });
+    }
+
+    let isSyncingConfirmedMeds = false;
+    let pendingConfirmedCaseData = null;
+
+    function getReminderDedupeKey(r) {
+      return (
+        String((r && r.name) || '').trim().toLowerCase().replace(/\s+/g, ' ') + '|' +
+        String((r && r.slot) || '').trim().toLowerCase() + '|' +
+        String((r && r.time) || '').trim().toUpperCase().replace(/\s+/g, ' ')
+      );
+    }
+
+    async function syncConfirmedMedsToMedicineAlerts(caseData) {
+      if (!caseData) return 0;
+      if (isSyncingConfirmedMeds) {
+        pendingConfirmedCaseData = caseData;
+        return 0;
+      }
+      isSyncingConfirmedMeds = true;
+      try {
+      return await _runSyncConfirmedMedsToMedicineAlerts(caseData);
+      } finally {
+        isSyncingConfirmedMeds = false;
+        if (pendingConfirmedCaseData) {
+          const nextCase = pendingConfirmedCaseData;
+          pendingConfirmedCaseData = null;
+          await syncConfirmedMedsToMedicineAlerts(nextCase);
+        }
+      }
+    }
+
+    async function _runSyncConfirmedMedsToMedicineAlerts(caseData) {
+      if (!caseData) return 0;
+      const pillSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230D7377'/%3E%3Ctext x='50' y='64' font-size='52' text-anchor='middle'%3E%F0%9F%92%8A%3C/text%3E%3C/svg%3E";
+      const slotMap = [
+        { caseSlot: 'morning', alertSlot: 'morning' },
+        { caseSlot: 'afternoon', alertSlot: 'afternoon' },
+        { caseSlot: 'evening', alertSlot: 'evening' },
+        { caseSlot: 'bedtime', alertSlot: 'night' }
+      ];
+
+      const newReminders = [];
+      const baseId = Date.now() * 100;
+      let seq = 0;
+
+      const seenKeys = new Set();
+      slotMap.forEach(({ caseSlot, alertSlot }) => {
+        const medsInSlot = (caseData.medications && Array.isArray(caseData.medications[caseSlot]))
+          ? caseData.medications[caseSlot]
+          : [];
+        medsInSlot.forEach(m => {
+          const exactTime = normalizeAlertClockTime(m.time, alertSlot);
+          const exactDose = m.dose || m.dosage || '1 Dose';
+          const mealRel = m.relation || m.foodRelation || 'After Food';
+          const durText = (m.duration && m.duration !== 'As Prescribed') ? (' • ' + m.duration) : '';
+          const candidate = {
+            id: baseId + (++seq),
+            name: m.name,
+            dose: exactDose,
+            time: exactTime,
+            slot: alertSlot,
+            meal: mealRel,
+            notes: 'Discharge Plan: ' + (caseData.patient || 'Patient') + ' • ' + mealRel + durText,
+            photo: pillSvg,
+            isCustomPhoto: false,
+            status: 'pending'
+          };
+          const dk = getReminderDedupeKey(candidate);
+          if (!seenKeys.has(dk)) {
+            seenKeys.add(dk);
+            newReminders.push(candidate);
+          }
+        });
+      });
+
+      let prevTrackedIds = [];
+      try {
+        prevTrackedIds = JSON.parse(localStorage.getItem('carenest_discharge_reminder_ids') || '[]').map(Number);
+      } catch (e) {}
+
+      const newKeySet = new Set(newReminders.map(getReminderDedupeKey));
+      const isPriorPlanOrSeed = (item) => {
+        if (!item) return false;
+        const idNum = Number(item.id);
+        const notesStr = String(item.notes || '');
+        if (prevTrackedIds.includes(idNum)) return true;
+        if (notesStr.indexOf('Discharge Plan:') === 0) return true;
+        if (idNum >= 1 && idNum <= 6) return true;
+        if (newKeySet.has(getReminderDedupeKey(item))) return true;
+        return false;
+      };
+
+      let localExisting = [];
+      try {
+        localExisting = JSON.parse(localStorage.getItem('carenest_reminders') || '[]');
+        if (!Array.isArray(localExisting)) localExisting = [];
+      } catch (e) { localExisting = []; }
+
+      const manualLocal = localExisting.filter(item => !isPriorPlanOrSeed(item));
+      const mergedLocal = [...manualLocal, ...newReminders];
+
+      try {
+        localStorage.setItem('carenest_reminders', JSON.stringify(mergedLocal));
+        if (typeof getMediSyncUserEmail === 'function' && getMediSyncUserEmail()) {
+          localStorage.setItem('carenest_reminders_owner', getMediSyncUserEmail());
+        }
+        localStorage.setItem('carenest_discharge_reminder_ids', JSON.stringify(newReminders.map(r => r.id)));
+        localStorage.setItem('carenest_discharge_confirmed_plan', JSON.stringify({
+          patient: caseData.patient,
+          diagnosis: caseData.diagnosis,
+          confirmedAt: new Date().toISOString(),
+          medicinesCount: newReminders.length
+        }));
+      } catch (e) {}
+
+      if (typeof window.CareNestAlarm !== 'undefined' && typeof window.CareNestAlarm.checkScheduledAlarms === 'function') {
+        try { window.CareNestAlarm.checkScheduledAlarms(); } catch (e) {}
+      }
+
+      // Sync to backend /api/reminders so reminders.html cloud-polling preserves confirmed plan
+      if (typeof fetch === 'function') {
+        const apiUrl = (typeof window.getCareNestApiUrl === 'function')
+          ? window.getCareNestApiUrl('/api/reminders')
+          : '/api/reminders';
+        try {
+          const getRes = await fetch(apiUrl);
+          let serverList = [];
+          if (getRes && getRes.ok) {
+            const parsed = await getRes.json();
+            if (Array.isArray(parsed)) serverList = parsed;
+          }
+
+          const toDelete = serverList.filter(item => isPriorPlanOrSeed(item));
+          const manualServer = serverList.filter(item => !isPriorPlanOrSeed(item));
+
+          for (const oldItem of toDelete) {
+            try {
+              const delUrl = (typeof window.getCareNestApiUrl === 'function') ? window.getCareNestApiUrl('/api/reminders/' + oldItem.id) : ('/api/reminders/' + oldItem.id);
+              await fetch(delUrl, { method: 'DELETE' });
+            } catch (delErr) {}
+          }
+
+          for (const rem of newReminders) {
+            try {
+              await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(rem)
+              });
+            } catch (postErr) {}
+          }
+
+          if (manualServer.length > 0) {
+            try {
+              localStorage.setItem('carenest_reminders', JSON.stringify([...manualServer, ...newReminders]));
+              if (typeof getMediSyncUserEmail === 'function' && getMediSyncUserEmail()) {
+                localStorage.setItem('carenest_reminders_owner', getMediSyncUserEmail());
+              }
+            } catch (e) {}
+          }
+        } catch (syncErr) {
+          console.warn('Discharge -> Medicine Alert backend sync fallback to localStorage:', syncErr);
+        }
+      }
+
+      return newReminders.length;
     }
 
     function populateClinicalDatalist() {
@@ -4662,11 +5939,22 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       dl.innerHTML = list.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.brand)} • ${escapeHtml(d.category)}</option>`).join('');
     }
 
-    function applyVerifiedDischargeFields() {
+    async function applyVerifiedDischargeFields() {
       if (!currentDischargeCase) return;
+      ensureExtractedMedsArray(currentDischargeCase);
+
+      const unresolvedCollIdx = (currentDischargeCase.extractedMeds || []).findIndex(em => em && em.duplicateTimeCollision && !em.allowDuplicateTime);
+      if (unresolvedCollIdx !== -1) {
+        const dupEm = currentDischargeCase.extractedMeds[unresolvedCollIdx];
+        showNotificationToast(`⛔ ERROR: "${dupEm.name}" has duplicate repeat time (${dupEm.duplicateTimeCollision.time}) in ${dupEm.duplicateTimeCollision.slots.join(' & ')} — confirm permission first!`);
+        openMedEditorByExtractedIdx(unresolvedCollIdx);
+        return;
+      }
+
       const patVal = document.getElementById("editPatientField").value.trim();
       const hospVal = document.getElementById("editHospitalField").value.trim();
       const diagVal = document.getElementById("editDiagnosisField").value.trim();
+      const prevDiag = currentDischargeCase.diagnosis || '';
 
       if (patVal) {
         const parts = patVal.split(',');
@@ -4680,22 +5968,39 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       if (hospVal) currentDischargeCase.hospital = hospVal;
       if (diagVal) currentDischargeCase.diagnosis = diagVal;
 
+      if (!currentDischargeCase.key || !currentDischargeCase.key.startsWith('custom_upload')) {
+        currentDischargeCase.key = 'custom_upload_' + Date.now();
+        activeCaseKey = currentDischargeCase.key;
+      }
+
       syncExtractedMedsToSchedule(currentDischargeCase);
-      try {
-        localStorage.setItem("carenest_custom_case_data", JSON.stringify(currentDischargeCase));
-      } catch (e) {}
+
+      if (diagVal && diagVal.toLowerCase() !== prevDiag.toLowerCase() && typeof window.rebuildClinicalGuidanceForDiagnosis === 'function') {
+        window.rebuildClinicalGuidanceForDiagnosis(currentDischargeCase);
+      } else if (currentDischargeCase.carePlan && currentDischargeCase.diagnosis) {
+        currentDischargeCase.carePlan.diagnosisTitle = 'Understanding your condition: ' + currentDischargeCase.diagnosis;
+      }
+
+      saveCustomCaseToStorage(currentDischargeCase);
       renderDischargeAllTabs(currentDischargeCase);
-      showNotificationToast("✅ Verified clinical details applied across all 7 recovery tabs!");
+
+      const syncedCount = await syncConfirmedMedsToMedicineAlerts(currentDischargeCase);
+      showNotificationToast(
+        syncedCount > 0
+          ? `✅ Plan confirmed! Carried ${syncedCount} scheduled medicine dose(s) with exact dosage & timings to Medicine Alert tab.`
+          : "✅ Verified clinical details applied across recovery tabs!"
+      );
     }
 
     function simulateDischargeScan(caseKey) {
+      clearUploadedImagePages();
       const upBanner = document.getElementById("uploadedDocActiveBanner");
       if (upBanner) upBanner.style.display = "none";
       let caseData = null;
       if (caseKey && window.DISCHARGE_CASES && window.DISCHARGE_CASES[caseKey]) {
-        caseData = window.DISCHARGE_CASES[caseKey];
-      } else {
-        caseData = window.DISCHARGE_CASES.diabetic_foot;
+        caseData = deepCloneCase(window.DISCHARGE_CASES[caseKey]);
+      } else if (window.DISCHARGE_CASES && window.DISCHARGE_CASES.diabetic_foot) {
+        caseData = deepCloneCase(window.DISCHARGE_CASES.diabetic_foot);
       }
 
       activeCaseKey = caseData.key || 'diabetic_foot';
@@ -4787,6 +6092,10 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
 
     function renderDischargeAllTabs(caseData) {
       if (!caseData) return;
+      currentDischargeCase = caseData;
+      if (typeof window.staggerCaseMedicationsBySlot === 'function') {
+        window.staggerCaseMedicationsBySlot(caseData);
+      }
 
       // 0. Uploaded Document Visual Preview
       const previewContainer = document.getElementById("uploadedImagePreviewContainer");
@@ -4826,7 +6135,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       const dField = document.getElementById("datesField");
       const diagField = document.getElementById("diagnosisField");
 
-      if (pField) pField.textContent = caseData.patient + ", " + caseData.age + ", " + caseData.gender;
+      if (pField) pField.textContent = [caseData.patient, caseData.age, caseData.gender].filter(Boolean).join(', ');
       if (hField) hField.textContent = caseData.hospital;
       if (dField) dField.textContent = caseData.admissionDate + " → " + caseData.dischargeDate + " (" + caseData.stayDays + ")";
       if (diagField) diagField.textContent = caseData.diagnosis;
@@ -4834,7 +6143,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       // Quick Jump Buttons
       const quickMeds = document.getElementById("quickMedsBtnText");
       const quickDiet = document.getElementById("quickDietBtnText");
-      if (quickMeds) quickMeds.textContent = "View Scheduled Medicines (" + (caseData.medicationsSummary ? caseData.medicationsSummary.length : 5) + ")";
+      if (quickMeds) quickMeds.textContent = "View Scheduled Medicines (" + (caseData.medicationsSummary ? caseData.medicationsSummary.length : 0) + ")";
       if (quickDiet) {
         const dLow = (caseData.diagnosis || '').toLowerCase();
         if (caseData.key === 'diabetic_foot' || dLow.includes('diabet') || dLow.includes('ulcer') || dLow.includes('foot')) {
@@ -4850,30 +6159,12 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         }
       }
 
-      // 2. Tab 1 Highlight Lists
-      const inpatList = document.getElementById("secInpatientList");
-      if (inpatList && caseData.inpatientTreatment) {
-        inpatList.innerHTML = caseData.inpatientTreatment.map(item => '<li>' + item + '</li>').join('');
-      }
-
-      const medsList = document.getElementById("secMedsSummaryList");
-      if (medsList && caseData.medicationsSummary) {
-        medsList.innerHTML = caseData.medicationsSummary.map(item => '<li>' + item + '</li>').join('');
-      }
-
-      const dietList = document.getElementById("secDietSummaryList");
-      if (dietList && caseData.dietSummary) {
-        dietList.innerHTML = caseData.dietSummary.map(item => '<li>' + item + '</li>').join('');
-      }
-
-      const woundList = document.getElementById("secWoundSummaryList");
-      if (woundList && caseData.woundSummary) {
-        woundList.innerHTML = caseData.woundSummary.map(item => '<li>' + item + '</li>').join('');
-      }
+      // 2. Tab 1 Highlight Lists (rendered in active language EN/TE cleanly)
+      renderCaseRichTextSections(caseData);
 
       const rawOcr = document.getElementById("rawOcrContainer");
       if (rawOcr) {
-        rawOcr.textContent = caseData.rawOcrText || ('[CareNest Optical Scanner Output]\nFile: ' + (caseData.fileName || 'Uploaded Document') + '\nStatus: Successfully extracted clinical findings.');
+        rawOcr.textContent = caseData.rawOcrText || ('[MediSync Optical Scanner Output]\nFile: ' + (caseData.fileName || 'Uploaded Document') + '\nStatus: Successfully extracted clinical findings.');
       }
       const rawSub = document.getElementById("rawOcrSubtitle");
       if (rawSub) {
@@ -5026,6 +6317,68 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         if (mealHead) {
           mealHead.textContent = "🍽️ Sample Meal Plan for " + caseData.patient + " (Strictly adhering to restrictions)";
         }
+
+        // Keep Tab 4 Sample Meal Plan table tailored to diagnosis
+        const mealTbody = document.querySelector("#tab-diet .meal-suggestion-table tbody");
+        if (mealTbody) {
+          const flags = getDiagnosisFlags(caseData);
+          let mealRows = [];
+          if (flags.isCardiac) {
+            mealRows = [
+              ['Early Morning (7:00 AM)', '1 glass lukewarm water + 4 soaked walnuts/almonds', 'Gentle wake-up; healthy Omega-3 fats before morning medicines', 'General'],
+              ['Breakfast (8:15 AM)', 'Rolled oats porridge (zero salt/sugar) or 2 thin multigrain rotis + 2 boiled egg whites', 'Soluble beta-glucan fiber lowers LDL cholesterol cleanly', 'Summary'],
+              ['Mid-Morning (11:00 AM)', 'Fresh apple or guava slices (unseasoned, no chaat masala salt)', 'Potassium and pectin antioxidants for arterial health', 'General'],
+              ['Lunch (1:30 PM)', '2 phulkas (no ghee/salt) + yellow moong dal + steamed lauki/spinach + green salad', 'Low-sodium DASH meal protecting blood pressure and heart workload', 'Summary'],
+              ['Evening Snack (5:00 PM)', '1 cup green tea + roasted unsalted makhana (foxnuts)', 'Light cardioprotective crunch without trans-fats or sodium', 'General'],
+              ['Dinner (8:00 PM)', 'Steamed fresh fish or low-fat paneer bhurji (minimal oil) + 2 soft rotis + vegetable soup', 'Light low-oil dinner keeping overnight cholesterol stable', 'Summary']
+            ];
+          } else if (flags.isSurg) {
+            mealRows = [
+              ['Early Morning (7:00 AM)', 'Warm water + Pantoprazole 30 mins before eating', 'Protects healing stomach lining from surgical antibiotic acidity', 'Summary'],
+              ['Breakfast (8:15 AM)', '3 soft steamed idlis with mild moong water or soft oats', 'Fermented, non-irritating carbohydrates for comfortable digestion', 'Summary'],
+              ['Mid-Morning (11:00 AM)', 'Fresh tender coconut water or small bowl ripe papaya', 'Prevents post-operative constipation and replenishes electrolytes', 'General'],
+              ['Lunch (1:30 PM)', 'Soft yellow moong dal khichdi + 1 cup fresh homemade curd', 'Natural probiotics restore healthy gut bacteria', 'Summary'],
+              ['Evening Snack (5:00 PM)', 'Warm strained vegetable clear broth + 2 plain cream crackers', 'Hydrating and gentle without gaseous bloating', 'General'],
+              ['Dinner (8:00 PM)', 'Soft broken wheat dalia or 2 soft phulkas with bottle gourd (lauki)', 'Light evening meal preventing abdominal pressure overnight', 'Summary']
+            ];
+          } else if (flags.isOrtho) {
+            mealRows = [
+              ['Early Morning (7:00 AM)', 'Warm water + 5 soaked almonds', 'Prepares stomach before morning calcium/antibiotic regimen', 'General'],
+              ['Breakfast (8:15 AM)', 'Ragi porridge or 2 soft vegetable parathas (minimal oil) + 2 boiled egg whites', 'High calcium and clean protein for bone & quadriceps muscle repair', 'Summary'],
+              ['Mid-Morning (11:00 AM)', '1 cup low-fat curd or fresh buttermilk', 'Bioavailable calcium plus gut support', 'General'],
+              ['Lunch (1:30 PM)', '2 whole wheat rotis + spinach (palak) dal + grilled chicken/paneer + salad', 'Vitamin K, iron, and protein accelerate surgical incision recovery', 'Summary'],
+              ['Evening Snack (5:00 PM)', 'Stewed prunes/papaya + light ginger tea', 'Prevents immobility constipation and reduces joint inflammation', 'General'],
+              ['Dinner (8:00 PM)', '2 soft phulkas + lightly spiced bottle gourd & moong dal (strictly low salt)', 'Low-sodium dinner reduces overnight ankle and knee swelling', 'Summary'],
+              ['Bedtime (9:30 PM)', 'Warm turmeric milk (haldi doodh) with zero added sugar', 'Curcumin eases joint inflammation during restorative sleep', 'General']
+            ];
+          } else if (flags.isDiabetic) {
+            mealRows = [
+              ['Early Morning (7:00 AM)', '1 glass warm water + 5 soaked almonds (no skin)', 'Gentle wake-up; prepares stomach before morning medicine', 'General'],
+              ['Breakfast (8:15 AM)', '2 Multigrain / Methi rotis OR vegetable oats upma + boiled egg white', 'Complex carbs provide slow glucose release with good protein', 'Summary'],
+              ['Mid-Morning (11:00 AM)', '1 cup fresh buttermilk with crushed mint & roasted cumin', 'Natural probiotics; hydrates without glycemic impact', 'General'],
+              ['Lunch (1:30 PM)', '1 cup brown rice or 2 whole wheat rotis + green salad + 1 cup moong dal + steamed sabzi', 'High fiber slows digestion; dal supplies amino acids for wound healing', 'Summary'],
+              ['Evening Snack (5:00 PM)', 'Green tea (no sugar) + 1 small fist roasted chana', 'Low GI snack prevents late-afternoon glycemic dips', 'General'],
+              ['Dinner (8:00 PM)', '2 whole wheat rotis + steamed bottle gourd (lauki) sabzi + grilled paneer or fish', 'Light, easy-to-digest dinner keeping overnight glucose balanced', 'Summary']
+            ];
+          } else {
+            mealRows = [
+              ['Early Morning (7:00 AM)', '1 glass warm water + 5 soaked almonds', 'Gentle hydration before morning medications', 'General'],
+              ['Breakfast (8:15 AM)', '2 steamed idlis or vegetable oats upma + 1 boiled egg/paneer', 'Easy-to-digest balanced protein and energy', 'Summary'],
+              ['Mid-Morning (11:00 AM)', 'Fresh seasonal fruit slice (apple/papaya) + buttermilk', 'Provides Vitamin C and gut probiotics during recovery', 'General'],
+              ['Lunch (1:30 PM)', '2 soft phulkas or soft rice + yellow moong dal + bottle gourd sabzi', 'Light home nutrition that supports rapid tissue recovery', 'Summary'],
+              ['Evening Snack (5:00 PM)', 'Mild ginger tea + roasted makhana or chana', 'Light snack without oil or excess salt', 'General'],
+              ['Dinner (8:00 PM)', 'Warm moong khichdi or 2 phulkas with vegetable soup', 'Light stomach-friendly meal for restful sleep', 'Summary']
+            ];
+          }
+          mealTbody.innerHTML = mealRows.map(([time, menu, rationale, src]) => `
+            <tr>
+              <td><strong>${escapeHtml(time)}</strong></td>
+              <td>${escapeHtml(menu)}</td>
+              <td>${escapeHtml(rationale)}</td>
+              <td><span class="source-tag ${src === 'Summary' ? 'source-summary' : 'source-general'}">${src}</span></td>
+            </tr>
+          `).join('');
+        }
       }
 
       // 6. Tab 5: "Can I Eat This?"
@@ -5043,38 +6396,97 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
           <div class="appointment-card">
             <div class="appointment-header">
               <div>
-                <div class="appointment-title">${app.title}</div>
-                <div class="appointment-doctor">${app.doctor || (caseData.doctor ? ('Dr. ' + caseData.doctor.replace(/^Dr\.\s*/i, '')) : (caseData.hospital + ' Senior Specialist'))}</div>
+                <div class="appointment-title">${escapeHtml(app.title)}</div>
+                <div class="appointment-doctor">${escapeHtml(app.doctor || (caseData.doctor ? ('Dr. ' + caseData.doctor.replace(/^Dr\.\s*/i, '')) : (caseData.hospital + ' Senior Specialist')))}</div>
               </div>
               <div class="countdown-pill" id="countdownApp${idx}">
                 <span>⏱️</span> <span id="appCountdownVal${idx}">Upcoming</span>
               </div>
             </div>
             <div class="appointment-details">
-              <div><strong>📅 Date:</strong> ${app.dateStr}</div>
-              <div><strong>📍 Location:</strong> ${app.location}</div>
-              <div><strong>📋 Objective:</strong> ${app.objective}</div>
-              <div><strong>⚠️ Instructions:</strong> ${app.instructions}</div>
+              <div><strong>📅 Date:</strong> ${escapeHtml(app.dateStr)}</div>
+              <div><strong>📍 Location:</strong> ${escapeHtml(app.location)}</div>
+              <div><strong>📋 Objective:</strong> ${escapeHtml(app.objective)}</div>
+              <div><strong>⚠️ Instructions:</strong> ${escapeHtml(app.instructions)}</div>
             </div>
             <span class="source-tag source-summary">From Discharge Summary</span>
           </div>
         `).join('');
       }
+      updateAppointmentCountdowns(caseData);
 
-      // 8. Tab 7: Warning Signs
-      const warnGrid = document.getElementById("warningSignsGridContainer");
-      if (warnGrid && caseData.warningSigns) {
-        warnGrid.innerHTML = caseData.warningSigns.map(w => `
-          <div class="warning-sign-card">
-            <div class="warning-card-head">
-              <div class="warning-icon">${w.icon}</div>
-              <div class="warning-title">${w.title}</div>
-            </div>
-            <div class="warning-desc">${w.desc}</div>
-            <span class="badge badge-red">${w.badge}</span>
+      // Update Visual Recovery Roadmap in Tab 6
+      const recoveryMilestonesEl = document.querySelector("#tab-recovery .timeline-milestones");
+      if (recoveryMilestonesEl && caseData.carePlan && Array.isArray(caseData.carePlan.timelineSteps)) {
+        recoveryMilestonesEl.innerHTML = caseData.carePlan.timelineSteps.map(s => `
+          <div class="milestone-item">
+            <div class="milestone-title">${escapeHtml(s.title)}</div>
+            <div class="milestone-desc">${escapeHtml(s.desc)}</div>
           </div>
         `).join('');
       }
+
+      // Update Required Diagnostic Tests & Activity Restrictions in Tab 6 dynamically
+      const reqTestsListEl = document.querySelector("#tab-recovery .step-list");
+      const actRestrictEl = document.querySelector("#tab-recovery .activity-restriction-list");
+      const flagsTab6 = getDiagnosisFlags(caseData);
+      if (reqTestsListEl) {
+        let testItems = [
+          ['Complete Blood Count (CBC) & Review Panel', 'Recommended 24-48 hours prior to your follow-up consultation at ' + (caseData.hospital || 'Clinic') + '.'],
+          ['Vital Signs & Medication Response Log', 'Track daily temperature, symptom comfort, and adherence to prescribed medicines for doctor review.']
+        ];
+        if (flagsTab6.isDiabetic) {
+          testItems = [
+            ['HbA1c (Glycated Hemoglobin) Blood Test', 'Draw at diagnostic lab before your Diabetology visit. Reflects average 90-day sugar levels.'],
+            ['Daily Blood Sugar Log (Fasting & Post-Prandial)', 'Record fingerstick glucose before breakfast and 2 hours after meals to bring to clinic review.']
+          ];
+        } else if (flagsTab6.isCardiac) {
+          testItems = [
+            ['Resting 12-Lead ECG & Fasting Lipid Profile', 'Complete prior to your Cardiology review to verify heart rhythm and cholesterol reduction.'],
+            ['Daily Blood Pressure & Pulse Log', 'Record morning and evening BP readings calmly at home before medications.']
+          ];
+        } else if (flagsTab6.isOrtho) {
+          testItems = [
+            ['Check Joint Digital X-Ray', 'Imaging at hospital radiology department prior to your orthopaedic follow-up to confirm alignment.'],
+            ['Daily Swelling & Physiotherapy Range Notes', 'Note daily calf comfort and knee bending angle progress for your physiotherapist.']
+          ];
+        } else if (flagsTab6.isSurg) {
+          testItems = [
+            ['Surgical Wound & Incision Inspection Prep', 'Ensure port/incision dressings remain clean and dry prior to suture clinic visit.'],
+            ['Bowel Movement & Temperature Log', 'Note daily body temperature and comfortable oral food intake for surgical review.']
+          ];
+        }
+        reqTestsListEl.innerHTML = testItems.map(([tTitle, tDesc], i) => {
+          const chkId = 'test' + (i + 1);
+          return `
+            <div class="step-item" style="cursor:pointer;" onclick="toggleTestCheck('${chkId}', event)">
+              <input type="checkbox" id="${chkId}" style="width:18px; height:18px; cursor:pointer;" />
+              <div class="step-details">
+                <strong>${escapeHtml(tTitle)}</strong>
+                <p>${escapeHtml(tDesc)}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+        restoreSavedTestChecks();
+      }
+      if (actRestrictEl) {
+        const restSteps = (caseData.carePlan && Array.isArray(caseData.carePlan.restSteps)) ? caseData.carePlan.restSteps : [];
+        if (restSteps.length > 0) {
+          actRestrictEl.innerHTML = restSteps.map(r => `
+            <div class="restriction-box">
+              <div class="restriction-icon">${r.icon || '🛑'}</div>
+              <div>
+                <strong>${escapeHtml((r.title || '').replace(/[:]+$/, ''))}</strong>
+                <div style="font-size:0.84rem; color:#64748b; margin-top:4px;">${escapeHtml(r.desc)}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // 8. Tab 7: Warning Signs rendered cleanly by renderCaseRichTextSections(caseData)
+      renderCaseRichTextSections(caseData);
 
       // 9. Printable Care Sheet
       renderPrintableCareSheet(caseData);
@@ -5082,7 +6494,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       // Save to localStorage
       try {
         localStorage.setItem("carenest_discharge_data", JSON.stringify({
-          patient: caseData.patient + ", " + caseData.age + ", " + caseData.gender,
+          patient: [caseData.patient, caseData.age, caseData.gender].filter(Boolean).join(', '),
           hospital: caseData.hospital,
           dates: caseData.admissionDate + " → " + caseData.dischargeDate + " (" + caseData.stayDays + ")",
           diagnosis: caseData.diagnosis,
@@ -5090,6 +6502,67 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
           loadedAt: new Date().toISOString()
         }));
       } catch (e) {}
+    }
+
+    function translateDischargePlainText(str) {
+      if (!str) return '';
+      const lang = (window.getCareNestLanguage ? window.getCareNestLanguage() : localStorage.getItem("carenest_language")) || "en";
+      if (lang !== "te" || typeof window.translateCareNestText !== "function") return String(str);
+      return window.translateCareNestText(String(str));
+    }
+
+    function translateDischargeRichHtml(htmlFragment) {
+      if (!htmlFragment) return '';
+      const lang = (window.getCareNestLanguage ? window.getCareNestLanguage() : localStorage.getItem("carenest_language")) || "en";
+      const rawStr = String(htmlFragment);
+      if (lang !== "te") return rawStr;
+      const plain = rawStr.replace(/<\/?strong>/gi, '').replace(/\s+/g, ' ').trim();
+      const translatedFull = translateDischargePlainText(plain);
+      if (translatedFull !== plain) {
+        const colonPos = translatedFull.indexOf(':');
+        if (colonPos > 0 && /<strong>/i.test(rawStr)) {
+          return '<strong>' + escapeHtml(translatedFull.slice(0, colonPos + 1)) + '</strong>' + escapeHtml(translatedFull.slice(colonPos + 1));
+        }
+        return escapeHtml(translatedFull);
+      }
+      return rawStr.replace(/([^<>]+)(?=<|$)/g, seg => {
+        return seg.trim() ? translateDischargePlainText(seg) : seg;
+      });
+    }
+
+    function renderCaseRichTextSections(caseData) {
+      if (!caseData) return;
+      const inpatList = document.getElementById("secInpatientList");
+      if (inpatList && caseData.inpatientTreatment) {
+        inpatList.innerHTML = caseData.inpatientTreatment.map(item => '<li>' + translateDischargeRichHtml(item) + '</li>').join('');
+      }
+      const medsList = document.getElementById("secMedsSummaryList");
+      if (medsList && Array.isArray(caseData.medicationsSummary)) {
+        medsList.innerHTML = caseData.medicationsSummary.length > 0
+          ? caseData.medicationsSummary.map(item => '<li>' + escapeHtml(translateDischargePlainText(item)) + '</li>').join('')
+          : `<li style="color:#64748b; font-style:italic;">${escapeHtml(translateDischargePlainText('No medications listed in the scanned summary. Use "+ Add" in the verification bar above if needed.'))}</li>`;
+      }
+      const dietList = document.getElementById("secDietSummaryList");
+      if (dietList && caseData.dietSummary) {
+        dietList.innerHTML = caseData.dietSummary.map(item => '<li>' + translateDischargeRichHtml(item) + '</li>').join('');
+      }
+      const woundList = document.getElementById("secWoundSummaryList");
+      if (woundList && caseData.woundSummary) {
+        woundList.innerHTML = caseData.woundSummary.map(item => '<li>' + translateDischargeRichHtml(item) + '</li>').join('');
+      }
+      const warnGrid = document.getElementById("warningSignsGridContainer");
+      if (warnGrid && caseData.warningSigns) {
+        warnGrid.innerHTML = caseData.warningSigns.map(w => `
+          <div class="warning-sign-card">
+            <div class="warning-card-head">
+              <div class="warning-icon">${w.icon}</div>
+              <div class="warning-title">${escapeHtml(translateDischargePlainText(w.title))}</div>
+            </div>
+            <div class="warning-desc">${escapeHtml(translateDischargePlainText(w.desc))}</div>
+            <span class="badge badge-red">${escapeHtml(translateDischargePlainText(w.badge))}</span>
+          </div>
+        `).join('');
+      }
     }
 
     function renderMedicationSchedule(caseData) {
@@ -5103,9 +6576,44 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         { key: 'bedtime', title: 'Bedtime Routine', timeBadge: '10:00 PM (Strict Schedule)', icon: '🌙', i18n: 'bedtime_period' }
       ];
 
-      let html = '';
+      // Pre-compute per-medicine daily slot schedule & deduplicate identical card entries within any period
+      const drugSlotsMap = new Map();
       periods.forEach(p => {
         const meds = caseData.medications[p.key] || [];
+        const seenInP = new Set();
+        meds.forEach(m => {
+          const k = normalizeMedVariantKey(m) || (m.name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          const exactKey = k + '|' + (m.time || '');
+          if (!k || seenInP.has(exactKey)) return;
+          seenInP.add(exactKey);
+          if (!drugSlotsMap.has(k)) drugSlotsMap.set(k, []);
+          if (!drugSlotsMap.get(k).includes(p.key)) drugSlotsMap.get(k).push(p.key);
+        });
+      });
+
+      let html = '';
+      const unresolvedDupMeds = (caseData.extractedMeds || [])
+        .map((em, eIdx) => ({ em, eIdx }))
+        .filter(({ em }) => em && em.duplicateTimeCollision && !em.allowDuplicateTime);
+      if (unresolvedDupMeds.length > 0) {
+        html += unresolvedDupMeds.map(({ em, eIdx }) => `
+          <div style="background:#fef2f2; border:2px solid #dc2626; border-radius:10px; padding:12px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="color:#991b1b; font-size:13px; font-weight:700;">
+              ⛔ ERROR: <strong>${escapeHtml(em.name)}</strong> has duplicate repeat time (<strong>${escapeHtml(em.duplicateTimeCollision.time)}</strong>) in ${escapeHtml(em.duplicateTimeCollision.slots.join(' & '))}. User permission required before keeping both.
+            </div>
+            <button type="button" onclick="openMedEditorByExtractedIdx(${eIdx})" style="background:#dc2626; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;">🔐 Resolve / Grant Permission</button>
+          </div>
+        `).join('');
+      }
+      periods.forEach(p => {
+        const rawMeds = caseData.medications[p.key] || [];
+        const seenInPeriod = new Set();
+        const meds = rawMeds.filter(m => {
+          const exactKey = (normalizeMedVariantKey(m) || (m.name || '').toLowerCase().replace(/[^a-z0-9]/g, '')) + '|' + (m.time || '');
+          if (!m.name || seenInPeriod.has(exactKey)) return false;
+          seenInPeriod.add(exactKey);
+          return true;
+        });
         if (meds.length === 0) return;
 
         html += `
@@ -5119,29 +6627,50 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
             <div class="med-cards-grid">
         `;
 
-        meds.forEach(m => {
+        const shortLabelMap = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', bedtime: 'Bedtime' };
+
+        meds.forEach((m, cardIdxInPeriod) => {
           const cardId = 'medCard-' + m.id;
+          const k = normalizeMedVariantKey(m) || (m.name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          const scheduledPeriods = drugSlotsMap.get(k) || [p.key];
+          const doseNumber = scheduledPeriods.indexOf(p.key) + 1;
+          const totalDoses = scheduledPeriods.length;
+          const doseTagText = totalDoses > 1
+            ? `${shortLabelMap[p.key]} Dose (${doseNumber}/${totalDoses})`
+            : 'Once Daily';
+          const dailyScheduleLabel = scheduledPeriods.map(sp => shortLabelMap[sp]).join(' + ');
+          const conflictBanner = m.conflictWarning
+            ? `<div style="margin-top:6px; padding:6px 8px; background:#fef3c7; border:1px solid #f59e0b; border-radius:6px; font-size:11.5px; color:#92400e; font-weight:600;">⚠️ ${escapeHtml(m.conflictWarning)}</div>`
+            : '';
+
           html += `
-            <div class="med-card" id="${cardId}">
+            <div class="med-card" id="${cardId}" style="${m.conflictWarning ? 'border-color:#f59e0b;' : ''}">
               <div>
                 <div class="med-card-top">
                   <div>
                     <div class="med-name">${escapeHtml(m.name)}</div>
                     <div class="med-dose">${escapeHtml(m.dose)}</div>
                   </div>
-                  <span class="source-tag source-summary">Summary</span>
+                  <span class="source-tag source-summary">${escapeHtml(doseTagText)}</span>
                 </div>
                 <span class="food-relation-pill ${m.relationClass || 'pill-after-food'}">${escapeHtml(m.relation)}</span>
                 <div class="med-details-list">
+                  <div><strong>Scheduled Time:</strong> ${escapeHtml(m.time || 'Scheduled')} • ${escapeHtml(dailyScheduleLabel)}</div>
                   <div><strong>Purpose:</strong> ${escapeHtml(m.purpose)}</div>
                   <div><strong>Duration:</strong> ${escapeHtml(m.duration)}</div>
+                  ${conflictBanner}
                 </div>
               </div>
               <div class="med-card-footer">
                 <span class="badge ${m.badgeClass || 'badge-teal'}">${escapeHtml(m.badge)}</span>
-                <button class="mark-taken-btn" type="button" onclick="toggleMedTaken('${cardId}')">
-                  <span>✓</span> <span>Mark Taken</span>
-                </button>
+                <div style="display:inline-flex; gap:6px; align-items:center;">
+                  <button class="btn btn-secondary btn-sm" type="button" onclick="openMedCardEditor('${p.key}', '${escapeHtml(m.id)}')" style="padding:5px 10px; font-size:0.78rem;" title="Edit medicine dosage or timing">
+                    <span>✏️</span> <span>Edit</span>
+                  </button>
+                  <button class="mark-taken-btn" type="button" onclick="toggleMedTaken('${cardId}')">
+                    <span>✓</span> <span>Mark Taken</span>
+                  </button>
+                </div>
               </div>
             </div>
           `;
@@ -5153,7 +6682,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         `;
       });
 
-      container.innerHTML = html;
+      container.innerHTML = html || '<div class="sub-card" style="padding:20px; text-align:center; color:#64748b;">No prescribed medications were found in this discharge document. Use <strong>+ Add</strong> in the verification bar above to add any medicine manually.</div>';
       initMedicineCheckmarks();
     }
 
@@ -5161,7 +6690,39 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       const sheet = document.getElementById("printableCareSheet");
       if (!sheet || !caseData) return;
 
-      const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const lang = (window.getCareNestLanguage ? window.getCareNestLanguage() : localStorage.getItem("carenest_language")) || document.getElementById("languageSelect")?.value || "en";
+      const isTe = (lang === "te");
+
+      const trCs = (str) => {
+        if (!isTe || !str) return str || '';
+        const text = String(str);
+        if (typeof window.translateCareNestText === 'function') {
+          return window.translateCareNestText(text);
+        }
+        return text;
+      };
+      const trCsHtml = (htmlFragment) => {
+        if (!isTe || !htmlFragment) return htmlFragment || '';
+        const rawStr = String(htmlFragment);
+        const plain = rawStr.replace(/<\/?strong>/gi, '').replace(/\s+/g, ' ').trim();
+        const translatedFull = trCs(plain);
+        if (translatedFull !== plain) {
+          const colonPos = translatedFull.indexOf(':');
+          if (colonPos > 0 && /<strong>/i.test(rawStr)) {
+            return '<strong>' + escapeHtml(translatedFull.slice(0, colonPos + 1)) + '</strong>' + escapeHtml(translatedFull.slice(colonPos + 1));
+          }
+          return escapeHtml(translatedFull);
+        }
+        return rawStr.replace(/([^<>]+)(?=<|$)/g, seg => {
+          return seg.trim() ? trCs(seg) : seg;
+        });
+      };
+
+      const dateStr = new Date().toLocaleDateString(isTe ? 'te-IN' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const periodTe = { morning: 'ఉదయం', afternoon: 'మధ్యాహ్నం', evening: 'సాయంత్రం', bedtime: 'రాత్రి పడుకునే ముందు' };
+      const genderStr = isTe
+        ? (/female|woman|mrs|ms|f\b/i.test(caseData.gender || '') ? 'స్త్రీ' : (/male|man|mr|m\b/i.test(caseData.gender || '') ? 'పురుషుడు' : trCs(caseData.gender || '')))
+        : (caseData.gender || '');
 
       // Gather all medicines
       let medRows = '';
@@ -5169,13 +6730,23 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       periods.forEach(pk => {
         const meds = (caseData.medications && caseData.medications[pk]) ? caseData.medications[pk] : [];
         meds.forEach(m => {
+          const pLabel = isTe ? (periodTe[pk] || pk) : (pk.charAt(0).toUpperCase() + pk.slice(1));
+          const mealCell = isTe && window.CareNestAlarm && window.CareNestAlarm.formatMealTelugu
+            ? window.CareNestAlarm.formatMealTelugu(m.relation)
+            : (m.relation || '');
+          const rawDoseCell = isTe && window.CareNestAlarm && window.CareNestAlarm.formatDoseTelugu
+            ? window.CareNestAlarm.formatDoseTelugu(m.dose || '1 Dose')
+            : (m.dose || '1 Dose');
+          const doseCell = isTe ? trCs(rawDoseCell) : rawDoseCell;
+          const purposeCell = isTe ? trCs(m.purpose || '') : (m.purpose || '');
+          const durCell = isTe ? trCs(m.duration || '') : (m.duration || '');
           medRows += `
             <tr>
-              <td><strong>${pk.charAt(0).toUpperCase() + pk.slice(1)} (${m.time})</strong></td>
+              <td><strong>${escapeHtml(pLabel)} (${escapeHtml(m.time || '')})</strong></td>
               <td>${escapeHtml(m.name)}</td>
-              <td>${escapeHtml(m.dose)}</td>
-              <td>${escapeHtml(m.relation)}</td>
-              <td>${escapeHtml(m.purpose)} • ${escapeHtml(m.duration)}</td>
+              <td>${escapeHtml(doseCell)}</td>
+              <td>${escapeHtml(mealCell)}</td>
+              <td>${escapeHtml(purposeCell)} • ${escapeHtml(durCell)}</td>
             </tr>
           `;
         });
@@ -5184,20 +6755,96 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       // Appointments
       let appText = '';
       if (caseData.appointments) {
-        appText = caseData.appointments.map(a => `<p style="margin:4px 0;"><strong>• ${escapeHtml(a.dateStr)}:</strong> ${escapeHtml(a.title)} - ${escapeHtml(a.doctor)} (${escapeHtml(a.location)})</p>`).join('');
+        appText = caseData.appointments.map(a => `<p style="margin:4px 0;"><strong>• ${escapeHtml(trCs(a.dateStr))}:</strong> ${escapeHtml(trCs(a.title))} - ${escapeHtml(trCs(a.doctor))} (${escapeHtml(trCs(a.location))})</p>`).join('');
       }
 
       // Warning signs
       let warnText = '';
       if (caseData.warningSigns) {
-        warnText = caseData.warningSigns.map(w => `<li><strong>${escapeHtml(w.title)}:</strong> ${escapeHtml(w.desc)}</li>`).join('');
+        warnText = caseData.warningSigns.map(w => `<li><strong>${escapeHtml(trCs(w.title))}:</strong> ${escapeHtml(trCs(w.desc))}</li>`).join('');
       }
 
-      sheet.innerHTML = `
+      sheet.innerHTML = isTe ? `
         <div style="border-bottom: 2px solid #0d7377; padding-bottom: 12px; margin-bottom: 20px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <h1 style="color:#0d7377; margin:0; font-size:24px;">CareNest • Patient Care Sheet</h1>
+              <h1 style="color:#0d7377; margin:0; font-size:24px;">మెడిసింక్ • రోగి సంరక్షణ పత్రం</h1>
+              <p style="margin:2px 0 0 0; color:#555; font-size:14px;">డిశ్చార్జ్ తర్వాత కోలుకోవడం &amp; మందుల సమగ్ర మార్గదర్శి</p>
+            </div>
+            <div style="text-align:right; font-size:12px; color:#555;">
+              <strong>రూపొందించిన తేదీ:</strong> <span>${escapeHtml(dateStr)}</span><br>
+              <strong>ఆసుపత్రి:</strong> ${escapeHtml(trCs(caseData.hospital))}
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#f4f7f6; border:1px solid #ddd; padding:12px 16px; border-radius:6px; margin-bottom:20px; font-size:13px;">
+          <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:12px;">
+            <div><strong>రోగి:</strong> ${escapeHtml(caseData.patient)} (${escapeHtml(String(caseData.age || ''))}, ${escapeHtml(genderStr)})</div>
+            <div><strong>MRN / IPD నం:</strong> ${escapeHtml(caseData.patientId)}</div>
+            <div><strong>చేరిన తేదీ:</strong> ${escapeHtml(trCs(caseData.admissionDate))}</div>
+            <div><strong>డిశ్చార్జ్ తేదీ:</strong> ${escapeHtml(trCs(caseData.dischargeDate))}</div>
+          </div>
+          <div style="margin-top:6px;">
+            <strong>రోగ నిర్ధారణ:</strong> ${escapeHtml(trCs(caseData.diagnosis))}
+          </div>
+        </div>
+
+        <h3 style="color:#0d7377; font-size:16px; border-bottom:1px solid #ccc; padding-bottom:4px; margin-bottom:8px;">1. రోజువారీ మందుల సమయ పట్టిక</h3>
+        <table style="width:100%; border-collapse:collapse; margin-bottom:20px; font-size:12px;" border="1" cellpadding="6">
+          <thead style="background:#eef6f6;">
+            <tr>
+              <th>సమయం</th>
+              <th>మందు పేరు</th>
+              <th>మోతాదు</th>
+              <th>ఆహార సూచనలు</th>
+              <th>ప్రయోజనం &amp; వ్యవధి</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${medRows}
+          </tbody>
+        </table>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-bottom:20px; font-size:12px;">
+          <div style="border:1px solid #ddd; padding:12px; border-radius:6px;">
+            <h4 style="margin-top:0; color:#0d7377;">2. గాయం సంరక్షణ &amp; పరిశుభ్రత నియమాలు</h4>
+            <ul style="margin:0; padding-left:18px; line-height:1.5;">
+              ${caseData.woundSummary ? caseData.woundSummary.map(w => '<li>' + trCsHtml(w) + '</li>').join('') : ''}
+            </ul>
+          </div>
+          <div style="border:1px solid #ddd; padding:12px; border-radius:6px;">
+            <h4 style="margin-top:0; color:#0d7377;">3. ఆహార నియమాలు &amp; పరిమితులు</h4>
+            <ul style="margin:0; padding-left:18px; line-height:1.5;">
+              ${caseData.dietSummary ? caseData.dietSummary.map(d => '<li>' + trCsHtml(d) + '</li>').join('') : ''}
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; font-size:12px;">
+          <div style="border:1px solid #ddd; padding:12px; border-radius:6px;">
+            <h4 style="margin-top:0; color:#0d7377;">4. డాక్టర్ ఫాలో-అప్ సందర్శనలు</h4>
+            ${appText}
+          </div>
+          <div style="border:1px solid #fecaca; background:#fffbfb; padding:12px; border-radius:6px;">
+            <h4 style="margin-top:0; color:#b91c1c;">5. ప్రమాద హెచ్చరిక సంకేతాలు (తక్షణమే ఆసుపత్రికి వెళ్ళండి)</h4>
+            <ul style="margin:0; padding-left:18px; line-height:1.4; color:#7f1d1d;">
+              ${warnText}
+            </ul>
+            <div style="margin-top:8px; font-weight:bold; color:#b91c1c;">
+              ఆసుపత్రి అత్యవసర నంబర్: +91 80 2345 6789 | అంబులెన్స్: 108 / 112
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; font-size:11px; color:#777; text-align:center; border-top:1px solid #ddd; padding-top:8px;">
+          మెడిసింక్ యూనివర్సల్ హెల్త్‌కేర్ పోర్టల్ • డిశ్చార్జ్ సారాంశ సహాయకుడు • గోప్యమైన వైద్య పత్రం
+        </div>
+      ` : `
+        <div style="border-bottom: 2px solid #0d7377; padding-bottom: 12px; margin-bottom: 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h1 style="color:#0d7377; margin:0; font-size:24px;">MediSync • Patient Care Sheet</h1>
               <p style="margin:2px 0 0 0; color:#555; font-size:14px;">Personalized Post-Discharge Recovery &amp; Medication Roadmap</p>
             </div>
             <div style="text-align:right; font-size:12px; color:#555;">
@@ -5267,9 +6914,13 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         </div>
 
         <div style="margin-top:20px; font-size:11px; color:#777; text-align:center; border-top:1px solid #ddd; padding-top:8px;">
-          CareNest Universal Healthcare Portal • Discharge Summary Assistant • Confidential Medical Document
+          MediSync Universal Healthcare Portal • Discharge Summary Assistant • Confidential Medical Document
         </div>
       `;
+
+      if (isTe && typeof window.translateCareNestSubtree === 'function') {
+        window.translateCareNestSubtree(sheet);
+      }
     }
 
     function loadSampleDischargeData() {
@@ -5319,10 +6970,14 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
     }
 
     /* ==========================================================
-       7. MEDICINE TRACKER & CHECKMARKS
+       7. MEDICINE TRACKER & CHECKMARKS (Scoped Per Active Case)
        ========================================================== */
+    function getScopedTakenStorageKey() {
+      return "carenest_meds_taken_" + (activeCaseKey || "default");
+    }
+
     function initMedicineCheckmarks() {
-      const stored = localStorage.getItem("carenest_meds_taken");
+      const stored = localStorage.getItem(getScopedTakenStorageKey());
       if (stored) {
         try {
           const list = JSON.parse(stored);
@@ -5349,9 +7004,10 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         btn.innerHTML = isTaken ? "<span>✓</span> <span>Taken</span>" : "<span>✓</span> <span>Mark Taken</span>";
       }
 
-      // Persist in localStorage
+      // Persist scoped per case in localStorage
+      const storageKey = getScopedTakenStorageKey();
       let takenList = [];
-      const stored = localStorage.getItem("carenest_meds_taken");
+      const stored = localStorage.getItem(storageKey);
       if (stored) {
         try { takenList = JSON.parse(stored); } catch (e) {}
       }
@@ -5361,7 +7017,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       } else {
         takenList = takenList.filter(id => id !== cardId);
       }
-      localStorage.setItem("carenest_meds_taken", JSON.stringify(takenList));
+      localStorage.setItem(storageKey, JSON.stringify(takenList));
     }
 
     /* ==========================================================
@@ -5445,14 +7101,21 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
           resBadge.className = "result-status-badge result-badge-limited";
         }
       } else {
-        // Generic fallback for unlisted items
+        // Condition-aware fallback for unlisted foods
+        const flags = getDiagnosisFlags(currentDischargeCase);
+        let conditionAdvice = "avoid foods with added refined sugars, excessive sodium/salt, and deep-fried trans-fats. Prefer warm, fresh home-cooked meals rich in lean protein and soluble fiber.";
+        if (flags.isCardiac) conditionAdvice = "for cardiac recovery, strictly avoid excess salt (<2g/day), pickles, papads, butter, and deep-fried foods. Prefer steamed vegetables, oats, and boiled egg whites.";
+        else if (flags.isSurg) conditionAdvice = "for post-surgical digestive recovery, avoid gassy crucifers, spicy curries, and fizzy drinks. Choose warm, soft, lightly cooked meals and curd.";
+        else if (flags.isOrtho) conditionAdvice = "for orthopaedic recovery, avoid excessive salt (to prevent knee/calf swelling), alcohol, and sugary sodas. Prefer calcium-rich milk/ragi and lean protein.";
+        else if (flags.isDiabetic) conditionAdvice = "for Type 2 Diabetes and foot recovery, strictly avoid refined sugars, sweets, maida, and white polished rice. Choose high-fiber greens and complex carbs.";
+
         resCard.classList.add("status-limited");
         resIcon.textContent = "🔍";
         resIcon.className = "result-status-icon icon-limited";
         resName.textContent = query;
         resBadge.textContent = "Consult Doctor / Eat with Caution";
         resBadge.className = "result-status-badge result-badge-limited";
-        resExp.textContent = "This item is not explicitly listed in your discharge paper. As a general rule for Type 2 Diabetes and foot recovery, avoid foods with added refined sugars, high saturated fat, and excessive salt. Choose whole, steamed, high-fiber preparations.";
+        resExp.textContent = "This item is not explicitly listed in your discharge paper. As a general rule " + conditionAdvice;
         resSource.textContent = "General Safety Rule";
         resSource.className = "source-tag source-general";
       }
@@ -5495,34 +7158,36 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
     /* ==========================================================
        9. COUNTDOWN TIMERS (FOLLOW-UP APPOINTMENTS)
        ========================================================== */
+    function updateAppointmentCountdowns(caseDataOverride) {
+      const targetCase = caseDataOverride || currentDischargeCase;
+      const apps = (targetCase && Array.isArray(targetCase.appointments)) ? targetCase.appointments : [];
+      const now = Date.now();
+      apps.forEach((app, idx) => {
+        const el = document.getElementById("appCountdownVal" + idx);
+        if (!el) return;
+        let targetMs = NaN;
+        if (app.targetDate) {
+          targetMs = Date.parse(app.targetDate);
+        } else if (app.dateStr) {
+          targetMs = Date.parse(app.dateStr.replace(/\s+at\s+/i, ' '));
+        }
+        if (isNaN(targetMs)) {
+          el.textContent = "Upcoming";
+        } else {
+          el.textContent = formatCountdown(targetMs - now, "Scheduled");
+        }
+      });
+    }
+
     function initCountdownTimers() {
-      // Wound Clinic Appointment: Oct 19, 2026, 10:00:00
-      // Diabetologist Appointment: Oct 26, 2026, 11:30:00
-      const woundDate = new Date("2026-10-19T10:00:00");
-      const endoDate = new Date("2026-10-26T11:30:00");
-
-      function updateTimers() {
-        const now = new Date();
-
-        const woundDiff = woundDate - now;
-        const endoDiff = endoDate - now;
-
-        const woundEl = document.getElementById("woundCountdownVal");
-        const endoEl = document.getElementById("endoCountdownVal");
-
-        if (woundEl) {
-          woundEl.textContent = formatCountdown(woundDiff, "3 Days Remaining");
-        }
-        if (endoEl) {
-          endoEl.textContent = formatCountdown(endoDiff, "10 Days Remaining");
-        }
-      }
-
-      updateTimers();
-      setInterval(updateTimers, 60000); // update every minute
+      updateAppointmentCountdowns();
+      setInterval(() => updateAppointmentCountdowns(), 60000); // update every minute
     }
 
     function formatCountdown(diffMs, fallbackText) {
+      if (diffMs <= -86400000) {
+        return "Completed / Past Date";
+      }
       if (diffMs <= 0) {
         return "Scheduled Visit Today";
       }
@@ -5531,15 +7196,37 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       if (days > 0) {
         return days + "d " + hours + "h left";
       } else {
-        return hours + "h left";
+        const mins = Math.max(1, Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60)));
+        return hours > 0 ? (hours + "h left") : (mins + "m left");
       }
     }
 
-    function toggleTestCheck(checkboxId) {
+    function getScopedTestStorageKey() {
+      return "carenest_tests_checked_" + (activeCaseKey || "default");
+    }
+
+    function restoreSavedTestChecks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(getScopedTestStorageKey()) || "{}");
+        Object.keys(saved).forEach(id => {
+          const chk = document.getElementById(id);
+          if (chk) chk.checked = !!saved[id];
+        });
+      } catch (e) {}
+    }
+
+    function toggleTestCheck(checkboxId, evt) {
       const chk = document.getElementById(checkboxId);
-      if (chk) {
+      if (!chk) return;
+      // Avoid double-toggling when user clicks directly on the <input type="checkbox">
+      if (!evt || !evt.target || evt.target !== chk) {
         chk.checked = !chk.checked;
       }
+      try {
+        const saved = JSON.parse(localStorage.getItem(getScopedTestStorageKey()) || "{}");
+        saved[checkboxId] = chk.checked;
+        localStorage.setItem(getScopedTestStorageKey(), JSON.stringify(saved));
+      } catch (e) {}
     }
 
     /* ==========================================================
@@ -5549,15 +7236,39 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       const langSelect = document.getElementById("languageSelect");
       if (!langSelect) return;
 
-      const savedLang = localStorage.getItem("carenest_lang") || "en";
+      let savedLang = localStorage.getItem("carenest_language") || localStorage.getItem("carenest_lang") || "en";
+      if (savedLang === "hi" || !TRANSLATIONS[savedLang]) savedLang = "en";
+      localStorage.setItem("carenest_lang", savedLang);
       langSelect.value = savedLang;
       applyLanguage(savedLang);
 
       langSelect.addEventListener("change", function () {
-        const selected = this.value;
+        const selected = this.value === "hi" ? "en" : this.value;
         localStorage.setItem("carenest_lang", selected);
         applyLanguage(selected);
-        showNotificationToast("Language updated to " + this.options[this.selectedIndex].text);
+        if ((selected === "en" || selected === "te") && typeof window.changeCareNestLanguage === "function") {
+          window.changeCareNestLanguage(selected);
+        }
+        if (typeof currentDischargeCase !== "undefined" && currentDischargeCase) {
+          renderPrintableCareSheet(currentDischargeCase);
+        }
+        showNotificationToast(selected === "te" ? "భాష తెలుగులోకి మార్చబడింది" : ("Language updated to " + this.options[this.selectedIndex].text));
+      });
+
+      window.addEventListener("carenest_lang_changed", function (evt) {
+        const nextLang = (evt && evt.detail && evt.detail.lang) ? evt.detail.lang : "en";
+        localStorage.setItem("carenest_lang", nextLang);
+        if (langSelect.value !== nextLang && TRANSLATIONS[nextLang]) {
+          langSelect.value = nextLang;
+        }
+        if (typeof window.applyCareNestTranslations === "function" && nextLang === "te") {
+          window.applyCareNestTranslations();
+        }
+        applyLanguage(nextLang);
+        if (typeof currentDischargeCase !== "undefined" && currentDischargeCase) {
+          renderCaseRichTextSections(currentDischargeCase);
+          renderPrintableCareSheet(currentDischargeCase);
+        }
       });
     }
 
@@ -5565,9 +7276,20 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       const dict = TRANSLATIONS[langCode] || TRANSLATIONS["en"];
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (!el.dataset.i18nOrigEn) {
+          el.dataset.i18nOrigEn = el.textContent;
+        }
         const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.textContent = dict[key];
+        const nextVal = langCode === "en"
+          ? ((TRANSLATIONS.en && TRANSLATIONS.en[key]) || el.dataset.i18nOrigEn)
+          : (dict[key] || null);
+        if (nextVal !== null) {
+          el.textContent = nextVal;
+          el.childNodes.forEach(n => {
+            if (n.nodeType === 3) {
+              n.__carenest_orig = (TRANSLATIONS.en && TRANSLATIONS.en[key]) || el.dataset.i18nOrigEn;
+            }
+          });
         }
       });
     }
@@ -5581,10 +7303,17 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
 
       if (btnCareSheet) {
         btnCareSheet.addEventListener("click", () => {
+          if (typeof currentDischargeCase !== "undefined" && currentDischargeCase) {
+            renderPrintableCareSheet(currentDischargeCase);
+          }
+          if (typeof window.applyCareNestTranslations === "function") {
+            window.applyCareNestTranslations();
+          }
           const dateEl = document.getElementById("printDateGenerated");
           if (dateEl) {
+            const isTe = (window.getCareNestLanguage && window.getCareNestLanguage() === "te");
             const today = new Date();
-            dateEl.textContent = today.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+            dateEl.textContent = today.toLocaleDateString(isTe ? "te-IN" : "en-US", { month: "short", day: "numeric", year: "numeric" });
           }
           window.print();
         });
@@ -5633,6 +7362,397 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
         toast.style.opacity = "0";
         toast.style.transform = "translateY(8px)";
       }, 3500);
+    }
+
+    /* ==========================================================
+       13. INTERACTIVE MEDICINE & TIMING EDITOR (VERIFICATION & TAB 2)
+       ========================================================== */
+    let activeMedEditTarget = null;
+    let activeMedRollbackState = null;
+    let pendingAllowDuplicatePermission = false;
+
+    function to24HourTimeValue(time12, fallback24) {
+      if (!time12) return fallback24 || '08:30';
+      const m = String(time12).trim().match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
+      if (!m) return fallback24 || '08:30';
+      let h = parseInt(m[1], 10);
+      const min = (m[2] || '00').padStart(2, '0');
+      const ap = m[3] ? m[3].toUpperCase() : '';
+      if (ap === 'PM' && h < 12) h += 12;
+      if (ap === 'AM' && h === 12) h = 0;
+      return String(h).padStart(2, '0') + ':' + min;
+    }
+
+    function to12HourDisplayValue(time24, slotKey) {
+      if (!time24 || !/^\d{2}:\d{2}$/.test(time24)) return normalizeAlertClockTime('', slotKey);
+      const [hh, mm] = time24.split(':');
+      let h = parseInt(hh, 10);
+      const ap = h >= 12 ? 'PM' : 'AM';
+      if (h === 0) h = 12;
+      else if (h > 12) h -= 12;
+      return String(h).padStart(2, '0') + ':' + mm + ' ' + ap;
+    }
+
+    function ensureMedEditorModal() {
+      let modal = document.getElementById('carenestMedEditorModal');
+      if (modal) return modal;
+      modal = document.createElement('div');
+      modal.id = 'carenestMedEditorModal';
+      modal.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:99998; align-items:center; justify-content:center; padding:16px;';
+      modal.innerHTML = `
+        <div style="background:#ffffff; border-radius:14px; max-width:520px; width:100%; padding:22px; box-shadow:0 20px 50px rgba(0,0,0,0.25); max-height:90vh; overflow-y:auto;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
+            <strong style="font-size:16px; color:#0f172a;">✏️ Edit Medicine, Dosage &amp; Timing</strong>
+            <button type="button" onclick="closeMedEditorModal()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">✕</button>
+          </div>
+          <div id="medEditConflictBox" style="display:none; margin-bottom:12px; padding:8px 12px; background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; font-size:12px; color:#92400e; font-weight:600;"></div>
+          <div style="display:grid; gap:12px;">
+            <div>
+              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">💊 Medicine Name</label>
+              <input id="medEditNameInput" type="text" list="clinicalDrugsDatalist" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">⚖️ Dosage / Strength</label>
+                <input id="medEditDoseInput" type="text" placeholder="e.g. 500mg, 15ml, 1 Tablet" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">⏱️ Duration</label>
+                <input id="medEditDurationInput" type="text" placeholder="e.g. 5 days, Continuous" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+              </div>
+            </div>
+            <div>
+              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">🍽️ Meal Timing &amp; Route Instructions</label>
+              <input id="medEditRelationInput" type="text" list="medEditRelationSuggestions" placeholder="e.g. Before Breakfast, After Food, At Bedtime" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+              <datalist id="medEditRelationSuggestions">
+                <option value="Before Food (Empty Stomach)">
+                <option value="After Food">
+                <option value="Before Breakfast">
+                <option value="After Breakfast">
+                <option value="Before Lunch">
+                <option value="After Lunch">
+                <option value="Before Dinner">
+                <option value="After Dinner">
+                <option value="With Food">
+                <option value="At Bedtime">
+                <option value="After Food (SOS)">
+              </datalist>
+            </div>
+            <div>
+              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">⏰ Scheduled Time Windows &amp; Exact Clock Timings</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+                <label id="medEditRowMorning" style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px;">
+                  <span><input type="checkbox" id="medEditSlotMorning" /> 🌅 Morning</span>
+                  <input type="time" id="medEditTimeMorning" value="08:30" style="padding:3px 6px; border:1px solid #cbd5e1; border-radius:6px;" />
+                </label>
+                <label id="medEditRowAfternoon" style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px;">
+                  <span><input type="checkbox" id="medEditSlotAfternoon" /> ☀️ Afternoon</span>
+                  <input type="time" id="medEditTimeAfternoon" value="13:30" style="padding:3px 6px; border:1px solid #cbd5e1; border-radius:6px;" />
+                </label>
+                <label id="medEditRowEvening" style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px;">
+                  <span><input type="checkbox" id="medEditSlotEvening" /> 🌆 Evening</span>
+                  <input type="time" id="medEditTimeEvening" value="20:00" style="padding:3px 6px; border:1px solid #cbd5e1; border-radius:6px;" />
+                </label>
+                <label id="medEditRowBedtime" style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px;">
+                  <span><input type="checkbox" id="medEditSlotBedtime" /> 🌙 Bedtime</span>
+                  <input type="time" id="medEditTimeBedtime" value="22:00" style="padding:3px 6px; border:1px solid #cbd5e1; border-radius:6px;" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px; border-top:1px solid #e2e8f0; padding-top:12px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeMedEditorModal()">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveMedEditorChanges()">💾 Save Medicine &amp; Timing</button>
+          </div>
+        </div>
+      `;
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeMedEditorModal(); });
+      document.body.appendChild(modal);
+      return modal;
+    }
+
+    function clearMedEditSlotHighlights() {
+      ['Morning', 'Afternoon', 'Evening', 'Bedtime'].forEach(suffix => {
+        const chk = document.getElementById('medEditSlot' + suffix);
+        const inp = document.getElementById('medEditTime' + suffix);
+        const lbl = document.getElementById('medEditRow' + suffix) || ((chk && typeof chk.closest === 'function') ? chk.closest('label') : null);
+        if (lbl) {
+          lbl.style.border = 'none';
+          lbl.style.background = 'transparent';
+          lbl.style.padding = '0';
+          lbl.style.borderRadius = '0';
+        }
+        if (inp) {
+          inp.style.border = '1px solid #cbd5e1';
+          inp.style.background = '#ffffff';
+        }
+      });
+    }
+
+    function highlightCollidingMedEditSlots(skList) {
+      const slotNames = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', bedtime: 'Bedtime' };
+      clearMedEditSlotHighlights();
+      (skList || []).forEach(sk => {
+        const suffix = slotNames[sk];
+        if (!suffix) return;
+        const chk = document.getElementById('medEditSlot' + suffix);
+        const inp = document.getElementById('medEditTime' + suffix);
+        const lbl = document.getElementById('medEditRow' + suffix) || ((chk && typeof chk.closest === 'function') ? chk.closest('label') : null);
+        if (lbl) {
+          lbl.style.border = '2px solid #dc2626';
+          lbl.style.background = '#fef2f2';
+          lbl.style.padding = '4px 6px';
+          lbl.style.borderRadius = '8px';
+        }
+        if (inp) {
+          inp.style.border = '1.5px solid #dc2626';
+          inp.style.background = '#fff1f2';
+        }
+      });
+    }
+
+    function renderDuplicatePermissionPrompt(conflictBox, medName, dupTime, skList) {
+      if (!conflictBox) return;
+      const slotLabels = { morning: '🌅 Morning', afternoon: '☀️ Afternoon', evening: '🌆 Evening', bedtime: '🌙 Bedtime' };
+      conflictBox.style.background = '#fef2f2';
+      conflictBox.style.border = '2px solid #dc2626';
+      conflictBox.style.color = '#991b1b';
+      conflictBox.innerHTML = `
+        <div style="font-size:13px; font-weight:800; margin-bottom:4px;">⛔ ERROR: Duplicate Repeat Time Detected!</div>
+        <div style="margin-bottom:10px; line-height:1.4;">Same tablet <strong>${escapeHtml(medName)}</strong> has <strong>${escapeHtml(dupTime)}</strong> entered in ${skList.map(s => slotLabels[s] || s).join(' &amp; ')}. Please choose one timing or grant permission to keep both:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          ${skList.map(sk => `<button type="button" class="btn btn-sm" style="background:#0f766e; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-weight:700;" onclick="resolveMedDuplicateSlotChoice('${sk}', '${skList.join(',')}', false)">✅ Keep ${slotLabels[sk] || sk} (${escapeHtml(dupTime)}) Only</button>`).join('')}
+          <button type="button" class="btn btn-sm" style="background:#dc2626; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-weight:700;" onclick="resolveMedDuplicateSlotChoice('', '${skList.join(',')}', true)">🔓 Grant Permission: Allow Both at ${escapeHtml(dupTime)}</button>
+        </div>
+      `;
+      conflictBox.style.display = 'block';
+    }
+
+    function openMedEditorByExtractedIdx(idx, focusSlotKey) {
+      if (!currentDischargeCase) return;
+      const meds = ensureExtractedMedsArray(currentDischargeCase);
+      const med = meds[idx];
+      if (!med) return;
+      activeMedEditTarget = { idx, focusSlotKey: focusSlotKey || null };
+      pendingAllowDuplicatePermission = false;
+
+      const modal = ensureMedEditorModal();
+      clearMedEditSlotHighlights();
+      const conflictBox = document.getElementById('medEditConflictBox');
+      if (conflictBox) {
+        conflictBox.style.background = '#fef3c7';
+        conflictBox.style.border = '1px solid #f59e0b';
+        conflictBox.style.color = '#92400e';
+        if (med.duplicateTimeCollision && !med.allowDuplicateTime) {
+          highlightCollidingMedEditSlots(med.duplicateTimeCollision.slots);
+          renderDuplicatePermissionPrompt(conflictBox, med.name, med.duplicateTimeCollision.time, med.duplicateTimeCollision.slots);
+        } else if (med.conflictWarning) {
+          conflictBox.textContent = '⚠️ ' + med.conflictWarning;
+          conflictBox.style.display = 'block';
+        } else {
+          conflictBox.style.display = 'none';
+        }
+      }
+
+      const sdFocus = focusSlotKey && med.slotDetails && med.slotDetails[focusSlotKey];
+      document.getElementById('medEditNameInput').value = med.name || '';
+      document.getElementById('medEditDoseInput').value = (sdFocus && sdFocus.dose) ? sdFocus.dose : (med.dose || '');
+      document.getElementById('medEditDurationInput').value = med.duration || 'As Prescribed';
+      document.getElementById('medEditRelationInput').value = (sdFocus && sdFocus.relation) ? sdFocus.relation : (med.relation || 'After Food');
+
+      const activeSlots = Array.isArray(med.slots) ? med.slots : ['morning'];
+      const times = med.times || {};
+      const slotDefaults = { morning: ['Morning', '08:30'], afternoon: ['Afternoon', '13:30'], evening: ['Evening', '20:00'], bedtime: ['Bedtime', '22:00'] };
+      Object.entries(slotDefaults).forEach(([sk, [suffix, def24]]) => {
+        const chk = document.getElementById('medEditSlot' + suffix);
+        const inp = document.getElementById('medEditTime' + suffix);
+        if (chk) chk.checked = activeSlots.includes(sk);
+        const slotTimeStr = (med.slotDetails && med.slotDetails[sk] && med.slotDetails[sk].time) || times[sk] || '';
+        if (inp) inp.value = to24HourTimeValue(slotTimeStr, def24);
+      });
+
+      modal.style.display = 'flex';
+    }
+
+    function openMedCardEditor(slotKey, cardId) {
+      if (!currentDischargeCase) return;
+      const meds = ensureExtractedMedsArray(currentDischargeCase);
+      const slotArr = (currentDischargeCase.medications && currentDischargeCase.medications[slotKey]) || [];
+      const cardObj = slotArr.find(x => String(x.id) === String(cardId));
+      let idx = (cardObj && typeof cardObj.extractedIdx === 'number') ? cardObj.extractedIdx : -1;
+      if (idx === -1 && cardObj) {
+        idx = meds.findIndex(m => normalizeMedVariantKey(m) === normalizeMedVariantKey(cardObj));
+        if (idx === -1) {
+          idx = meds.findIndex(m => normalizeMedEntityKey(m) === normalizeMedEntityKey(cardObj));
+        }
+      }
+      if (idx >= 0) {
+        openMedEditorByExtractedIdx(idx, slotKey);
+      }
+    }
+
+    function closeMedEditorModal(skipRollback) {
+      const modal = document.getElementById('carenestMedEditorModal');
+      if (modal) modal.style.display = 'none';
+      clearMedEditSlotHighlights();
+      if (!skipRollback && activeMedRollbackState && currentDischargeCase && Array.isArray(currentDischargeCase.extractedMeds)) {
+        const rb = activeMedRollbackState;
+        if (rb.mode === 'remove') {
+          currentDischargeCase.extractedMeds.splice(rb.idx, 1);
+        } else if (rb.mode === 'restore' && rb.snapshot) {
+          currentDischargeCase.extractedMeds[rb.idx] = rb.snapshot;
+        }
+      }
+      activeMedRollbackState = null;
+      activeMedEditTarget = null;
+      pendingAllowDuplicatePermission = false;
+    }
+
+    function resolveMedDuplicateSlotChoice(keepSlotKey, collidingCsv, allowBothPermission) {
+      const slotNames = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', bedtime: 'Bedtime' };
+      const colliding = String(collidingCsv || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (allowBothPermission) {
+        pendingAllowDuplicatePermission = true;
+      } else {
+        pendingAllowDuplicatePermission = false;
+        colliding.forEach(sk => {
+          if (sk !== keepSlotKey) {
+            const chk = document.getElementById('medEditSlot' + (slotNames[sk] || ''));
+            if (chk) chk.checked = false;
+          }
+        });
+      }
+      clearMedEditSlotHighlights();
+      const conflictBox = document.getElementById('medEditConflictBox');
+      if (conflictBox) conflictBox.style.display = 'none';
+      return saveMedEditorChanges();
+    }
+
+    async function saveMedEditorChanges() {
+      if (!currentDischargeCase || !activeMedEditTarget) return;
+      const meds = ensureExtractedMedsArray(currentDischargeCase);
+      const med = meds[activeMedEditTarget.idx];
+      if (!med) return;
+
+      const nameInp = document.getElementById('medEditNameInput');
+      const doseInp = document.getElementById('medEditDoseInput');
+      if (nameInp) nameInp.style.border = '1px solid #cbd5e1';
+      if (doseInp) doseInp.style.border = '1px solid #cbd5e1';
+
+      const newName = (nameInp ? nameInp.value : '').trim();
+      const rawDoseInput = (doseInp ? doseInp.value : '').trim();
+      const newDose = rawDoseInput || '1 Dose';
+      const newDuration = (document.getElementById('medEditDurationInput').value || '').trim() || 'As Prescribed';
+      const newRelation = (document.getElementById('medEditRelationInput').value || '').trim() || 'After Food';
+
+      const editValidationErr = validateMedicineInputText(newName, rawDoseInput);
+      if (editValidationErr) {
+        if (nameInp && (!newName || /name|medicine/i.test(editValidationErr))) nameInp.style.border = '2px solid #dc2626';
+        if (doseInp && /dosage|unit/i.test(editValidationErr)) doseInp.style.border = '2px solid #dc2626';
+        const conflictBox = document.getElementById('medEditConflictBox');
+        if (conflictBox) {
+          conflictBox.style.background = '#fef2f2';
+          conflictBox.style.border = '2px solid #dc2626';
+          conflictBox.style.color = '#991b1b';
+          conflictBox.textContent = '⛔ ERROR: ' + editValidationErr;
+          conflictBox.style.display = 'block';
+        }
+        showNotificationToast('⛔ ERROR: ' + editValidationErr);
+        return;
+      }
+
+      const newSlots = [];
+      const newTimes = Object.assign({}, med.times || {});
+      const slotDetails = Object.assign({}, med.slotDetails || {});
+      const slotNames = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', bedtime: 'Bedtime' };
+
+      Object.entries(slotNames).forEach(([sk, suffix]) => {
+        const chk = document.getElementById('medEditSlot' + suffix);
+        const inp = document.getElementById('medEditTime' + suffix);
+        if (chk && chk.checked) {
+          newSlots.push(sk);
+          const t12 = to12HourDisplayValue(inp ? inp.value : '', sk);
+          newTimes[sk] = t12;
+          const prevSd = slotDetails[sk] || {};
+          slotDetails[sk] = {
+            dose: (!activeMedEditTarget.focusSlotKey || activeMedEditTarget.focusSlotKey === sk) ? newDose : (prevSd.dose || med.dose || newDose),
+            time: t12,
+            relation: (!activeMedEditTarget.focusSlotKey || activeMedEditTarget.focusSlotKey === sk) ? newRelation : (prevSd.relation || med.relation || newRelation),
+            form: med.form || prevSd.form || ''
+          };
+        } else {
+          delete newTimes[sk];
+          delete slotDetails[sk];
+        }
+      });
+
+      // First case: if the same tablet has the same repeat time in multiple slots (e.g. 08:30 AM Morning & 08:30 AM Afternoon),
+      // raise an explicit RED ERROR and require user permission before keeping both!
+      const timeToSlots = {};
+      newSlots.forEach(sk => {
+        const t = newTimes[sk];
+        timeToSlots[t] = timeToSlots[t] || [];
+        timeToSlots[t].push(sk);
+      });
+      const collidingGroup = Object.entries(timeToSlots).find(([, skList]) => skList.length > 1);
+      if (collidingGroup && !pendingAllowDuplicatePermission) {
+        const [dupTime, skList] = collidingGroup;
+        highlightCollidingMedEditSlots(skList);
+        const conflictBox = document.getElementById('medEditConflictBox');
+        renderDuplicatePermissionPrompt(conflictBox, newName || med.name, dupTime, skList);
+        showNotificationToast(`⛔ ERROR: "${newName || med.name}" has ${dupTime} in ${skList.join(' & ')} — user permission required!`);
+        return;
+      }
+
+      const grantedDuplicatePermission = Boolean(collidingGroup && pendingAllowDuplicatePermission);
+      pendingAllowDuplicatePermission = false;
+      clearMedEditSlotHighlights();
+
+      if (newSlots.length === 0) {
+        newSlots.push('morning');
+        newTimes.morning = '08:30 AM';
+      }
+
+      if (newName) {
+        med.name = newName;
+        med.rawName = newName;
+      }
+      if (!activeMedEditTarget.focusSlotKey) {
+        med.dose = newDose;
+        med.relation = newRelation;
+      } else {
+        const allSlotDoses = Array.from(new Set(newSlots.map(s => (slotDetails[s] && slotDetails[s].dose) || newDose)));
+        med.dose = allSlotDoses.join(' / ');
+        med.relation = newRelation;
+      }
+      med.duration = newDuration;
+      med.slots = newSlots;
+      med.times = newTimes;
+      med.slotDetails = slotDetails;
+      med.allowDuplicateTime = grantedDuplicatePermission;
+      delete med.duplicateTimeCollision;
+      med.conflictWarning = '';
+
+      if (!currentDischargeCase.key || !currentDischargeCase.key.startsWith('custom_upload')) {
+        currentDischargeCase.key = 'custom_upload_' + Date.now();
+        activeCaseKey = currentDischargeCase.key;
+      }
+
+      activeMedRollbackState = null;
+      syncExtractedMedsToSchedule(currentDischargeCase);
+      saveCustomCaseToStorage(currentDischargeCase);
+      renderDetectedMedsChips();
+      renderDischargeAllTabs(currentDischargeCase);
+      closeMedEditorModal(true);
+
+      // If plan was already confirmed, immediately carry updated medicine & timing to Medicine Alert tab
+      let confirmedMeta = null;
+      try { confirmedMeta = JSON.parse(localStorage.getItem('carenest_discharge_confirmed_plan') || 'null'); } catch (e) {}
+      if (confirmedMeta) {
+        await syncConfirmedMedsToMedicineAlerts(currentDischargeCase);
+      }
+
+      showNotificationToast(`✅ Saved "${med.name}" dosage & timing across schedule!`);
     }
   </script>
 </body>

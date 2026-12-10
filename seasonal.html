@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareNest - Seasonal Disease Prevention</title>
+  <title>MediSync - Seasonal Disease Prevention</title>
   <link rel="stylesheet" href="styles.css">
   <style>
     .portal-container {
@@ -87,7 +87,9 @@
       accent-color: #0d7377;
     }
   </style>
+  <script src="api-config.js"></script>
   <script src="carenest-language.js"></script>
+  <script src="carenest-alarm.js"></script>
 </head>
 <body class="portal-layout">
 
@@ -347,7 +349,7 @@
       if (userStr) {
         try {
           const user = JSON.parse(userStr);
-          const initials = user.name ? user.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase() : 'SK';
+          const initials = user.name ? user.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase() : 'MS';
           document.querySelector('.user-avatar-circle').innerText = initials;
         } catch(e) {}
       }

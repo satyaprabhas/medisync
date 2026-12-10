@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareNest - Portal Selection Dashboard</title>
+  <title>MediSync - Portal Selection Dashboard</title>
   
   <!-- Universal Stylesheet Link -->
   <link rel="stylesheet" href="styles.css">
@@ -917,7 +917,9 @@
       }
     }
   </style>
+  <script src="api-config.js"></script>
   <script src="carenest-language.js"></script>
+  <script src="carenest-alarm.js"></script>
 </head>
 <body>
 
@@ -926,8 +928,8 @@
        ======================================================================== -->
   <header class="topbar" role="banner">
     <div class="topbar-container">
-      <!-- Left: CareNest SVG Logo + CareNest Text -->
-      <a href="dashboard.html" class="brand-group" aria-label="CareNest Dashboard Home">
+      <!-- Left: MediSync SVG Logo + MediSync Text -->
+      <a href="dashboard.html" class="brand-group" aria-label="MediSync Dashboard Home">
         <div class="brand-logo-icon">
           <!-- Medical Shield / Caring Nest SVG -->
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -937,7 +939,7 @@
           </svg>
         </div>
         <div class="brand-info">
-          <span class="brand-name">CareNest</span>
+          <span class="brand-name">MediSync</span>
           <span class="brand-tagline">Healthcare Hub</span>
         </div>
       </a>
@@ -946,7 +948,7 @@
 
       <!-- Right: User avatar circle, user name, Profile link, Logout button -->
       <div class="user-nav-group">
-        <div class="user-profile-badge" title="Active CareNest Account">
+        <div class="user-profile-badge" title="Active MediSync Account">
           <div class="user-avatar-circle" id="user-avatar-initials" aria-label="User Initials">SK</div>
           <span class="user-display-name" id="user-display-name">Santhosh Kumar</span>
         </div>
@@ -959,7 +961,7 @@
           <span>Profile</span>
         </a>
 
-        <button type="button" id="logout-btn" class="nav-btn nav-btn-logout" title="Sign out of CareNest">
+        <button type="button" id="logout-btn" class="nav-btn nav-btn-logout" title="Sign out of MediSync">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
             <polyline points="16 17 21 12 16 7"/>
@@ -989,7 +991,7 @@
         </div>
 
         <!-- Heading -->
-        <h1 class="welcome-title" id="welcome-heading">Welcome to CareNest!</h1>
+        <h1 class="welcome-title" id="welcome-heading">Welcome to MediSync!</h1>
 
         <!-- Description -->
         <p class="welcome-desc">
@@ -1001,7 +1003,7 @@
     <!-- ======================================================================
          3. SIX PORTAL CARDS — THE MAIN CONTENT
          ====================================================================== -->
-    <section class="portals-section" aria-label="CareNest Portals">
+    <section class="portals-section" aria-label="MediSync Portals">
       <div class="portals-container">
         <div class="portals-grid">
 
@@ -1594,7 +1596,7 @@
     <div class="footer-container">
       <div class="footer-top-row">
         <p class="footer-copy">
-          &copy; 2026 CareNest. Your Personal Healthcare Companion
+          &copy; 2026 MediSync. Your Personal Healthcare Companion
         </p>
 
         <ul class="footer-links">
@@ -1606,7 +1608,7 @@
       </div>
 
       <p class="footer-disclaimer">
-        Disclaimer: CareNest is an informational and organizational wellness suite designed to assist patients in navigating healthcare details. It does not replace emergency clinical diagnosis, prescription alterations, or physician consultations. In life-threatening emergencies, please call your local emergency department immediately.
+        Disclaimer: MediSync is an informational and organizational wellness suite designed to assist patients in navigating healthcare details. It does not replace emergency clinical diagnosis, prescription alterations, or physician consultations. In life-threatening emergencies, please call your local emergency department immediately.
       </p>
     </div>
   </footer>
@@ -1620,7 +1622,7 @@
           <line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
-      <h3 class="modal-title" id="info-modal-title">CareNest Information</h3>
+      <h3 class="modal-title" id="info-modal-title">MediSync Information</h3>
       <div class="modal-content" id="info-modal-body">
         Modal content goes here.
       </div>
@@ -1658,23 +1660,18 @@
         return;
       }
 
-      // 2. Read User Name from localStorage
-      let userName = localStorage.getItem('carenest_user_name') || 
-                     localStorage.getItem('userName') || 
-                     localStorage.getItem('user_name');
-
-      if (!userName) {
+      // 2. Read User Name from localStorage (prefer active carenest_user object first)
+      let userName = '';
+      try {
         const userJson = localStorage.getItem('carenest_user');
         if (userJson) {
-          try {
-            const parsed = JSON.parse(userJson);
-            userName = parsed.name || parsed.fullName || parsed.username;
-          } catch (e) {
-            console.warn('Unable to parse carenest_user object', e);
-          }
+          const parsed = JSON.parse(userJson);
+          userName = parsed.name || parsed.fullName || parsed.username || '';
         }
+      } catch (e) {
+        console.warn('Unable to parse carenest_user object', e);
       }
-
+      if (!userName) userName = localStorage.getItem('carenest_user_name') || localStorage.getItem('userName') || localStorage.getItem('user_name');
       if (!userName || userName.trim() === '') {
         userName = 'Santhosh Kumar';
         localStorage.setItem('carenest_user_name', userName);
@@ -1720,8 +1717,9 @@
       if (logoutBtn) {
         logoutBtn.addEventListener('click', function(e) {
           e.preventDefault();
-          const confirmLogout = window.confirm('Are you sure you want to log out of CareNest?');
+          const confirmLogout = window.confirm('Are you sure you want to log out of MediSync?');
           if (confirmLogout) {
+            if (typeof logoutMediSyncUserSession === 'function') { logoutMediSyncUserSession(); }
             localStorage.removeItem('carenest_logged_in');
             localStorage.removeItem('carenest_user_name');
             localStorage.removeItem('carenest_user');
@@ -1760,17 +1758,17 @@
     // 7. Footer Information Modals Helper
     const modalData = {
       about: {
-        title: 'About CareNest',
+        title: 'About MediSync',
         content: `
-          <p><strong>CareNest</strong> is an all-in-one personal healthcare companion engineered to help individuals and families navigate medical data with complete confidence and simplicity.</p>
+          <p><strong>MediSync</strong> is an all-in-one personal healthcare companion engineered to help individuals and families navigate medical data with complete confidence and simplicity.</p>
           <br>
-          <p>With intuitive discharge document interpretation, generic medication comparisons, personalized nutritional guidance, timely medicine reminders, and a secure health vault, CareNest makes everyday healthcare management seamless.</p>
+          <p>With intuitive discharge document interpretation, generic medication comparisons, personalized nutritional guidance, timely medicine reminders, and a secure health vault, MediSync makes everyday healthcare management seamless.</p>
         `
       },
       privacy: {
         title: 'Privacy & Security Standards',
         content: `
-          <p>CareNest adheres to high privacy ethics inspired by healthcare confidentiality standards. Your health records, medication schedules, and dietary data are stored locally on your device within your secure browser storage.</p>
+          <p>MediSync adheres to high privacy ethics inspired by healthcare confidentiality standards. Your health records, medication schedules, and dietary data are stored locally on your device within your secure browser storage.</p>
           <br>
           <p>We do not sell, rent, or distribute personal health information to third-party ad networks or data brokers.</p>
         `
@@ -1778,18 +1776,18 @@
       terms: {
         title: 'Terms of Service',
         content: `
-          <p>The information, diet recommendations, generic medicine alternatives, and document interpretations provided by CareNest are intended solely for educational, organizational, and preventative wellness purposes.</p>
+          <p>The information, diet recommendations, generic medicine alternatives, and document interpretations provided by MediSync are intended solely for educational, organizational, and preventative wellness purposes.</p>
           <br>
           <p>Always review changes to prescribed medication regimens and diets with qualified medical specialists and your treating physicians.</p>
         `
       },
       support: {
-        title: 'CareNest Patient Support',
+        title: 'MediSync Patient Support',
         content: `
-          <p>Need assistance navigating your CareNest portal or organizing your documents?</p>
+          <p>Need assistance navigating your MediSync portal or organizing your documents?</p>
           <br>
-          <p><strong>Email Support:</strong> support@carenest.health<br>
-          <strong>Helpline:</strong> 1800-CARE-NEST (Mon - Sat, 8:00 AM - 8:00 PM)<br>
+          <p><strong>Email Support:</strong> support@medisync.health<br>
+          <strong>Helpline:</strong> 1800-MEDI-SYNC (Mon - Sat, 8:00 AM - 8:00 PM)<br>
           <strong>Emergency:</strong> For critical medical distress, dial 112 / 911 immediately.</p>
         `
       }

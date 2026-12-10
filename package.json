@@ -1,7 +1,7 @@
 {
-  "name": "carenest",
+  "name": "medisync",
   "version": "1.0.0",
-  "description": "CareNest - Intelligent Personal Healthcare & Recovery Companion",
+  "description": "MediSync - Intelligent Personal Healthcare & Recovery Companion",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

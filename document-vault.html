@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareNest - Medical Document Vault</title>
+  <title>MediSync - Medical Document Vault</title>
   <link rel="stylesheet" href="styles.css">
   <script src="api-config.js"></script>
   <style>
@@ -128,8 +128,16 @@
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 1000;
+      z-index: 9999;
       padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .modal-backdrop.active,
+    .modal-backdrop.show {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
     }
     .modal-box {
       background: #ffffff;
@@ -143,6 +151,7 @@
     }
   </style>
   <script src="carenest-language.js"></script>
+  <script src="carenest-alarm.js"></script>
 </head>
 <body class="portal-layout">
 
@@ -213,11 +222,11 @@
         <span style="font-size: 20px;">💾</span>
         <div>
           <div style="font-size: 13px; font-weight: 700; color: #1e293b;">Vault Storage Quota</div>
-          <div style="font-size: 11px; color: #64748b;">4.8 MB of 50.0 MB Used (6 Active Files)</div>
+          <div id="vault-quota-text" style="font-size: 11px; color: #64748b;">0.0 MB of 50.0 MB Used (0 Active Files)</div>
         </div>
       </div>
       <div style="width: 180px; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
-        <div style="width: 10%; height: 100%; background: #0d7377;"></div>
+        <div id="vault-quota-bar" style="width: 0%; height: 100%; background: #0d7377;"></div>
       </div>
     </div>
 
@@ -241,16 +250,17 @@
   </main>
 
   <!-- PREVIEW MODAL -->
-  <div class="modal-backdrop" id="previewModal">
+  <div class="modal-backdrop" id="previewModal" onclick="if (event.target === this) closePreviewModal()">
     <div class="modal-box">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;">
         <h3 id="preview-modal-title" style="margin: 0; font-size: 18px; color: #1e293b;">Document Preview</h3>
         <button onclick="closePreviewModal()" style="background: none; border: none; font-size: 22px; cursor: pointer; color: #94a3b8;">&times;</button>
       </div>
       <div id="preview-modal-body" style="padding: 10px 0;"></div>
-      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; border-top: 1px solid #f1f5f9; padding-top: 14px; flex-wrap: wrap;">
         <button class="btn btn-secondary" onclick="closePreviewModal()">Close</button>
-        <button class="btn btn-primary" onclick="alert('Downloading verified clinical document from encrypted storage...')">Download File</button>
+        <a id="preview-open-tab-btn" href="#" target="_blank" rel="noopener" class="btn btn-secondary" style="display: none; text-decoration: none; align-items: center;">↗ Open in New Tab</a>
+        <button class="btn btn-primary" onclick="downloadCurrentPreviewFile()">Download File</button>
       </div>
     </div>
   </div>
@@ -350,59 +360,132 @@
 
     function getStoredDocs() {
       try {
+        const curEmail = (typeof getMediSyncUserEmail === 'function') ? getMediSyncUserEmail() : '';
+        const storedOwner = localStorage.getItem('carenest_vault_docs_owner') || '';
         const stored = localStorage.getItem('carenest_vault_docs');
-        if (stored) return JSON.parse(stored);
+        if (stored) {
+          if (curEmail && storedOwner && storedOwner !== curEmail) {
+            localStorage.removeItem('carenest_vault_docs');
+          } else if (curEmail && !storedOwner && typeof isDemoMediSyncUser === 'function' && !isDemoMediSyncUser()) {
+            localStorage.removeItem('carenest_vault_docs');
+          } else {
+            return JSON.parse(stored);
+          }
+        }
       } catch (e) {}
-      return [...DEFAULT_DOCS];
+      return (typeof isDemoMediSyncUser === 'function' && isDemoMediSyncUser()) ? [...DEFAULT_DOCS] : [];
     }
 
     function saveVaultDocs(docs) {
       try {
         localStorage.setItem('carenest_vault_docs', JSON.stringify(docs));
+        const curEmail = (typeof getMediSyncUserEmail === 'function') ? getMediSyncUserEmail() : '';
+        if (curEmail) localStorage.setItem('carenest_vault_docs_owner', curEmail);
       } catch (e) {}
     }
 
     let DEMO_DOCS = getStoredDocs();
     let currentDocs = [...DEMO_DOCS];
+    let activePreviewDocId = null;
+    const SESSION_FILE_URLS = {};
+
+    function escapeVaultHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function resolveDocFileUrl(doc) {
+      if (!doc) return '';
+      if (SESSION_FILE_URLS[doc.id]) return SESSION_FILE_URLS[doc.id];
+      if (doc.dataUrl) return doc.dataUrl;
+      if (doc.fileUrl) {
+        if (/^(?:https?:|data:|blob:)/i.test(doc.fileUrl)) return doc.fileUrl;
+        return (typeof window.getCareNestApiUrl === 'function')
+          ? window.getCareNestApiUrl(doc.fileUrl)
+          : doc.fileUrl;
+      }
+      return '';
+    }
+
+    function openUploadedFileTab(id) {
+      const doc = DEMO_DOCS.find(d => String(d.id) === String(id));
+      if (!doc) return;
+      const url = resolveDocFileUrl(doc);
+      if (url) {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        openPreview(id);
+      }
+    }
+
+    function updateVaultStorageQuota() {
+      const textEl = document.getElementById('vault-quota-text');
+      const barEl = document.getElementById('vault-quota-bar');
+      if (!textEl || !barEl) return;
+      let totalKb = 0;
+      DEMO_DOCS.forEach(d => {
+        const s = String(d && d.size || '');
+        const m = s.match(/([\d.]+)\s*(MB|KB)/i);
+        if (m) {
+          const val = parseFloat(m[1]) || 0;
+          totalKb += m[2].toUpperCase() === 'MB' ? val * 1024 : val;
+        }
+      });
+      const usedMb = (totalKb / 1024).toFixed(1);
+      const pct = Math.min(100, Math.round((totalKb / (50 * 1024)) * 100));
+      const count = DEMO_DOCS.length;
+      textEl.textContent = `${usedMb} MB of 50.0 MB Used (${count} Active ${count === 1 ? 'File' : 'Files'})`;
+      barEl.style.width = `${pct}%`;
+    }
 
     function renderDocs(list) {
+      updateVaultStorageQuota();
       const container = document.getElementById('docs-grid-container');
       if (list.length === 0) {
         container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 48px; color: #94a3b8;">No documents match the active filter.</div>`;
         return;
       }
 
-      container.innerHTML = list.map(d => `
+      container.innerHTML = list.map(d => {
+        const hasRealFile = Boolean(resolveDocFileUrl(d));
+        const safeIdArg = JSON.stringify(d.id).replace(/"/g, '&quot;');
+        return `
         <div class="doc-card">
           <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px;">
-            <div style="width: 70px; height: 84px; flex-shrink: 0; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.04);">
+            <div style="width: 70px; height: 84px; flex-shrink: 0; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.04); cursor: pointer;" onclick="openPreview(${safeIdArg})">
               ${DOC_ART[d.artKey] || DOC_ART['discharge']}
             </div>
             <div style="flex: 1; min-width: 0;">
               <span style="font-size: 11px; font-weight: 700; color: #0d7377; background: #e6f4f4; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-bottom: 4px;">
-                ${d.cat}
+                ${escapeVaultHtml(d.cat)}
               </span>
-              <div style="font-weight: 700; font-size: 14px; color: #1e293b; line-height: 1.3; word-break: break-all;">
-                ${d.name}
+              <div style="font-weight: 700; font-size: 14px; color: #1e293b; line-height: 1.3; word-break: break-all; cursor: pointer;" onclick="openPreview(${safeIdArg})">
+                ${escapeVaultHtml(d.name)}
               </div>
               <div style="font-size: 11px; color: #94a3b8; margin-top: 4px;">
-                ${d.date} • ${d.size}
+                ${escapeVaultHtml(d.date)} • ${escapeVaultHtml(d.size)}
               </div>
             </div>
           </div>
           
           <p style="font-size: 12px; color: #64748b; margin: 0 0 14px 0; line-height: 1.45; flex-grow: 1;">
-            ${d.desc}
+            ${escapeVaultHtml(d.desc)}
           </p>
 
           <div style="display: flex; gap: 8px; border-top: 1px solid #f1f5f9; padding-top: 12px;">
-            <button class="btn btn-secondary btn-sm" style="flex: 1; font-weight: 600;" onclick="openPreview(${d.id})">
+            <button class="btn btn-secondary btn-sm" style="flex: 1; font-weight: 600;" onclick="openPreview(${safeIdArg})">
               👁️ View Preview
             </button>
-            <button class="btn btn-danger btn-sm" onclick="deleteDoc(${d.id})">Delete</button>
+            ${hasRealFile ? `<button class="btn btn-secondary btn-sm" style="font-weight: 600; color:#0d7377;" onclick="openUploadedFileTab(${safeIdArg})" title="Open original uploaded file in new tab">↗ Open</button>` : ''}
+            <button class="btn btn-danger btn-sm" onclick="deleteDoc(${safeIdArg})">Delete</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function filterDocs(cat, btn) {
@@ -425,9 +508,10 @@
 
     function deleteDoc(id) {
       if (confirm("Are you sure you want to permanently delete this medical record?")) {
-        const idx = DEMO_DOCS.findIndex(d => d.id === id);
+        const idx = DEMO_DOCS.findIndex(d => String(d.id) === String(id));
         if (idx !== -1) {
           DEMO_DOCS.splice(idx, 1);
+          delete SESSION_FILE_URLS[id];
           saveVaultDocs(DEMO_DOCS);
           currentDocs = [...DEMO_DOCS];
           renderDocs(currentDocs);
@@ -436,13 +520,78 @@
       }
     }
 
-    // Realistic Clinical Document Sheet Preview
+    // Realistic Clinical Document Sheet & Real Uploaded File Preview
     function openPreview(id) {
-      const doc = DEMO_DOCS.find(d => d.id === id);
+      const doc = DEMO_DOCS.find(d => String(d.id) === String(id));
       if (!doc) return;
+      activePreviewDocId = doc.id;
 
       document.getElementById('preview-modal-title').innerText = doc.name;
       const body = document.getElementById('preview-modal-body');
+      const openTabBtn = document.getElementById('preview-open-tab-btn');
+      const resolvedUrl = resolveDocFileUrl(doc);
+
+      if (openTabBtn) {
+        if (resolvedUrl) {
+          openTabBtn.href = resolvedUrl;
+          openTabBtn.style.display = 'inline-flex';
+        } else {
+          openTabBtn.href = '#';
+          openTabBtn.style.display = 'none';
+        }
+      }
+
+      if (resolvedUrl) {
+        const nameLow = String(doc.name || '').toLowerCase();
+        const isImg = doc.type === 'img' || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(nameLow) || /^data:image\//i.test(resolvedUrl);
+        const isPdf = doc.type === 'pdf' || /\.pdf$/i.test(nameLow) || /^data:application\/pdf/i.test(resolvedUrl);
+        const isText = /\.(txt|csv|log|md)$/i.test(nameLow) || /^data:text\//i.test(resolvedUrl);
+
+        if (isImg) {
+          body.innerHTML = `
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; text-align:center;">
+              <img src="${escapeVaultHtml(resolvedUrl)}" alt="${escapeVaultHtml(doc.name)}" style="max-width:100%; max-height:60vh; border-radius:8px; object-fit:contain; box-shadow:0 4px 12px rgba(0,0,0,0.08); background:#fff;" />
+              <div style="font-size:12px; color:#475569; margin-top:10px;">
+                <strong>${escapeVaultHtml(doc.name)}</strong> • ${escapeVaultHtml(doc.date)} • ${escapeVaultHtml(doc.size)}
+              </div>
+            </div>
+          `;
+        } else if (isPdf) {
+          body.innerHTML = `
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; overflow:hidden;">
+              <iframe src="${escapeVaultHtml(resolvedUrl)}" title="${escapeVaultHtml(doc.name)}" style="width:100%; height:62vh; border:none; display:block; background:#ffffff;"></iframe>
+              <div style="padding:10px 14px; background:#f1f5f9; border-top:1px solid #e2e8f0; font-size:12px; color:#475569; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span>If the inline PDF viewer is blank in your browser, use <strong>Open in New Tab</strong> or <strong>Download File</strong>.</span>
+                <a href="${escapeVaultHtml(resolvedUrl)}" target="_blank" rel="noopener" style="color:#0d7377; font-weight:700; text-decoration:underline;">↗ Open PDF Directly</a>
+              </div>
+            </div>
+          `;
+        } else if (isText && /^data:text\//i.test(resolvedUrl)) {
+          let decoded = '';
+          try {
+            const b64 = resolvedUrl.split(',')[1] || '';
+            decoded = atob(b64);
+          } catch (e) {}
+          body.innerHTML = `
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:16px;">
+              <pre style="white-space:pre-wrap; word-break:break-word; font-size:12.5px; color:#1e293b; max-height:55vh; overflow:auto; margin:0;">${escapeVaultHtml(decoded || 'Preview ready via Download or Open in New Tab.')}</pre>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div style="background:#ffffff; border:2px solid #0d7377; border-radius:12px; padding:24px; text-align:center;">
+              <div style="font-size:40px; margin-bottom:8px;">📄</div>
+              <h4 style="margin:0 0 6px 0; color:#0f172a; word-break:break-all;">${escapeVaultHtml(doc.name)}</h4>
+              <div style="font-size:12.5px; color:#64748b; margin-bottom:16px;">${escapeVaultHtml(doc.cat)} • ${escapeVaultHtml(doc.date)} • ${escapeVaultHtml(doc.size)}</div>
+              <a href="${escapeVaultHtml(resolvedUrl)}" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-flex; text-decoration:none; align-items:center; gap:6px;">
+                ↗ Open / Download Uploaded File
+              </a>
+            </div>
+          `;
+        }
+        showPreviewModal();
+        return;
+      }
 
       if (doc.cat === 'Prescription') {
         body.innerHTML = `
@@ -459,7 +608,7 @@
             </div>
             
             <div style="background: #f0fdfa; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #1e293b; margin-bottom: 16px;">
-              <strong>Patient:</strong> Santhosh Kumar &nbsp;|&nbsp; <strong>Age:</strong> 45 Yrs &nbsp;|&nbsp; <strong>Gender:</strong> Male &nbsp;|&nbsp; <strong>Diagnosis:</strong> Type 2 Diabetes Mellitus
+              <strong>Patient:</strong> ${escapeVaultHtml((typeof getMediSyncUser === 'function' && getMediSyncUser() && getMediSyncUser().name) || 'Patient')} &nbsp;|&nbsp; <strong>Age:</strong> 45 Yrs &nbsp;|&nbsp; <strong>Gender:</strong> Male &nbsp;|&nbsp; <strong>Diagnosis:</strong> Type 2 Diabetes Mellitus
             </div>
 
             <div style="font-size: 24px; font-weight: bold; color: #0f766e; margin-bottom: 10px; font-family: serif;">℞</div>
@@ -488,7 +637,7 @@
             </table>
 
             <div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 14px; border-top: 1px dashed #cbd5e1;">
-              <div style="font-size: 11px; color: #94a3b8;">Digitally authenticated via CareNest Vault • Hash: SHA-256-a94f83b</div>
+              <div style="font-size: 11px; color: #94a3b8;">Digitally authenticated via MediSync Vault • Hash: SHA-256-a94f83b</div>
               <div style="text-align: center;">
                 <div style="font-family: cursive; font-size: 20px; color: #0f766e;">Ramesh Sharma</div>
                 <div style="font-size: 11px; color: #64748b;">Attending Physician Signature</div>
@@ -569,7 +718,7 @@
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; margin-bottom: 16px;">
               <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 6px;">
-                <strong>Patient Name:</strong> Santhosh Kumar<br>
+                <strong>Patient Name:</strong> ${escapeVaultHtml((typeof getMediSyncUser === 'function' && getMediSyncUser() && getMediSyncUser().name) || 'Patient')}<br>
                 <strong>Age / Gender:</strong> 45 Yrs / Male<br>
                 <strong>IP Number:</strong> IP-2026-88192
               </div>
@@ -581,37 +730,99 @@
             </div>
 
             <div style="font-size: 11px; color: #94a3b8; text-align: center; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
-              CareNest Encrypted Medical Archive • End-to-End Cryptographically Sealed Document
+              MediSync Encrypted Medical Archive • End-to-End Cryptographically Sealed Document
             </div>
           </div>
         `;
       }
 
-      document.getElementById('previewModal').style.display = 'flex';
+      showPreviewModal();
+    }
+
+    function showPreviewModal() {
+      const modal = document.getElementById('previewModal');
+      if (!modal) return;
+      modal.classList.add('active', 'show');
+      modal.style.display = 'flex';
+      modal.style.opacity = '1';
+      modal.style.visibility = 'visible';
     }
 
     function closePreviewModal() {
-      document.getElementById('previewModal').style.display = 'none';
+      const modal = document.getElementById('previewModal');
+      if (modal) {
+        modal.classList.remove('active', 'show');
+        modal.style.display = 'none';
+        modal.style.opacity = '0';
+        modal.style.visibility = 'hidden';
+      }
+      activePreviewDocId = null;
+    }
+
+    function downloadCurrentPreviewFile() {
+      const doc = DEMO_DOCS.find(d => String(d.id) === String(activePreviewDocId));
+      if (!doc) return;
+      const resolvedUrl = resolveDocFileUrl(doc);
+      if (resolvedUrl) {
+        const a = document.createElement('a');
+        a.href = resolvedUrl;
+        a.download = doc.name || 'medical_document';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
+      const bodyEl = document.getElementById('preview-modal-body');
+      const content = `MediSync Medical Document\nTitle: ${doc.name}\nCategory: ${doc.cat}\nDate: ${doc.date}\nDescription: ${doc.desc}\n\n${bodyEl ? bodyEl.innerText : ''}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (doc.name || 'document').replace(/\.[^.]+$/, '') + '.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file || typeof FileReader === 'undefined') return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
     }
 
     function handleFileSelect(e) {
       const files = e.target.files;
-      if (files && files[0]) {
-        uploadFileObj(files[0]);
+      if (files && files.length > 0) {
+        Array.from(files).forEach(f => uploadFileObj(f));
       }
+      e.target.value = '';
     }
 
     function handleDrop(e) {
       e.preventDefault();
       const files = e.dataTransfer.files;
-      if (files && files[0]) {
-        uploadFileObj(files[0]);
+      if (files && files.length > 0) {
+        Array.from(files).forEach(f => uploadFileObj(f));
       }
     }
 
     async function uploadFileObj(file) {
-      alert(`Uploading "${file.name}" to your encrypted CareNest vault...`);
-      
+      const nameLow = String(file.name || '').toLowerCase();
+      const isPdf = nameLow.endsWith('.pdf') || (file.type && file.type.includes('pdf'));
+      const isImg = /\.(png|jpe?g|gif|webp|bmp)$/i.test(nameLow) || (file.type && file.type.startsWith('image/'));
+      const fileType = isPdf ? 'pdf' : (isImg ? 'img' : 'doc');
+      const artKey = isPdf ? 'lab' : (isImg ? 'prescription' : 'discharge');
+
+      const blobUrl = (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function')
+        ? URL.createObjectURL(file)
+        : '';
+      const dataUrl = (file.size <= 1.5 * 1024 * 1024) ? await readFileAsDataUrl(file) : null;
+
       // Try uploading to backend API
       try {
         const formData = new FormData();
@@ -627,30 +838,38 @@
 
         if (response.ok) {
           const result = await response.json();
-          DEMO_DOCS.unshift(result.document);
+          const uploadedDoc = result.document;
+          if (blobUrl) SESSION_FILE_URLS[uploadedDoc.id] = blobUrl;
+          DEMO_DOCS.unshift(uploadedDoc);
           saveVaultDocs(DEMO_DOCS);
           currentDocs = [...DEMO_DOCS];
           renderDocs(currentDocs);
+          openPreview(uploadedDoc.id);
           return;
         }
       } catch (err) {
         console.log('Backend offline or static mode, saving locally to browser vault:', err);
       }
 
-      // Local fallback
+      // Local fallback with real file content preserved
+      const localId = Date.now() + Math.floor(Math.random() * 1000);
+      if (blobUrl) SESSION_FILE_URLS[localId] = blobUrl;
       DEMO_DOCS.unshift({
-        id: Date.now(),
+        id: localId,
         name: file.name,
         cat: 'General Medical',
         date: new Date().toISOString().split('T')[0],
-        size: Math.round(file.size / 1024) + ' KB',
-        type: file.name.endsWith('.pdf') ? 'pdf' : 'img',
-        artKey: file.name.endsWith('.pdf') ? 'lab' : 'prescription',
-        desc: 'User uploaded medical documentation.'
+        size: Math.max(1, Math.round(file.size / 1024)) + ' KB',
+        type: fileType,
+        artKey: artKey,
+        desc: 'User uploaded medical documentation.',
+        dataUrl: dataUrl || '',
+        isLocalOnly: true
       });
       saveVaultDocs(DEMO_DOCS);
       currentDocs = [...DEMO_DOCS];
       renderDocs(currentDocs);
+      openPreview(localId);
     }
 
     function exportDocumentCSV() {
@@ -662,7 +881,7 @@
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = "carenest_documents_export.csv";
+      a.download = "medisync_documents_export.csv";
       a.click();
     }
 
@@ -673,11 +892,13 @@
         fetch(getCareNestApiUrl('/api/documents'))
           .then(res => res.json())
           .then(data => {
-            if (Array.isArray(data) && data.length > 0) {
-              const curHash = JSON.stringify(DEMO_DOCS.map(d => d.id));
-              const newHash = JSON.stringify(data.map(d => d.id));
+            if (Array.isArray(data)) {
+              const localOnly = DEMO_DOCS.filter(d => d && d.isLocalOnly);
+              const merged = [...localOnly, ...data];
+              const curHash = JSON.stringify(DEMO_DOCS.map(d => d.id + '|' + (d.fileUrl || '')));
+              const newHash = JSON.stringify(merged.map(d => d.id + '|' + (d.fileUrl || '')));
               if (curHash !== newHash) {
-                DEMO_DOCS = data;
+                DEMO_DOCS = merged;
                 saveVaultDocs(DEMO_DOCS);
                 currentDocs = [...DEMO_DOCS];
                 renderDocs(currentDocs);

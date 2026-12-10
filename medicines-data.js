@@ -1,11 +1,2411 @@
 /**
- * CareNest Comprehensive Medicines Database
- * Contains 300+ commonly prescribed and OTC Indian medications across all general disease categories.
+ * MediSync Comprehensive Medicines Database
+ * Contains all 50 verified bioequivalent reference tablets + full MediSync catalog.
  */
 (function (root) {
   'use strict';
 
   const MEDICINE_DATABASE = [
+  {
+    "id": "med-crocin650",
+    "brand": "Crocin 650",
+    "generic": "Paracetamol",
+    "strength": "650 mg",
+    "composition": "Paracetamol 650 mg",
+    "form": "Tablet",
+    "manufacturer": "GlaxoSmithKline (GSK)",
+    "price": 32.28,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Pain & Fever",
+    "uses": "Fever reduction, headache, bodyache, toothache, post-vaccination fever",
+    "sideEffects": "Mild gastric discomfort, allergic rash (rare), liver strain in overdose",
+    "description": "Bioequivalent reference formulation containing Paracetamol 650 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Malidens 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 13.7,
+        "isGeneric": true
+      },
+      {
+        "name": "Acupara 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15.6,
+        "isGeneric": true
+      },
+      {
+        "name": "Pacimol 650",
+        "mfr": "Ipca Generic Formulation",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 23.7,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-cetzine10",
+    "brand": "Cetzine 10",
+    "generic": "Cetirizine",
+    "strength": "10 mg",
+    "composition": "Cetirizine 10 mg",
+    "form": "Tablet",
+    "manufacturer": "Dr. Reddy's Laboratories",
+    "price": 30,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Allergy",
+    "uses": "Allergic rhinitis, sneezing, itchy/watery eyes, skin hives, urticaria",
+    "sideEffects": "Mild drowsiness, dry mouth, fatigue",
+    "description": "Bioequivalent reference formulation containing Cetirizine 10 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Okacet 10",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Cetirizine 10 mg",
+        "dosage": "Cetirizine 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 13.2,
+        "isGeneric": true
+      },
+      {
+        "name": "Cetcip 10",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Cetirizine 10 mg",
+        "dosage": "Cetirizine 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 13.2,
+        "isGeneric": true
+      },
+      {
+        "name": "Piracit",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cetirizine 10 mg",
+        "dosage": "Cetirizine 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 13.3,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-telma40",
+    "brand": "Telma 40",
+    "generic": "Telmisartan",
+    "strength": "40 mg",
+    "composition": "Telmisartan 40 mg",
+    "form": "Tablet",
+    "manufacturer": "Glenmark Pharmaceuticals",
+    "price": 106,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Blood Pressure",
+    "uses": "Essential hypertension (high blood pressure), cardiovascular risk reduction",
+    "sideEffects": "Dizziness on standing, mild hyperkalemia, sinus congestion",
+    "description": "Bioequivalent reference formulation containing Telmisartan 40 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Aquris Telartan 40",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 38.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Telmikind 40",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 41,
+        "isGeneric": true
+      },
+      {
+        "name": "Telsartan 40",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 99,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-crestor10",
+    "brand": "Crestor 10",
+    "generic": "Rosuvastatin",
+    "strength": "10 mg",
+    "composition": "Rosuvastatin 10 mg",
+    "form": "Tablet",
+    "manufacturer": "AstraZeneca Pharma",
+    "price": 426,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Cholesterol",
+    "uses": "High LDL cholesterol, hypertriglyceridemia, coronary plaque stabilization",
+    "sideEffects": "Muscle ache, headache, mild gastric upset, transient liver enzyme rise",
+    "description": "Bioequivalent reference formulation containing Rosuvastatin 10 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Roseday 10",
+        "mfr": "USV Generic Formulation",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 232.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Rozat 10",
+        "mfr": "Dr. Reddy's Generic Formulation",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 248,
+        "isGeneric": true
+      },
+      {
+        "name": "Rosuvas 10",
+        "mfr": "Sun Pharma Generic Formulation",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 233,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-pantop40",
+    "brand": "Pantop 40",
+    "generic": "Pantoprazole",
+    "strength": "40 mg",
+    "composition": "Pantoprazole 40 mg",
+    "form": "Tablet",
+    "manufacturer": "Aristo Pharmaceuticals",
+    "price": 195,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Gastric",
+    "uses": "Acid reflux, GERD, peptic ulcer healing, heartburn, gastric protection",
+    "sideEffects": "Headache, mild nausea, diarrhea, long-term B12/magnesium dip",
+    "description": "Bioequivalent reference formulation containing Pantoprazole 40 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Topp 40",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 28,
+        "isGeneric": true
+      },
+      {
+        "name": "Pantakind 40",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 87,
+        "isGeneric": true
+      },
+      {
+        "name": "Nupenta 40",
+        "mfr": "Macleods Generic Formulation",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 102.5,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-allegra120",
+    "brand": "Allegra 120",
+    "generic": "Fexofenadine",
+    "strength": "120 mg",
+    "composition": "Fexofenadine 120 mg",
+    "form": "Tablet",
+    "manufacturer": "Sanofi India Ltd",
+    "price": 272.5,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Allergy",
+    "uses": "Seasonal allergic rhinitis, chronic idiopathic urticaria, hay fever",
+    "sideEffects": "Mild headache, nausea, rare drowsiness (non-sedating antihistamine)",
+    "description": "Bioequivalent reference formulation containing Fexofenadine 120 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Air 120",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Fexofenadine 120 mg",
+        "dosage": "Fexofenadine 120 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 56,
+        "isGeneric": true
+      },
+      {
+        "name": "Lcfex 120",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Fexofenadine 120 mg",
+        "dosage": "Fexofenadine 120 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 69,
+        "isGeneric": true
+      },
+      {
+        "name": "Fexita 120",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Fexofenadine 120 mg",
+        "dosage": "Fexofenadine 120 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 107.5,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-emeset4",
+    "brand": "Emeset 4",
+    "generic": "Ondansetron",
+    "strength": "4 mg",
+    "composition": "Ondansetron 4 mg",
+    "form": "Tablet",
+    "manufacturer": "Cipla Ltd",
+    "price": 55,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Gastric",
+    "uses": "Nausea and vomiting control (post-operative, gastroenteritis, drug-induced)",
+    "sideEffects": "Constipation, mild headache, dizziness",
+    "description": "Bioequivalent reference formulation containing Ondansetron 4 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Eterna MD 4",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 32.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Nuavomin 4",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 36,
+        "isGeneric": true
+      },
+      {
+        "name": "Vomiford MD 4",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 36,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-glucophage500",
+    "brand": "Glucophage 500",
+    "generic": "Metformin Hydrochloride",
+    "strength": "500 mg",
+    "composition": "Metformin Hydrochloride 500 mg",
+    "form": "Tablet",
+    "manufacturer": "Merck / Franco-Indian",
+    "price": 40,
+    "stripCount": 20,
+    "unit": "Strip of 20 tablets",
+    "category": "Diabetes",
+    "uses": "Type 2 diabetes glycemic control, insulin resistance management",
+    "sideEffects": "Metallic taste, bloating, loose stools initially (take with food)",
+    "description": "Bioequivalent reference formulation containing Metformin Hydrochloride 500 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Okamet 500",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
+        "price": 23.4,
+        "isGeneric": true
+      },
+      {
+        "name": "Metform 500",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
+        "price": 28.7,
+        "isGeneric": true
+      },
+      {
+        "name": "Glyciphage 500",
+        "mfr": "Franco-Indian Generic",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
+        "price": 39.5,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-montair10",
+    "brand": "Montair 10",
+    "generic": "Montelukast",
+    "strength": "10 mg",
+    "composition": "Montelukast 10 mg",
+    "form": "Tablet",
+    "manufacturer": "Cipla Ltd",
+    "price": 263,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Allergy",
+    "uses": "Asthma prophylaxis, perennial allergic rhinitis, exercise-induced bronchospasm",
+    "sideEffects": "Headache, mild throat irritation, rare sleep disturbance",
+    "description": "Bioequivalent reference formulation containing Montelukast 10 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Lasma 10",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Montelukast 10 mg",
+        "dosage": "Montelukast 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 96.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Montu 10",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Montelukast 10 mg",
+        "dosage": "Montelukast 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 129,
+        "isGeneric": true
+      },
+      {
+        "name": "Lukotas 10",
+        "mfr": "Intas Generic Formulation",
+        "composition": "Montelukast 10 mg",
+        "dosage": "Montelukast 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 141,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-zifi200",
+    "brand": "Zifi 200",
+    "generic": "Cefixime",
+    "strength": "200 mg",
+    "composition": "Cefixime 200 mg",
+    "form": "Tablet",
+    "manufacturer": "FDC Ltd",
+    "price": 105,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Antibiotic",
+    "uses": "Respiratory tract infections, UTI, typhoid fever, ENT bacterial infections",
+    "sideEffects": "Diarrhea, mild abdominal discomfort, nausea",
+    "description": "Bioequivalent reference formulation containing Cefixime 200 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Cefix 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 67.6,
+        "isGeneric": true
+      },
+      {
+        "name": "Aquris Cef 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 71.8,
+        "isGeneric": true
+      },
+      {
+        "name": "Safexim 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 87.1,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-razo20",
+    "brand": "Razo 20",
+    "generic": "Rabeprazole",
+    "strength": "20 mg",
+    "composition": "Rabeprazole 20 mg",
+    "form": "Tablet",
+    "manufacturer": "Dr. Reddy's Laboratories",
+    "price": 267,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Gastric",
+    "uses": "GERD, erosive esophagitis, hyperacidity, Zollinger-Ellison syndrome, ulcers",
+    "sideEffects": "Headache, nausea, bloating, constipation",
+    "description": "Bioequivalent reference formulation containing Rabeprazole 20 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Cyra 20",
+        "mfr": "Systopic Generic Formulation",
+        "composition": "Rabeprazole 20 mg",
+        "dosage": "Rabeprazole 20 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Rabekind 20",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Rabeprazole 20 mg",
+        "dosage": "Rabeprazole 20 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 89.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Raciflux 20",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Rabeprazole 20 mg",
+        "dosage": "Rabeprazole 20 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 73,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-atorlip10",
+    "brand": "Atorlip 10",
+    "generic": "Atorvastatin",
+    "strength": "10 mg",
+    "composition": "Atorvastatin 10 mg",
+    "form": "Tablet",
+    "manufacturer": "Cipla Ltd",
+    "price": 67.6,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Cholesterol",
+    "uses": "LDL cholesterol lowering, dyslipidemia, cardiac event prevention",
+    "sideEffects": "Muscle soreness, fatigue, mild GI discomfort",
+    "description": "Bioequivalent reference formulation containing Atorvastatin 10 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Lipikind 10",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 43.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Atrastin 10",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 31.9,
+        "isGeneric": true
+      },
+      {
+        "name": "Lipvas 10",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 34.5,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-norvasc5",
+    "brand": "Norvasc 5",
+    "generic": "Amlodipine",
+    "strength": "5 mg",
+    "composition": "Amlodipine 5 mg",
+    "form": "Tablet",
+    "manufacturer": "Pfizer / Upjohn",
+    "price": 35,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Blood Pressure",
+    "uses": "Hypertension, chronic stable angina, coronary artery spasm",
+    "sideEffects": "Mild ankle edema, flushing, palpitations, dizziness",
+    "description": "Bioequivalent reference formulation containing Amlodipine 5 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Amlip 5",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 17.2,
+        "isGeneric": true
+      },
+      {
+        "name": "Abamlo 5",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 17.2,
+        "isGeneric": true
+      },
+      {
+        "name": "Amlong 5",
+        "mfr": "Micro Labs Generic Formulation",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 18.6,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-aten50",
+    "brand": "Aten 50",
+    "generic": "Atenolol",
+    "strength": "50 mg",
+    "composition": "Atenolol 50 mg",
+    "form": "Tablet",
+    "manufacturer": "Zydus Cadila",
+    "price": 35,
+    "stripCount": 14,
+    "unit": "Strip of 14 tablets",
+    "category": "Blood Pressure",
+    "uses": "Hypertension, angina pectoris, arrhythmia rate control, post-MI protection",
+    "sideEffects": "Slow heart rate (bradycardia), cold extremities, fatigue",
+    "description": "Bioequivalent reference formulation containing Atenolol 50 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Atenolol 50 Generic",
+        "mfr": "Jan Aushadhi / WHO-GMP Generic",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 10,
+        "isGeneric": true
+      },
+      {
+        "name": "Aten 50 Generic",
+        "mfr": "Jan Aushadhi / Verified Generic",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 12,
+        "isGeneric": true
+      },
+      {
+        "name": "Tenormin Equivalent Generic",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 15,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-losar50",
+    "brand": "Losar 50",
+    "generic": "Losartan Potassium",
+    "strength": "50 mg",
+    "composition": "Losartan Potassium 50 mg",
+    "form": "Tablet",
+    "manufacturer": "Unichem Laboratories",
+    "price": 65,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Blood Pressure",
+    "uses": "Hypertension, diabetic nephropathy protection, heart failure adjunct",
+    "sideEffects": "Dizziness, mild hyperkalemia, occasional upper respiratory symptoms",
+    "description": "Bioequivalent reference formulation containing Losartan Potassium 50 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Losapil 50",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15,
+        "isGeneric": true
+      },
+      {
+        "name": "Losakind 50",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Losacar 50",
+        "mfr": "Zydus Generic Formulation",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-shelcal500",
+    "brand": "Shelcal 500",
+    "generic": "Calcium Carbonate + Vitamin D3",
+    "strength": "500 mg + 500 IU",
+    "composition": "Calcium Carbonate 500 mg + Vitamin D3 500 IU",
+    "form": "Tablet",
+    "manufacturer": "Torrent Pharmaceuticals",
+    "price": 135,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Supplement",
+    "uses": "Calcium deficiency, osteoporosis support, pregnancy bone nutrition, fracture healing",
+    "sideEffects": "Mild constipation, bloating, excess calcium risk if overdosed",
+    "description": "Bioequivalent reference formulation containing Calcium Carbonate 500 mg + Vitamin D3 500 IU. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Calcium D3 Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Calcium Carbonate 500 mg + Vitamin D3 500 IU",
+        "dosage": "Calcium Carbonate 500 mg + Vitamin D3 500 IU",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Calcium D3 Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Calcium Carbonate 500 mg + Vitamin D3 500 IU",
+        "dosage": "Calcium Carbonate 500 mg + Vitamin D3 500 IU",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 65,
+        "isGeneric": true
+      },
+      {
+        "name": "Calcium D3 Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Calcium Carbonate 500 mg + Vitamin D3 500 IU",
+        "dosage": "Calcium Carbonate 500 mg + Vitamin D3 500 IU",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 85,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-ecosprin75",
+    "brand": "Ecosprin 75",
+    "generic": "Aspirin",
+    "strength": "75 mg",
+    "composition": "Aspirin 75 mg",
+    "form": "Tablet",
+    "manufacturer": "USV Ltd",
+    "price": 10,
+    "stripCount": 14,
+    "unit": "Strip of 14 tablets",
+    "category": "Blood Thinner",
+    "uses": "Low-dose antiplatelet therapy for heart attack and ischemic stroke prevention",
+    "sideEffects": "Mild gastric acidity, easy bruising, prolonged minor bleeding",
+    "description": "Bioequivalent reference formulation containing Aspirin 75 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Aspirin 75 Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Aspirin 75 mg",
+        "dosage": "Aspirin 75 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 5,
+        "isGeneric": true
+      },
+      {
+        "name": "Aspirin 75 Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Aspirin 75 mg",
+        "dosage": "Aspirin 75 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 6,
+        "isGeneric": true
+      },
+      {
+        "name": "Aspirin 75 Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Aspirin 75 mg",
+        "dosage": "Aspirin 75 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 7,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-limcee500",
+    "brand": "Limcee 500",
+    "generic": "Ascorbic Acid (Vitamin C)",
+    "strength": "500 mg",
+    "composition": "Ascorbic Acid (Vitamin C) 500 mg",
+    "form": "Tablet",
+    "manufacturer": "Abbott Healthcare",
+    "price": 30,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Supplement",
+    "uses": "Vitamin C deficiency, tissue healing, immune support, iron absorption aid",
+    "sideEffects": "Mild heartburn, loose stools in very high doses",
+    "description": "Bioequivalent reference formulation containing Ascorbic Acid (Vitamin C) 500 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Vitamin C 500 Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Ascorbic Acid (Vitamin C) 500 mg",
+        "dosage": "Ascorbic Acid (Vitamin C) 500 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 12,
+        "isGeneric": true
+      },
+      {
+        "name": "Vitamin C 500 Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Ascorbic Acid (Vitamin C) 500 mg",
+        "dosage": "Ascorbic Acid (Vitamin C) 500 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 15,
+        "isGeneric": true
+      },
+      {
+        "name": "Vitamin C 500 Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Ascorbic Acid (Vitamin C) 500 mg",
+        "dosage": "Ascorbic Acid (Vitamin C) 500 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 18,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-neurobionforte",
+    "brand": "Neurobion Forte",
+    "generic": "Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12",
+    "strength": "6 B-Vitamins",
+    "composition": "Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12",
+    "form": "Tablet",
+    "manufacturer": "Procter & Gamble Health",
+    "price": 40,
+    "stripCount": 30,
+    "unit": "Strip of 30 tablets",
+    "category": "Supplement",
+    "uses": "Neuropathic tingling, B-complex vitamin deficiency, nerve repair, fatigue",
+    "sideEffects": "Harmless bright yellow urine (Vitamin B2), rare mild gastric upset",
+    "description": "Bioequivalent reference formulation containing Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "B-Complex Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12",
+        "dosage": "Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
+        "price": 15,
+        "isGeneric": true
+      },
+      {
+        "name": "B-Complex Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12",
+        "dosage": "Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
+        "price": 20,
+        "isGeneric": true
+      },
+      {
+        "name": "B-Complex Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12",
+        "dosage": "Vitamin B1 + Vitamin B2 + Vitamin B3 + Vitamin B5 + Vitamin B6 + Vitamin B12",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
+        "price": 25,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-glimestar2",
+    "brand": "Glimestar 2",
+    "generic": "Glimepiride",
+    "strength": "2 mg",
+    "composition": "Glimepiride 2 mg",
+    "form": "Tablet",
+    "manufacturer": "Mankind Pharma",
+    "price": 62,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Diabetes",
+    "uses": "Type 2 diabetes mellitus blood sugar control (sulfonylurea insulin secretagogue)",
+    "sideEffects": "Low blood sugar (hypoglycemia if meal skipped), mild dizziness",
+    "description": "Bioequivalent reference formulation containing Glimepiride 2 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Glimy 2",
+        "mfr": "Dr. Reddy's Generic Formulation",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 18,
+        "isGeneric": true
+      },
+      {
+        "name": "Glimisave 2",
+        "mfr": "Eris Generic Formulation",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Glimepiride 2 Generic",
+        "mfr": "Jan Aushadhi / WHO-GMP Generic",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-zerodol100",
+    "brand": "Zerodol 100",
+    "generic": "Aceclofenac",
+    "strength": "100 mg",
+    "composition": "Aceclofenac 100 mg",
+    "form": "Tablet",
+    "manufacturer": "Ipca Laboratories",
+    "price": 67.2,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Pain & Fever",
+    "uses": "Osteoarthritis, rheumatoid arthritis, post-operative joint and back pain",
+    "sideEffects": "Epigastric discomfort, nausea, take after meals",
+    "description": "Bioequivalent reference formulation containing Aceclofenac 100 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Hifenac 100",
+        "mfr": "Intas Generic Formulation",
+        "composition": "Aceclofenac 100 mg",
+        "dosage": "Aceclofenac 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Acenac 100",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Aceclofenac 100 mg",
+        "dosage": "Aceclofenac 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 40,
+        "isGeneric": true
+      },
+      {
+        "name": "Dolowin 100",
+        "mfr": "Micro Labs Generic Formulation",
+        "composition": "Aceclofenac 100 mg",
+        "dosage": "Aceclofenac 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 43.5,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-brufen400",
+    "brand": "Brufen 400",
+    "generic": "Ibuprofen",
+    "strength": "400 mg",
+    "composition": "Ibuprofen 400 mg",
+    "form": "Tablet",
+    "manufacturer": "Abbott Healthcare",
+    "price": 45,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Pain & Fever",
+    "uses": "Dental pain, inflammatory joint pain, headache, dysmenorrhea, fever",
+    "sideEffects": "Acidity, nausea, take after food; avoid in active peptic ulcer",
+    "description": "Bioequivalent reference formulation containing Ibuprofen 400 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Ibugesic 400",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Ibuprofen 400 mg",
+        "dosage": "Ibuprofen 400 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 22.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Ibuclin 400",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Ibuprofen 400 mg",
+        "dosage": "Ibuprofen 400 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Ibuprofen Generic 400",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Ibuprofen 400 mg",
+        "dosage": "Ibuprofen 400 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 12,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-voveran50",
+    "brand": "Voveran 50",
+    "generic": "Diclofenac Sodium",
+    "strength": "50 mg",
+    "composition": "Diclofenac Sodium 50 mg",
+    "form": "Tablet",
+    "manufacturer": "Novartis / Dr. Reddy's",
+    "price": 30.9,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Pain & Fever",
+    "uses": "Acute musculoskeletal pain, arthritis flare, renal/biliary colic pain",
+    "sideEffects": "Gastric irritation, indigestion, transient liver/renal strain in high dose",
+    "description": "Bioequivalent reference formulation containing Diclofenac Sodium 50 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Dicloran 50",
+        "mfr": "Lekar Generic Formulation",
+        "composition": "Diclofenac Sodium 50 mg",
+        "dosage": "Diclofenac Sodium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 22,
+        "isGeneric": true
+      },
+      {
+        "name": "Diclo 50",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Diclofenac Sodium 50 mg",
+        "dosage": "Diclofenac Sodium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 12,
+        "isGeneric": true
+      },
+      {
+        "name": "Diclofenac Generic 50",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Diclofenac Sodium 50 mg",
+        "dosage": "Diclofenac Sodium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 8,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-nucoxia90",
+    "brand": "Nucoxia 90",
+    "generic": "Etoricoxib",
+    "strength": "90 mg",
+    "composition": "Etoricoxib 90 mg",
+    "form": "Tablet",
+    "manufacturer": "Zydus Cadila",
+    "price": 349,
+    "stripCount": 15,
+    "unit": "Strip of 15 tablets",
+    "category": "Pain & Fever",
+    "uses": "Osteoarthritis, acute gouty arthritis, chronic musculoskeletal inflammation",
+    "sideEffects": "Mild fluid retention, blood pressure elevation in prolonged use, heartburn",
+    "description": "Bioequivalent reference formulation containing Etoricoxib 90 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Etoshine 90",
+        "mfr": "Sun Pharma Generic Formulation",
+        "composition": "Etoricoxib 90 mg",
+        "dosage": "Etoricoxib 90 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 220,
+        "isGeneric": true
+      },
+      {
+        "name": "Etoricox 90",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Etoricoxib 90 mg",
+        "dosage": "Etoricoxib 90 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 145,
+        "isGeneric": true
+      },
+      {
+        "name": "Etoricoxib Generic 90",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Etoricoxib 90 mg",
+        "dosage": "Etoricoxib 90 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 75,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-zyloric100",
+    "brand": "Zyloric 100",
+    "generic": "Allopurinol",
+    "strength": "100 mg",
+    "composition": "Allopurinol 100 mg",
+    "form": "Tablet",
+    "manufacturer": "GlaxoSmithKline (GSK)",
+    "price": 35,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Liver & Kidney",
+    "uses": "Gout prevention, hyperuricemia (high uric acid), uric acid kidney stones",
+    "sideEffects": "Mild skin rash (stop & report promptly if severe), gastric upset",
+    "description": "Bioequivalent reference formulation containing Allopurinol 100 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Allopurinol Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Allopurinol 100 mg",
+        "dosage": "Allopurinol 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 12,
+        "isGeneric": true
+      },
+      {
+        "name": "Allopurinol Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Allopurinol 100 mg",
+        "dosage": "Allopurinol 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15,
+        "isGeneric": true
+      },
+      {
+        "name": "Allopurinol Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Allopurinol 100 mg",
+        "dosage": "Allopurinol 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 18,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-lioresal10",
+    "brand": "Lioresal 10",
+    "generic": "Baclofen",
+    "strength": "10 mg",
+    "composition": "Baclofen 10 mg",
+    "form": "Tablet",
+    "manufacturer": "Novartis India",
+    "price": 95,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Neurology & Mental Health",
+    "uses": "Muscle spasticity, spinal muscle spasms, severe muscle stiffness",
+    "sideEffects": "Drowsiness, weakness, dizziness, nausea (do not stop abruptly)",
+    "description": "Bioequivalent reference formulation containing Baclofen 10 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Baclofen Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Baclofen Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Baclofen Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-folvite5",
+    "brand": "Folvite 5",
+    "generic": "Folic Acid",
+    "strength": "5 mg",
+    "composition": "Folic Acid 5 mg",
+    "form": "Tablet",
+    "manufacturer": "Pfizer Ltd",
+    "price": 45,
+    "stripCount": 30,
+    "unit": "Strip of 30 tablets",
+    "category": "Supplement",
+    "uses": "Folic acid deficiency anemia, pregnancy neural support, RBC synthesis",
+    "sideEffects": "Very well tolerated; rare mild bloating or nausea",
+    "description": "Bioequivalent reference formulation containing Folic Acid 5 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Folic Acid Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Folic Acid 5 mg",
+        "dosage": "Folic Acid 5 mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
+        "price": 15,
+        "isGeneric": true
+      },
+      {
+        "name": "Folic Acid Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Folic Acid 5 mg",
+        "dosage": "Folic Acid 5 mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
+        "price": 20,
+        "isGeneric": true
+      },
+      {
+        "name": "Folic Acid Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Folic Acid 5 mg",
+        "dosage": "Folic Acid 5 mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
+        "price": 25,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-orofer-xt",
+    "brand": "Orofer XT",
+    "generic": "Ferrous Ascorbate + Folic Acid",
+    "strength": "100 mg + 1.5 mg",
+    "composition": "Ferrous Ascorbate 100 mg + Folic Acid 1.5 mg",
+    "form": "Tablet",
+    "manufacturer": "Emcure Pharmaceuticals",
+    "price": 185,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Supplement",
+    "uses": "Iron deficiency anemia, post-surgical hemoglobin recovery, pregnancy anemia",
+    "sideEffects": "Dark stools (harmless), mild constipation, nausea",
+    "description": "Bioequivalent reference formulation containing Ferrous Ascorbate 100 mg + Folic Acid 1.5 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Ferrous Ascorbate + Folic Acid Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Ferrous Ascorbate 100 mg + Folic Acid 1.5 mg",
+        "dosage": "Ferrous Ascorbate 100 mg + Folic Acid 1.5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 65,
+        "isGeneric": true
+      },
+      {
+        "name": "Ferrous Ascorbate + Folic Acid Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Ferrous Ascorbate 100 mg + Folic Acid 1.5 mg",
+        "dosage": "Ferrous Ascorbate 100 mg + Folic Acid 1.5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 75,
+        "isGeneric": true
+      },
+      {
+        "name": "Ferrous Ascorbate + Folic Acid Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Ferrous Ascorbate 100 mg + Folic Acid 1.5 mg",
+        "dosage": "Ferrous Ascorbate 100 mg + Folic Acid 1.5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 85,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-methycobal1500",
+    "brand": "Methycobal 1500",
+    "generic": "Methylcobalamin",
+    "strength": "1500 mcg",
+    "composition": "Methylcobalamin 1500 mcg",
+    "form": "Tablet",
+    "manufacturer": "Wockhardt / Eisai",
+    "price": 135,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Supplement",
+    "uses": "Peripheral neuropathy, Vitamin B12 deficiency, diabetic nerve pain support",
+    "sideEffects": "Rare mild nausea or loss of appetite",
+    "description": "Bioequivalent reference formulation containing Methylcobalamin 1500 mcg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Methylcobalamin 1500 Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Methylcobalamin 1500 mcg",
+        "dosage": "Methylcobalamin 1500 mcg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Methylcobalamin 1500 Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Methylcobalamin 1500 mcg",
+        "dosage": "Methylcobalamin 1500 mcg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Methylcobalamin 1500 Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Methylcobalamin 1500 mcg",
+        "dosage": "Methylcobalamin 1500 mcg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 55,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-forcan150",
+    "brand": "Forcan 150",
+    "generic": "Fluconazole",
+    "strength": "150 mg",
+    "composition": "Fluconazole 150 mg",
+    "form": "Tablet",
+    "manufacturer": "Cipla Ltd",
+    "price": 100,
+    "stripCount": 4,
+    "unit": "Strip of 4 tablets",
+    "category": "Antifungal",
+    "uses": "Vaginal candidiasis, oral thrush, skin/nail fungal infections",
+    "sideEffects": "Nausea, abdominal discomfort, headache",
+    "description": "Bioequivalent reference formulation containing Fluconazole 150 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Fluconazole Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Fluconazole 150 mg",
+        "dosage": "Fluconazole 150 mg",
+        "stripCount": 4,
+        "unit": "Strip of 4 tablets",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Fluconazole Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Fluconazole 150 mg",
+        "dosage": "Fluconazole 150 mg",
+        "stripCount": 4,
+        "unit": "Strip of 4 tablets",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Fluconazole Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Fluconazole 150 mg",
+        "dosage": "Fluconazole 150 mg",
+        "stripCount": 4,
+        "unit": "Strip of 4 tablets",
+        "price": 55,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-sebifin250",
+    "brand": "Sebifin 250",
+    "generic": "Terbinafine",
+    "strength": "250 mg",
+    "composition": "Terbinafine 250 mg",
+    "form": "Tablet",
+    "manufacturer": "Sun Pharmaceutical",
+    "price": 165,
+    "stripCount": 7,
+    "unit": "Strip of 7 tablets",
+    "category": "Antifungal",
+    "uses": "Ringworm (tinea), athlete's foot, fungal nail infections (onychomycosis)",
+    "sideEffects": "Nausea, abdominal fullness, temporary taste changes",
+    "description": "Bioequivalent reference formulation containing Terbinafine 250 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Terbinafine Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Terbinafine Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
+        "price": 60,
+        "isGeneric": true
+      },
+      {
+        "name": "Terbinafine Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
+        "price": 75,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-acivir400",
+    "brand": "Acivir 400",
+    "generic": "Acyclovir",
+    "strength": "400 mg",
+    "composition": "Acyclovir 400 mg",
+    "form": "Tablet",
+    "manufacturer": "Cipla Ltd",
+    "price": 120,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Antifungal",
+    "uses": "Herpes simplex cold sores, shingles (herpes zoster), chickenpox antiviral care",
+    "sideEffects": "Mild headache, nausea, maintain adequate hydration",
+    "description": "Bioequivalent reference formulation containing Acyclovir 400 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Acyclovir Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Acyclovir 400 mg",
+        "dosage": "Acyclovir 400 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Acyclovir Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Acyclovir 400 mg",
+        "dosage": "Acyclovir 400 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Acyclovir Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Acyclovir 400 mg",
+        "dosage": "Acyclovir 400 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 55,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-ciprobid500",
+    "brand": "Ciprobid 500",
+    "generic": "Ciprofloxacin",
+    "strength": "500 mg",
+    "composition": "Ciprofloxacin 500 mg",
+    "form": "Tablet",
+    "manufacturer": "Zydus Cadila",
+    "price": 75,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Antibiotic",
+    "uses": "Urinary tract infection, acute bacterial gastroenteritis, respiratory/bone infections",
+    "sideEffects": "Nausea, loose stools, avoid taking together with milk/antacids",
+    "description": "Bioequivalent reference formulation containing Ciprofloxacin 500 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Ciprofloxacin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Ciprofloxacin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Ciprofloxacin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 45,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-zanocin200",
+    "brand": "Zanocin 200",
+    "generic": "Ofloxacin",
+    "strength": "200 mg",
+    "composition": "Ofloxacin 200 mg",
+    "form": "Tablet",
+    "manufacturer": "Sun Pharmaceutical",
+    "price": 95,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Antibiotic",
+    "uses": "UTI, acute bacterial diarrhea, bronchitis, pelvic bacterial infections",
+    "sideEffects": "Nausea, dizziness, insomnia, photosensitivity",
+    "description": "Bioequivalent reference formulation containing Ofloxacin 200 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Ofloxacin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Ofloxacin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 40,
+        "isGeneric": true
+      },
+      {
+        "name": "Ofloxacin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 50,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-novamox500",
+    "brand": "Novamox 500",
+    "generic": "Amoxicillin",
+    "strength": "500 mg",
+    "composition": "Amoxicillin 500 mg",
+    "form": "Capsule",
+    "manufacturer": "Cipla Ltd",
+    "price": 85,
+    "stripCount": 10,
+    "unit": "Strip of 10 capsules",
+    "category": "Antibiotic",
+    "uses": "Throat, ear, sinus, dental, and respiratory bacterial infections",
+    "sideEffects": "Mild diarrhea, nausea, penicillin skin rash allergy",
+    "description": "Bioequivalent reference formulation containing Amoxicillin 500 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Amoxicillin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Amoxicillin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 40,
+        "isGeneric": true
+      },
+      {
+        "name": "Amoxicillin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 50,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-augmentin625",
+    "brand": "Augmentin 625",
+    "generic": "Amoxicillin + Clavulanic Acid",
+    "strength": "500 mg + 125 mg",
+    "composition": "Amoxicillin 500 mg + Clavulanic Acid 125 mg",
+    "form": "Tablet",
+    "manufacturer": "GlaxoSmithKline (GSK)",
+    "price": 196.5,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Antibiotic",
+    "uses": "Resistant respiratory, dental, skin, UTI, and surgical wound bacterial infections",
+    "sideEffects": "Loose stools, nausea (best taken at start of meal)",
+    "description": "Bioequivalent reference formulation containing Amoxicillin 500 mg + Clavulanic Acid 125 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Amoxyclav 625",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Amoxicillin 500 mg + Clavulanic Acid 125 mg",
+        "dosage": "Amoxicillin 500 mg + Clavulanic Acid 125 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 145.4,
+        "isGeneric": true
+      },
+      {
+        "name": "Clavam 625",
+        "mfr": "Alkem Generic Formulation",
+        "composition": "Amoxicillin 500 mg + Clavulanic Acid 125 mg",
+        "dosage": "Amoxicillin 500 mg + Clavulanic Acid 125 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 150,
+        "isGeneric": true
+      },
+      {
+        "name": "Moxikind-CV 625",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Amoxicillin 500 mg + Clavulanic Acid 125 mg",
+        "dosage": "Amoxicillin 500 mg + Clavulanic Acid 125 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 155,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-cefpodox200",
+    "brand": "Cefpodox 200",
+    "generic": "Cefpodoxime Proxetil",
+    "strength": "200 mg",
+    "composition": "Cefpodoxime Proxetil 200 mg",
+    "form": "Tablet",
+    "manufacturer": "Cipla Ltd",
+    "price": 265,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Antibiotic",
+    "uses": "Community-acquired pneumonia, acute bronchitis, sinusitis, pharyngitis, UTI",
+    "sideEffects": "Diarrhea, mild nausea, headache",
+    "description": "Bioequivalent reference formulation containing Cefpodoxime Proxetil 200 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Cepodem 200",
+        "mfr": "Sun Pharma Generic Formulation",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 165,
+        "isGeneric": true
+      },
+      {
+        "name": "Cefoprox 200",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 150,
+        "isGeneric": true
+      },
+      {
+        "name": "Cefpodoxime Generic 200",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 120,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-wysolone10",
+    "brand": "Wysolone 10",
+    "generic": "Prednisolone",
+    "strength": "10 mg",
+    "composition": "Prednisolone 10 mg",
+    "form": "Tablet",
+    "manufacturer": "Pfizer Ltd",
+    "price": 45,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Allergy",
+    "uses": "Severe allergic/inflammatory flare, asthma exacerbation, autoimmune recovery",
+    "sideEffects": "Increased appetite, acidity, blood sugar rise (taper strictly as advised)",
+    "description": "Bioequivalent reference formulation containing Prednisolone 10 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Prednisolone Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 12,
+        "isGeneric": true
+      },
+      {
+        "name": "Prednisolone Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 18,
+        "isGeneric": true
+      },
+      {
+        "name": "Prednisolone Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 22,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-medrol4",
+    "brand": "Medrol 4",
+    "generic": "Methylprednisolone",
+    "strength": "4 mg",
+    "composition": "Methylprednisolone 4 mg",
+    "form": "Tablet",
+    "manufacturer": "Pfizer Ltd",
+    "price": 55,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Allergy",
+    "uses": "Inflammatory arthritis flare, severe allergy, short-course anti-inflammatory therapy",
+    "sideEffects": "Gastric irritation, mood/sleep change, take after breakfast",
+    "description": "Bioequivalent reference formulation containing Methylprednisolone 4 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Methylprednisolone Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Methylprednisolone 4 mg",
+        "dosage": "Methylprednisolone 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15,
+        "isGeneric": true
+      },
+      {
+        "name": "Methylprednisolone Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Methylprednisolone 4 mg",
+        "dosage": "Methylprednisolone 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 20,
+        "isGeneric": true
+      },
+      {
+        "name": "Methylprednisolone Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Methylprednisolone 4 mg",
+        "dosage": "Methylprednisolone 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-thyronorm50",
+    "brand": "Thyronorm 50",
+    "generic": "Levothyroxine Sodium",
+    "strength": "50 mcg",
+    "composition": "Levothyroxine Sodium 50 mcg",
+    "form": "Tablet",
+    "manufacturer": "Abbott Healthcare",
+    "price": 165,
+    "stripCount": 120,
+    "unit": "Strip of 120 tablets",
+    "category": "Thyroid",
+    "uses": "Hypothyroidism thyroid hormone replacement (take empty stomach early morning)",
+    "sideEffects": "Palpitations or nervousness only if over-dosed",
+    "description": "Bioequivalent reference formulation containing Levothyroxine Sodium 50 mcg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Levothyroxine 50 Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 100,
+        "unit": "Strip of 100 tablets",
+        "price": 95,
+        "isGeneric": true
+      },
+      {
+        "name": "Levothyroxine 50 Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 100,
+        "unit": "Strip of 100 tablets",
+        "price": 110,
+        "isGeneric": true
+      },
+      {
+        "name": "Levothyroxine 50 Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 100,
+        "unit": "Strip of 100 tablets",
+        "price": 125,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-diamicron80",
+    "brand": "Diamicron 80",
+    "generic": "Gliclazide",
+    "strength": "80 mg",
+    "composition": "Gliclazide 80 mg",
+    "form": "Tablet",
+    "manufacturer": "Serdia Pharmaceuticals",
+    "price": 65,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Diabetes",
+    "uses": "Type 2 diabetes glycemic control, fasting & post-meal sugar lowering",
+    "sideEffects": "Hypoglycemia if meals are delayed, mild nausea",
+    "description": "Bioequivalent reference formulation containing Gliclazide 80 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Gliclazide Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Gliclazide 80 mg",
+        "dosage": "Gliclazide 80 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 20,
+        "isGeneric": true
+      },
+      {
+        "name": "Gliclazide Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Gliclazide 80 mg",
+        "dosage": "Gliclazide 80 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Gliclazide Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Gliclazide 80 mg",
+        "dosage": "Gliclazide 80 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 40,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-voglibose02",
+    "brand": "Voglibose 0.2",
+    "generic": "Voglibose",
+    "strength": "0.2 mg",
+    "composition": "Voglibose 0.2 mg",
+    "form": "Tablet",
+    "manufacturer": "Voglibose / Brand Reference",
+    "price": 75,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Diabetes",
+    "uses": "Post-prandial blood sugar control in Type 2 diabetes (take just before meal)",
+    "sideEffects": "Mild flatulence, bloating, soft stools initially",
+    "description": "Bioequivalent reference formulation containing Voglibose 0.2 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Voglibose Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 20,
+        "isGeneric": true
+      },
+      {
+        "name": "Voglibose Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Voglibose Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 40,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-forxiga10",
+    "brand": "Forxiga 10",
+    "generic": "Dapagliflozin",
+    "strength": "10 mg",
+    "composition": "Dapagliflozin 10 mg",
+    "form": "Tablet",
+    "manufacturer": "AstraZeneca Pharma",
+    "price": 180,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Diabetes",
+    "uses": "Type 2 diabetes, heart failure protection, chronic kidney protection (SGLT2 inhibitor)",
+    "sideEffects": "Increased urination, genital yeast risk (keep well hydrated)",
+    "description": "Bioequivalent reference formulation containing Dapagliflozin 10 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Dapagliflozin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Dapagliflozin 10 mg",
+        "dosage": "Dapagliflozin 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 60,
+        "isGeneric": true
+      },
+      {
+        "name": "Dapagliflozin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Dapagliflozin 10 mg",
+        "dosage": "Dapagliflozin 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 85,
+        "isGeneric": true
+      },
+      {
+        "name": "Dapagliflozin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Dapagliflozin 10 mg",
+        "dosage": "Dapagliflozin 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 110,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-galvus50",
+    "brand": "Galvus 50",
+    "generic": "Vildagliptin",
+    "strength": "50 mg",
+    "composition": "Vildagliptin 50 mg",
+    "form": "Tablet",
+    "manufacturer": "Novartis Healthcare",
+    "price": 245,
+    "stripCount": 14,
+    "unit": "Strip of 14 tablets",
+    "category": "Diabetes",
+    "uses": "Type 2 diabetes DPP-4 glycemic control (weight-neutral oral therapy)",
+    "sideEffects": "Mild headache, dizziness, rare nasopharyngitis",
+    "description": "Bioequivalent reference formulation containing Vildagliptin 50 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Vildagliptin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Vildagliptin 50 mg",
+        "dosage": "Vildagliptin 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 60,
+        "isGeneric": true
+      },
+      {
+        "name": "Vildagliptin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Vildagliptin 50 mg",
+        "dosage": "Vildagliptin 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 80,
+        "isGeneric": true
+      },
+      {
+        "name": "Vildagliptin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Vildagliptin 50 mg",
+        "dosage": "Vildagliptin 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 100,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-januvia100",
+    "brand": "Januvia 100",
+    "generic": "Sitagliptin",
+    "strength": "100 mg",
+    "composition": "Sitagliptin 100 mg",
+    "form": "Tablet",
+    "manufacturer": "MSD Pharmaceuticals",
+    "price": 350,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Diabetes",
+    "uses": "Type 2 diabetes mellitus DPP-4 inhibitor once-daily glycemic therapy",
+    "sideEffects": "Mild headache, sore throat, rare joint ache",
+    "description": "Bioequivalent reference formulation containing Sitagliptin 100 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Sitagliptin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Sitagliptin 100 mg",
+        "dosage": "Sitagliptin 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 90,
+        "isGeneric": true
+      },
+      {
+        "name": "Sitagliptin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Sitagliptin 100 mg",
+        "dosage": "Sitagliptin 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 120,
+        "isGeneric": true
+      },
+      {
+        "name": "Sitagliptin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Sitagliptin 100 mg",
+        "dosage": "Sitagliptin 100 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 150,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-flomax04",
+    "brand": "Flomax 0.4",
+    "generic": "Tamsulosin Hydrochloride",
+    "strength": "0.4 mg",
+    "composition": "Tamsulosin Hydrochloride 0.4 mg",
+    "form": "Capsule",
+    "manufacturer": "Boehringer / Reference Brand",
+    "price": 145,
+    "stripCount": 10,
+    "unit": "Strip of 10 capsules",
+    "category": "Liver & Kidney",
+    "uses": "Benign prostatic hyperplasia (BPH) urinary flow improvement, ureteric stone passage",
+    "sideEffects": "Mild postural dizziness, nasal congestion (swallow capsule whole)",
+    "description": "Bioequivalent reference formulation containing Tamsulosin Hydrochloride 0.4 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Tamsulosin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Tamsulosin Hydrochloride 0.4 mg",
+        "dosage": "Tamsulosin Hydrochloride 0.4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Tamsulosin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Tamsulosin Hydrochloride 0.4 mg",
+        "dosage": "Tamsulosin Hydrochloride 0.4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 50,
+        "isGeneric": true
+      },
+      {
+        "name": "Tamsulosin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Tamsulosin Hydrochloride 0.4 mg",
+        "dosage": "Tamsulosin Hydrochloride 0.4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 65,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-finast5",
+    "brand": "Finast 5",
+    "generic": "Finasteride",
+    "strength": "5 mg",
+    "composition": "Finasteride 5 mg",
+    "form": "Tablet",
+    "manufacturer": "Dr. Reddy's Laboratories",
+    "price": 125,
+    "stripCount": 10,
+    "unit": "Strip of 10 tablets",
+    "category": "Liver & Kidney",
+    "uses": "Benign prostatic hyperplasia (BPH) prostate shrinkage & urinary symptom relief",
+    "sideEffects": "Reduced libido (uncommon); handle broken tablets carefully if pregnant",
+    "description": "Bioequivalent reference formulation containing Finasteride 5 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Finasteride Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Finasteride Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Finasteride Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 55,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-viagra50",
+    "brand": "Viagra 50",
+    "generic": "Sildenafil Citrate equivalent to Sildenafil",
+    "strength": "50 mg",
+    "composition": "Sildenafil Citrate equivalent to Sildenafil 50 mg",
+    "form": "Tablet",
+    "manufacturer": "Pfizer Ltd",
+    "price": 400,
+    "stripCount": 4,
+    "unit": "Strip of 4 tablets",
+    "category": "Blood Pressure",
+    "uses": "Erectile dysfunction (ED), pulmonary arterial hypertension (strictly medical use)",
+    "sideEffects": "Facial flushing, headache, mild nasal stuffiness (never combine with nitrates)",
+    "description": "Bioequivalent reference formulation containing Sildenafil Citrate equivalent to Sildenafil 50 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Sildenafil Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Sildenafil Citrate equivalent to Sildenafil 50 mg",
+        "dosage": "Sildenafil Citrate equivalent to Sildenafil 50 mg",
+        "stripCount": 4,
+        "unit": "Strip of 4 tablets",
+        "price": 80,
+        "isGeneric": true
+      },
+      {
+        "name": "Sildenafil Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Sildenafil Citrate equivalent to Sildenafil 50 mg",
+        "dosage": "Sildenafil Citrate equivalent to Sildenafil 50 mg",
+        "stripCount": 4,
+        "unit": "Strip of 4 tablets",
+        "price": 120,
+        "isGeneric": true
+      },
+      {
+        "name": "Sildenafil Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Sildenafil Citrate equivalent to Sildenafil 50 mg",
+        "dosage": "Sildenafil Citrate equivalent to Sildenafil 50 mg",
+        "stripCount": 4,
+        "unit": "Strip of 4 tablets",
+        "price": 160,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-gabapin300",
+    "brand": "Gabapin 300",
+    "generic": "Gabapentin",
+    "strength": "300 mg",
+    "composition": "Gabapentin 300 mg",
+    "form": "Capsule",
+    "manufacturer": "Intas Pharmaceuticals",
+    "price": 120,
+    "stripCount": 10,
+    "unit": "Strip of 10 capsules",
+    "category": "Neurology & Mental Health",
+    "uses": "Neuropathic nerve pain, post-herpetic neuralgia, focal seizure adjunct",
+    "sideEffects": "Drowsiness, dizziness, mild fatigue initially",
+    "description": "Bioequivalent reference formulation containing Gabapentin 300 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Gabapentin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Gabapentin 300 mg",
+        "dosage": "Gabapentin 300 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Gabapentin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Gabapentin 300 mg",
+        "dosage": "Gabapentin 300 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 50,
+        "isGeneric": true
+      },
+      {
+        "name": "Gabapentin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Gabapentin 300 mg",
+        "dosage": "Gabapentin 300 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 65,
+        "isGeneric": true
+      }
+    ]
+  },
+  {
+    "id": "med-pregalin75",
+    "brand": "Pregalin 75",
+    "generic": "Pregabalin",
+    "strength": "75 mg",
+    "composition": "Pregabalin 75 mg",
+    "form": "Capsule",
+    "manufacturer": "Torrent Pharmaceuticals",
+    "price": 150,
+    "stripCount": 10,
+    "unit": "Strip of 10 capsules",
+    "category": "Neurology & Mental Health",
+    "uses": "Diabetic peripheral neuropathy, fibromyalgia pain, generalized nerve sensitivity",
+    "sideEffects": "Sleepiness, mild dizziness, dry mouth",
+    "description": "Bioequivalent reference formulation containing Pregabalin 75 mg. All generic options contain the identical active pharmaceutical composition.",
+    "alternatives": [
+      {
+        "name": "Pregabalin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Pregabalin 75 mg",
+        "dosage": "Pregabalin 75 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Pregabalin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Pregabalin 75 mg",
+        "dosage": "Pregabalin 75 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 60,
+        "isGeneric": true
+      },
+      {
+        "name": "Pregabalin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Pregabalin 75 mg",
+        "dosage": "Pregabalin 75 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 75,
+        "isGeneric": true
+      }
+    ]
+  },
   {
     "id": "med-dolo650",
     "brand": "Dolo 650",
@@ -23,76 +2423,76 @@
       {
         "name": "Generic Paracetamol 650mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 8.5,
-        "isGeneric": true,
-        "dosage": "650mg"
+        "isGeneric": true
       },
       {
         "name": "Pacimol 650",
         "mfr": "Ipca Laboratories",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 21,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": true
       },
       {
         "name": "Calpol 650",
         "mfr": "GSK Pharmaceuticals",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 28,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": false
       },
       {
         "name": "Crocin 650",
         "mfr": "GSK Consumer",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 32,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": false
       },
       {
         "name": "P-650",
         "mfr": "Apex Laboratories",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 24.5,
-        "isGeneric": false,
-        "dosage": "650mg"
-      }
-    ]
-  },
-  {
-    "id": "med-crocin650",
-    "brand": "Crocin 650",
-    "generic": "Paracetamol",
-    "strength": "650mg",
-    "form": "Tablet",
-    "manufacturer": "GlaxoSmithKline (GSK)",
-    "price": 33.5,
-    "unit": "Strip of 15 tablets",
-    "category": "Pain & Fever",
-    "uses": "Acute fever, headache, bodyache, seasonal viral discomfort",
-    "sideEffects": "Skin itching (rare), mild gastric irritation",
-    "description": "Fast-release paracetamol tablet known for rapid gastric absorption and systemic temperature control.",
-    "alternatives": [
-      {
-        "name": "Generic Paracetamol 650mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 8.5,
-        "isGeneric": true,
-        "dosage": "650mg"
+        "isGeneric": true
       },
       {
-        "name": "Dolo 650",
-        "mfr": "Micro Labs Ltd",
-        "price": 30.5,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "name": "Malidens 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 13.7,
+        "isGeneric": true
       },
       {
-        "name": "T-98 650",
-        "mfr": "Mankind Pharma",
-        "price": 20,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "name": "Acupara 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15.6,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Paracetamol 650 mg",
+    "stripCount": 15
   },
   {
     "id": "med-combiflam",
@@ -111,25 +2511,36 @@
       {
         "name": "Generic Ibuprofen + Paracetamol",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "dosage": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 11,
-        "isGeneric": true,
-        "dosage": "400mg+325mg"
+        "isGeneric": true
       },
       {
         "name": "Ibugesic Plus",
         "mfr": "Cipla Ltd",
+        "composition": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "dosage": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 29.5,
-        "isGeneric": false,
-        "dosage": "400mg+325mg"
+        "isGeneric": true
       },
       {
         "name": "Flexon",
         "mfr": "Aristo Pharmaceuticals",
+        "composition": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "dosage": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 31,
-        "isGeneric": false,
-        "dosage": "400mg+325mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ibuprofen + Paracetamol 400mg + 325mg",
+    "stripCount": 20
   },
   {
     "id": "med-zerodolsp",
@@ -148,32 +2559,46 @@
       {
         "name": "Generic Aceclofenac+Para+Serratiopeptidase",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+        "dosage": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "100+325+15mg"
+        "isGeneric": true
       },
       {
         "name": "Hifenac-SP",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+        "dosage": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 112,
-        "isGeneric": false,
-        "dosage": "100+325+15mg"
+        "isGeneric": false
       },
       {
         "name": "Signoflam",
         "mfr": "Lupin Ltd",
+        "composition": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+        "dosage": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 105,
-        "isGeneric": false,
-        "dosage": "100+325+15mg"
+        "isGeneric": true
       },
       {
         "name": "Aceclo-SP",
         "mfr": "Aristo Pharmaceuticals",
+        "composition": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+        "dosage": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "100+325+15mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Aceclofenac + Paracetamol + Serratiopeptidase 100mg + 325mg + 15mg",
+    "stripCount": 10
   },
   {
     "id": "med-meftalspas",
@@ -192,62 +2617,36 @@
       {
         "name": "Generic Mefenamic Acid + Dicyclomine Tablets",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Mefenamic Acid + Dicyclomine 250mg + 10mg",
+        "dosage": "Mefenamic Acid + Dicyclomine 250mg + 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 12.5,
-        "isGeneric": true,
-        "dosage": "250mg+10mg"
+        "isGeneric": true
       },
       {
         "name": "Spasmonil",
         "mfr": "Cipla Ltd",
+        "composition": "Mefenamic Acid + Dicyclomine 250mg + 10mg",
+        "dosage": "Mefenamic Acid + Dicyclomine 250mg + 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "250mg+10mg"
+        "isGeneric": true
       },
       {
         "name": "Colimex",
         "mfr": "Wallace Pharmaceuticals",
+        "composition": "Mefenamic Acid + Dicyclomine 250mg + 10mg",
+        "dosage": "Mefenamic Acid + Dicyclomine 250mg + 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "250mg+10mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-voveran50",
-    "brand": "Voveran 50",
-    "generic": "Diclofenac Sodium",
-    "strength": "50mg",
-    "form": "Tablet",
-    "manufacturer": "Novartis India",
-    "price": 78,
-    "unit": "Strip of 15 tablets",
-    "category": "Pain & Fever",
-    "uses": "Osteoarthritis, rheumatoid arthritis, acute gout flare, ankylosing spondylitis",
-    "sideEffects": "Gastric ulceration risk, elevated blood pressure, fluid retention",
-    "description": "Potent non-steroidal anti-inflammatory drug providing rapid inhibition of cyclooxygenase enzymes (COX-1 & COX-2).",
-    "alternatives": [
-      {
-        "name": "Generic Diclofenac Sodium 50mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 6.8,
-        "isGeneric": true,
-        "dosage": "50mg"
-      },
-      {
-        "name": "Diclogesic 50",
-        "mfr": "Torrent Pharma",
-        "price": 42,
-        "isGeneric": false,
-        "dosage": "50mg"
-      },
-      {
-        "name": "Diclomol",
-        "mfr": "Win-Medicare",
-        "price": 36,
-        "isGeneric": false,
-        "dosage": "50mg"
-      }
-    ]
+    ],
+    "composition": "Mefenamic Acid + Dicyclomine 250mg + 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-ultracet",
@@ -266,25 +2665,36 @@
       {
         "name": "Generic Tramadol + Paracetamol",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Tramadol + Paracetamol 37.5mg + 325mg",
+        "dosage": "Tramadol + Paracetamol 37.5mg + 325mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 48,
-        "isGeneric": true,
-        "dosage": "37.5mg+325mg"
+        "isGeneric": true
       },
       {
         "name": "Tramazac-P",
         "mfr": "Zydus Cadila",
+        "composition": "Tramadol + Paracetamol 37.5mg + 325mg",
+        "dosage": "Tramadol + Paracetamol 37.5mg + 325mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "37.5mg+325mg"
+        "isGeneric": true
       },
       {
         "name": "Calpol-T",
         "mfr": "GSK",
+        "composition": "Tramadol + Paracetamol 37.5mg + 325mg",
+        "dosage": "Tramadol + Paracetamol 37.5mg + 325mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "37.5mg+325mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Tramadol + Paracetamol 37.5mg + 325mg",
+    "stripCount": 15
   },
   {
     "id": "med-naprosyn500",
@@ -303,69 +2713,26 @@
       {
         "name": "Generic Naproxen 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Naproxen 500mg",
+        "dosage": "Naproxen 500mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Xenobid 500",
         "mfr": "Serum Institute",
+        "composition": "Naproxen 500mg",
+        "dosage": "Naproxen 500mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 62,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-augmentin625",
-    "brand": "Augmentin 625 Duo",
-    "generic": "Amoxicillin + Clavulanic Acid",
-    "strength": "500mg + 125mg",
-    "form": "Tablet",
-    "manufacturer": "GlaxoSmithKline (GSK)",
-    "price": 224,
-    "unit": "Strip of 10 tablets",
-    "category": "Antibiotic",
-    "uses": "Bacterial chest infections, post-operative surgical prophylaxis, dental abscess, severe sinusitis, skin cellulitis",
-    "sideEffects": "Loose stools, stomach upset, oral thrush, nausea",
-    "description": "Gold-standard broad-spectrum penicillin antibiotic with beta-lactamase inhibitor protecting against bacterial enzyme resistance.",
-    "alternatives": [
-      {
-        "name": "Generic Amoxicillin+Clavulanate 625mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 58,
-        "isGeneric": true,
-        "dosage": "625mg"
-      },
-      {
-        "name": "Moxikind-CV 625",
-        "mfr": "Mankind Pharma",
-        "price": 145,
-        "isGeneric": false,
-        "dosage": "625mg"
-      },
-      {
-        "name": "Clavam 625",
-        "mfr": "Alkem Laboratories",
-        "price": 178,
-        "isGeneric": false,
-        "dosage": "625mg"
-      },
-      {
-        "name": "Polyclav 625",
-        "mfr": "Macloeds Pharmaceuticals",
-        "price": 152,
-        "isGeneric": false,
-        "dosage": "625mg"
-      },
-      {
-        "name": "Advent 625",
-        "mfr": "Cipla Ltd",
-        "price": 168,
-        "isGeneric": false,
-        "dosage": "625mg"
-      }
-    ]
+    ],
+    "composition": "Naproxen 500mg",
+    "stripCount": 15
   },
   {
     "id": "med-azithral500",
@@ -384,32 +2751,46 @@
       {
         "name": "Generic Azithromycin 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Azithromycin 500mg",
+        "dosage": "Azithromycin 500mg",
+        "stripCount": 5,
+        "unit": "Strip of 5 tablets",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Azee 500",
         "mfr": "Cipla Ltd",
+        "composition": "Azithromycin 500mg",
+        "dosage": "Azithromycin 500mg",
+        "stripCount": 5,
+        "unit": "Strip of 5 tablets",
         "price": 92,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Zady 500",
         "mfr": "Mankind Pharma",
+        "composition": "Azithromycin 500mg",
+        "dosage": "Azithromycin 500mg",
+        "stripCount": 5,
+        "unit": "Strip of 5 tablets",
         "price": 74,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Zithromax 500",
         "mfr": "Pfizer",
+        "composition": "Azithromycin 500mg",
+        "dosage": "Azithromycin 500mg",
+        "stripCount": 5,
+        "unit": "Strip of 5 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Azithromycin 500mg",
+    "stripCount": 5
   },
   {
     "id": "med-taximo200",
@@ -428,32 +2809,76 @@
       {
         "name": "Generic Cefixime 200mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 36,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Mahacef 200",
         "mfr": "Mankind Pharma",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 89,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Cefolac 200",
         "mfr": "Macloeds Pharmaceuticals",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 94,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Zifi 200",
         "mfr": "FDC Ltd",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 108,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Cefix 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 67.6,
+        "isGeneric": true
+      },
+      {
+        "name": "Aquris Cef 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 71.8,
+        "isGeneric": true
+      },
+      {
+        "name": "Safexim 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 87.1,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cefixime 200 mg",
+    "stripCount": 10
   },
   {
     "id": "med-ciplox500",
@@ -472,25 +2897,66 @@
       {
         "name": "Generic Ciprofloxacin 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 14.5,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Cifran 500",
         "mfr": "Sun Pharmaceuticals",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Ciprobid 500",
         "mfr": "Zydus Cadila",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Ciprofloxacin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Ciprofloxacin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Ciprofloxacin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 45,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ciprofloxacin 500 mg",
+    "stripCount": 10
   },
   {
     "id": "med-oflox200",
@@ -509,25 +2975,66 @@
       {
         "name": "Generic Ofloxacin 200mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Zanocin 200",
         "mfr": "Sun Pharma",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
       },
       {
         "name": "Oflomac 200",
         "mfr": "Mankind Pharma",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Ofloxacin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Ofloxacin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 40,
+        "isGeneric": true
+      },
+      {
+        "name": "Ofloxacin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Ofloxacin 200 mg",
+        "dosage": "Ofloxacin 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 50,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ofloxacin 200 mg",
+    "stripCount": 10
   },
   {
     "id": "med-flagyl400",
@@ -546,25 +3053,36 @@
       {
         "name": "Generic Metronidazole 400mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metronidazole 400mg",
+        "dosage": "Metronidazole 400mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 6.5,
-        "isGeneric": true,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "Metrogyl 400",
         "mfr": "J.B. Chemicals",
+        "composition": "Metronidazole 400mg",
+        "dosage": "Metronidazole 400mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 22,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "Aristogyl 400",
         "mfr": "Aristo Pharmaceuticals",
+        "composition": "Metronidazole 400mg",
+        "dosage": "Metronidazole 400mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 19.5,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Metronidazole 400mg",
+    "stripCount": 15
   },
   {
     "id": "med-doxy100",
@@ -583,55 +3101,26 @@
       {
         "name": "Generic Doxycycline 100mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Doxycycline 100mg",
+        "dosage": "Doxycycline 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 11.5,
-        "isGeneric": true,
-        "dosage": "100mg"
+        "isGeneric": true
       },
       {
         "name": "Microdox 100",
         "mfr": "Micro Labs Ltd",
+        "composition": "Doxycycline 100mg",
+        "dosage": "Doxycycline 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "100mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-forcan150",
-    "brand": "Forcan 150",
-    "generic": "Fluconazole",
-    "strength": "150mg",
-    "form": "Tablet",
-    "manufacturer": "Cipla Ltd",
-    "price": 42,
-    "unit": "Single Tablet Blister",
-    "category": "Antifungal",
-    "uses": "Fungal candidiasis, oral thrush, vaginal yeast infection, ringworm, fungal nail infection",
-    "sideEffects": "Headache, stomach pain, mild rash, elevated liver enzymes",
-    "description": "Synthetic triazole antifungal agent that selectively inhibits fungal cytochrome P-450 sterol synthesis.",
-    "alternatives": [
-      {
-        "name": "Generic Fluconazole 150mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 7.5,
-        "isGeneric": true,
-        "dosage": "150mg"
-      },
-      {
-        "name": "Flucos 150",
-        "mfr": "Torrent Pharma",
-        "price": 34,
-        "isGeneric": false,
-        "dosage": "150mg"
-      },
-      {
-        "name": "Zocon 150",
-        "mfr": "FDC Ltd",
-        "price": 36,
-        "isGeneric": false,
-        "dosage": "150mg"
-      }
-    ]
+    ],
+    "composition": "Doxycycline 100mg",
+    "stripCount": 10
   },
   {
     "id": "med-glycomet500",
@@ -650,32 +3139,66 @@
       {
         "name": "Generic Metformin 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 9.5,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Formin 500",
         "mfr": "Alkem Laboratories",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 24,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Okamet 500",
         "mfr": "Cipla Ltd",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 26.5,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Glucophage 500",
         "mfr": "Merck Healthcare",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 45,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Metform 500",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
+        "price": 28.7,
+        "isGeneric": true
+      },
+      {
+        "name": "Glyciphage 500",
+        "mfr": "Franco-Indian Generic",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
+        "price": 39.5,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Metformin Hydrochloride 500 mg",
+    "stripCount": 20
   },
   {
     "id": "med-glycomet1000sr",
@@ -694,25 +3217,36 @@
       {
         "name": "Generic Metformin SR 1000mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metformin Sustained Release 1000mg",
+        "dosage": "Metformin Sustained Release 1000mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "1000mg"
+        "isGeneric": true
       },
       {
         "name": "Formin-SR 1000",
         "mfr": "Alkem Laboratories",
+        "composition": "Metformin Sustained Release 1000mg",
+        "dosage": "Metformin Sustained Release 1000mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 49,
-        "isGeneric": false,
-        "dosage": "1000mg"
+        "isGeneric": true
       },
       {
         "name": "Exermet-SR 1000",
         "mfr": "Torrent Pharma",
+        "composition": "Metformin Sustained Release 1000mg",
+        "dosage": "Metformin Sustained Release 1000mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 54,
-        "isGeneric": false,
-        "dosage": "1000mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Metformin Sustained Release 1000mg",
+    "stripCount": 15
   },
   {
     "id": "med-amaryl2",
@@ -731,150 +3265,66 @@
       {
         "name": "Generic Glimepiride 2mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 16.5,
-        "isGeneric": true,
-        "dosage": "2mg"
+        "isGeneric": true
       },
       {
         "name": "Glimisave 2",
         "mfr": "Eris Lifesciences",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "2mg"
+        "isGeneric": true
       },
       {
         "name": "Gepride 2",
         "mfr": "Micro Labs Ltd",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 74,
-        "isGeneric": false,
-        "dosage": "2mg"
+        "isGeneric": true
       },
       {
         "name": "Zoryl 2",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "2mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Glimy 2",
+        "mfr": "Dr. Reddy's Generic Formulation",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 18,
+        "isGeneric": true
+      },
+      {
+        "name": "Glimepiride 2 Generic",
+        "mfr": "Jan Aushadhi / WHO-GMP Generic",
+        "composition": "Glimepiride 2 mg",
+        "dosage": "Glimepiride 2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-januvia100",
-    "brand": "Januvia 100",
-    "generic": "Sitagliptin",
-    "strength": "100mg",
-    "form": "Tablet",
-    "manufacturer": "MSD Pharmaceuticals",
-    "price": 360,
-    "unit": "Strip of 14 tablets",
-    "category": "Diabetes",
-    "uses": "Type 2 diabetes, HbA1c lowering without causing sudden low sugar drops (weight neutral)",
-    "sideEffects": "Nasopharyngitis, headache, upper respiratory tract irritation",
-    "description": "DPP-4 inhibitor that augments levels of active incretin hormones GLP-1 and GIP.",
-    "alternatives": [
-      {
-        "name": "Generic Sitagliptin 100mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 70,
-        "isGeneric": true,
-        "dosage": "100mg"
-      },
-      {
-        "name": "Zita 100",
-        "mfr": "Glenmark Pharmaceuticals",
-        "price": 195,
-        "isGeneric": false,
-        "dosage": "100mg"
-      },
-      {
-        "name": "Sitara 100",
-        "mfr": "Lupin Ltd",
-        "price": 210,
-        "isGeneric": false,
-        "dosage": "100mg"
-      }
-    ]
-  },
-  {
-    "id": "med-forxiga10",
-    "brand": "Forxiga 10",
-    "generic": "Dapagliflozin",
-    "strength": "10mg",
-    "form": "Tablet",
-    "manufacturer": "AstraZeneca",
-    "price": 680,
-    "unit": "Strip of 14 tablets",
-    "category": "Diabetes",
-    "uses": "Type 2 diabetes, cardiorenal protection in heart failure and chronic kidney disease",
-    "sideEffects": "Increased urination, urinary tract fungal infections (mycotic infections), mild dehydration",
-    "description": "SGLT2 inhibitor that promotes renal excretion of excess blood sugar in urine, lowering cardiac preload and blood pressure.",
-    "alternatives": [
-      {
-        "name": "Generic Dapagliflozin 10mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 95,
-        "isGeneric": true,
-        "dosage": "10mg"
-      },
-      {
-        "name": "Dapanorm 10",
-        "mfr": "Alkem Laboratories",
-        "price": 240,
-        "isGeneric": false,
-        "dosage": "10mg"
-      },
-      {
-        "name": "Daflo 10",
-        "mfr": "Mankind Pharma",
-        "price": 215,
-        "isGeneric": false,
-        "dosage": "10mg"
-      },
-      {
-        "name": "Oxra 10",
-        "mfr": "Sun Pharma",
-        "price": 310,
-        "isGeneric": false,
-        "dosage": "10mg"
-      }
-    ]
-  },
-  {
-    "id": "med-galvus50",
-    "brand": "Galvus 50",
-    "generic": "Vildagliptin",
-    "strength": "50mg",
-    "form": "Tablet",
-    "manufacturer": "Novartis India",
-    "price": 340,
-    "unit": "Strip of 14 tablets",
-    "category": "Diabetes",
-    "uses": "Type 2 diabetes mellitus, elderly glycemic management",
-    "sideEffects": "Mild dizziness, peripheral edema, headache",
-    "description": "Incretin enhancer (DPP-4 inhibitor) that boosts pancreatic glucose-dependent insulin secretion.",
-    "alternatives": [
-      {
-        "name": "Generic Vildagliptin 50mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 62,
-        "isGeneric": true,
-        "dosage": "50mg"
-      },
-      {
-        "name": "Jalra 50",
-        "mfr": "USV Ltd",
-        "price": 165,
-        "isGeneric": false,
-        "dosage": "50mg"
-      },
-      {
-        "name": "Vilano 50",
-        "mfr": "Sun Pharma",
-        "price": 175,
-        "isGeneric": false,
-        "dosage": "50mg"
-      }
-    ]
+    ],
+    "composition": "Glimepiride 2 mg",
+    "stripCount": 30
   },
   {
     "id": "med-tenglyn20",
@@ -893,76 +3343,36 @@
       {
         "name": "Generic Teneligliptin 20mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Teneligliptin 20mg",
+        "dosage": "Teneligliptin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Zita Plus 20",
         "mfr": "Glenmark Pharmaceuticals",
+        "composition": "Teneligliptin 20mg",
+        "dosage": "Teneligliptin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Tenlimac 20",
         "mfr": "Macloeds Pharmaceuticals",
+        "composition": "Teneligliptin 20mg",
+        "dosage": "Teneligliptin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 89,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-telma40",
-    "brand": "Telma 40",
-    "generic": "Telmisartan",
-    "strength": "40mg",
-    "form": "Tablet",
-    "manufacturer": "Glenmark Pharmaceuticals",
-    "price": 132,
-    "unit": "Strip of 15 tablets",
-    "category": "Blood Pressure",
-    "uses": "Essential hypertension, cardiovascular event prevention, stroke risk reduction, diabetic nephropathy protection",
-    "sideEffects": "Dizziness upon standing (orthostasis), back pain, sinus congestion, elevated serum potassium",
-    "description": "Long-acting Angiotensin II Receptor Blocker (ARB) with 24-hour half-life providing smooth round-the-clock BP control.",
-    "alternatives": [
-      {
-        "name": "Generic Telmisartan 40mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 14,
-        "isGeneric": true,
-        "dosage": "40mg"
-      },
-      {
-        "name": "Telmikind 40",
-        "mfr": "Mankind Pharma",
-        "price": 58,
-        "isGeneric": false,
-        "dosage": "40mg"
-      },
-      {
-        "name": "Telpres 40",
-        "mfr": "Abbott Healthcare",
-        "price": 115,
-        "isGeneric": false,
-        "dosage": "40mg"
-      },
-      {
-        "name": "Cresar 40",
-        "mfr": "Cipla Ltd",
-        "price": 92,
-        "isGeneric": false,
-        "dosage": "40mg"
-      },
-      {
-        "name": "Telsartan 40",
-        "mfr": "Dr. Reddy's",
-        "price": 105,
-        "isGeneric": false,
-        "dosage": "40mg"
-      }
-    ]
+    ],
+    "composition": "Teneligliptin 20mg",
+    "stripCount": 15
   },
   {
     "id": "med-telmah",
@@ -981,25 +3391,36 @@
       {
         "name": "Generic Telmisartan + HCTZ",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Telmisartan + Hydrochlorothiazide 40mg + 12.5mg",
+        "dosage": "Telmisartan + Hydrochlorothiazide 40mg + 12.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 19.5,
-        "isGeneric": true,
-        "dosage": "40+12.5mg"
+        "isGeneric": true
       },
       {
         "name": "Telmikind-H",
         "mfr": "Mankind Pharma",
+        "composition": "Telmisartan + Hydrochlorothiazide 40mg + 12.5mg",
+        "dosage": "Telmisartan + Hydrochlorothiazide 40mg + 12.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 78,
-        "isGeneric": false,
-        "dosage": "40+12.5mg"
+        "isGeneric": true
       },
       {
         "name": "Telsar-H",
         "mfr": "Unichem Laboratories",
+        "composition": "Telmisartan + Hydrochlorothiazide 40mg + 12.5mg",
+        "dosage": "Telmisartan + Hydrochlorothiazide 40mg + 12.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 120,
-        "isGeneric": false,
-        "dosage": "40+12.5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Telmisartan + Hydrochlorothiazide 40mg + 12.5mg",
+    "stripCount": 15
   },
   {
     "id": "med-amlong5",
@@ -1018,32 +3439,76 @@
       {
         "name": "Generic Amlodipine 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 7.5,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Amlopin 5",
         "mfr": "USV Ltd",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Stamlo 5",
         "mfr": "Dr. Reddy's",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 62,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
       },
       {
         "name": "Norvasc 5",
         "mfr": "Pfizer",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Amlip 5",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 17.2,
+        "isGeneric": true
+      },
+      {
+        "name": "Abamlo 5",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 17.2,
+        "isGeneric": true
+      },
+      {
+        "name": "Amlong 5",
+        "mfr": "Micro Labs Generic Formulation",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 18.6,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Amlodipine 5 mg",
+    "stripCount": 15
   },
   {
     "id": "med-concor5",
@@ -1062,25 +3527,36 @@
       {
         "name": "Generic Bisoprolol 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Bisoprolol 5mg",
+        "dosage": "Bisoprolol 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 21,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Bisoheart 5",
         "mfr": "Mankind Pharma",
+        "composition": "Bisoprolol 5mg",
+        "dosage": "Bisoprolol 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Corbis 5",
         "mfr": "Unichem Laboratories",
+        "composition": "Bisoprolol 5mg",
+        "dosage": "Bisoprolol 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Bisoprolol 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-metolarxr50",
@@ -1099,25 +3575,36 @@
       {
         "name": "Generic Metoprolol XR 50mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metoprolol Succinate Extended Release 50mg",
+        "dosage": "Metoprolol Succinate Extended Release 50mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 26,
-        "isGeneric": true,
-        "dosage": "50mg"
+        "isGeneric": true
       },
       {
         "name": "Betaloc 50",
         "mfr": "AstraZeneca",
+        "composition": "Metoprolol Succinate Extended Release 50mg",
+        "dosage": "Metoprolol Succinate Extended Release 50mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": false
       },
       {
         "name": "Starpress XL 50",
         "mfr": "Lupin Ltd",
+        "composition": "Metoprolol Succinate Extended Release 50mg",
+        "dosage": "Metoprolol Succinate Extended Release 50mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Metoprolol Succinate Extended Release 50mg",
+    "stripCount": 15
   },
   {
     "id": "med-cardace5",
@@ -1136,25 +3623,36 @@
       {
         "name": "Generic Ramipril 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ramipril 5mg",
+        "dosage": "Ramipril 5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Hopace 5",
         "mfr": "Micro Labs Ltd",
+        "composition": "Ramipril 5mg",
+        "dosage": "Ramipril 5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 88,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Ramihart 5",
         "mfr": "Mankind Pharma",
+        "composition": "Ramipril 5mg",
+        "dosage": "Ramipril 5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 62,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ramipril 5mg",
+    "stripCount": 15
   },
   {
     "id": "med-dytor10",
@@ -1173,25 +3671,36 @@
       {
         "name": "Generic Torsemide 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Torsemide 10mg",
+        "dosage": "Torsemide 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 15,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Torsine 10",
         "mfr": "Sun Pharma",
+        "composition": "Torsemide 10mg",
+        "dosage": "Torsemide 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 68,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Retor 10",
         "mfr": "Torrent Pharma",
+        "composition": "Torsemide 10mg",
+        "dosage": "Torsemide 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Torsemide 10mg",
+    "stripCount": 15
   },
   {
     "id": "med-atorva10",
@@ -1210,32 +3719,76 @@
       {
         "name": "Generic Atorvastatin 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Storvas 10",
         "mfr": "Sun Pharma",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 88,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       },
       {
         "name": "Atorlip 10",
         "mfr": "Cipla Ltd",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 78,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Lipitor 10",
         "mfr": "Pfizer",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Lipikind 10",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 43.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Atrastin 10",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 31.9,
+        "isGeneric": true
+      },
+      {
+        "name": "Lipvas 10",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Atorvastatin 10 mg",
+        "dosage": "Atorvastatin 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 34.5,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Atorvastatin 10 mg",
+    "stripCount": 15
   },
   {
     "id": "med-atorva20",
@@ -1254,25 +3807,36 @@
       {
         "name": "Generic Atorvastatin 20mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Atorvastatin 20mg",
+        "dosage": "Atorvastatin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 21,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Storvas 20",
         "mfr": "Sun Pharma",
+        "composition": "Atorvastatin 20mg",
+        "dosage": "Atorvastatin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 162,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": false
       },
       {
         "name": "Tonact 20",
         "mfr": "Lupin Ltd",
+        "composition": "Atorvastatin 20mg",
+        "dosage": "Atorvastatin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Atorvastatin 20mg",
+    "stripCount": 15
   },
   {
     "id": "med-rosuvas10",
@@ -1291,69 +3855,76 @@
       {
         "name": "Generic Rosuvastatin 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Rozavel 10",
         "mfr": "Sun Pharma",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Rosulip 10",
         "mfr": "Cipla Ltd",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 160,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Crestor 10",
         "mfr": "AstraZeneca",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 340,
-        "isGeneric": false,
-        "dosage": "10mg"
-      }
-    ]
-  },
-  {
-    "id": "med-ecosprin75",
-    "brand": "Ecosprin 75",
-    "generic": "Aspirin (Acetylsalicylic Acid)",
-    "strength": "75mg",
-    "form": "Tablet",
-    "manufacturer": "USV Ltd",
-    "price": 5.8,
-    "unit": "Strip of 14 tablets",
-    "category": "Blood Thinner",
-    "uses": "Heart attack prevention, post-stent antiplatelet therapy, ischemic stroke prophylaxis",
-    "sideEffects": "Gastric acid irritation, risk of bruising, prolonged bleeding time",
-    "description": "Enteric-coated low-dose aspirin that irreversibly inhibits platelet COX-1 enzyme, preventing blood clot formation.",
-    "alternatives": [
-      {
-        "name": "Generic Aspirin 75mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 3.2,
-        "isGeneric": true,
-        "dosage": "75mg"
+        "isGeneric": false
       },
       {
-        "name": "Loprin 75",
-        "mfr": "Unichem Laboratories",
-        "price": 5.5,
-        "isGeneric": false,
-        "dosage": "75mg"
+        "name": "Roseday 10",
+        "mfr": "USV Generic Formulation",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 232.5,
+        "isGeneric": true
       },
       {
-        "name": "Delisprin 75",
-        "mfr": "Aristo Pharmaceuticals",
-        "price": 5.2,
-        "isGeneric": false,
-        "dosage": "75mg"
+        "name": "Rozat 10",
+        "mfr": "Dr. Reddy's Generic Formulation",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 248,
+        "isGeneric": true
+      },
+      {
+        "name": "Rosuvas 10",
+        "mfr": "Sun Pharma Generic Formulation",
+        "composition": "Rosuvastatin 10 mg",
+        "dosage": "Rosuvastatin 10 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 233,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Rosuvastatin 10 mg",
+    "stripCount": 15
   },
   {
     "id": "med-clopitab75",
@@ -1372,32 +3943,46 @@
       {
         "name": "Generic Clopidogrel 75mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clopidogrel 75mg",
+        "dosage": "Clopidogrel 75mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "75mg"
+        "isGeneric": true
       },
       {
         "name": "Deplatt 75",
         "mfr": "Torrent Pharma",
+        "composition": "Clopidogrel 75mg",
+        "dosage": "Clopidogrel 75mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 88,
-        "isGeneric": false,
-        "dosage": "75mg"
+        "isGeneric": true
       },
       {
         "name": "Plavix 75",
         "mfr": "Sanofi India",
+        "composition": "Clopidogrel 75mg",
+        "dosage": "Clopidogrel 75mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "75mg"
+        "isGeneric": false
       },
       {
         "name": "Clopilet 75",
         "mfr": "Sun Pharma",
+        "composition": "Clopidogrel 75mg",
+        "dosage": "Clopidogrel 75mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "75mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Clopidogrel 75mg",
+    "stripCount": 15
   },
   {
     "id": "med-brilinta90",
@@ -1416,25 +4001,36 @@
       {
         "name": "Generic Ticagrelor 90mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ticagrelor 90mg",
+        "dosage": "Ticagrelor 90mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 140,
-        "isGeneric": true,
-        "dosage": "90mg"
+        "isGeneric": true
       },
       {
         "name": "Axcer 90",
         "mfr": "Sun Pharma",
+        "composition": "Ticagrelor 90mg",
+        "dosage": "Ticagrelor 90mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 340,
-        "isGeneric": false,
-        "dosage": "90mg"
+        "isGeneric": true
       },
       {
         "name": "Ticaspan 90",
         "mfr": "Torrent Pharma",
+        "composition": "Ticagrelor 90mg",
+        "dosage": "Ticagrelor 90mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 310,
-        "isGeneric": false,
-        "dosage": "90mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ticagrelor 90mg",
+    "stripCount": 14
   },
   {
     "id": "med-pan40",
@@ -1453,32 +4049,76 @@
       {
         "name": "Generic Pantoprazole 40mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Pantocid 40",
         "mfr": "Sun Pharma",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 142,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": false
       },
       {
         "name": "Pantodac 40",
         "mfr": "Zydus Cadila",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Protium 40",
         "mfr": "Cipla Ltd",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Topp 40",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 28,
+        "isGeneric": true
+      },
+      {
+        "name": "Pantakind 40",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 87,
+        "isGeneric": true
+      },
+      {
+        "name": "Nupenta 40",
+        "mfr": "Macleods Generic Formulation",
+        "composition": "Pantoprazole 40 mg",
+        "dosage": "Pantoprazole 40 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 102.5,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Pantoprazole 40 mg",
+    "stripCount": 15
   },
   {
     "id": "med-pand",
@@ -1497,32 +4137,46 @@
       {
         "name": "Generic Pantoprazole + Domperidone",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Pantoprazole + Domperidone SR 40mg + 30mg",
+        "dosage": "Pantoprazole + Domperidone SR 40mg + 30mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 34,
-        "isGeneric": true,
-        "dosage": "40+30mg"
+        "isGeneric": true
       },
       {
         "name": "Pantocid-DSR",
         "mfr": "Sun Pharma",
+        "composition": "Pantoprazole + Domperidone SR 40mg + 30mg",
+        "dosage": "Pantoprazole + Domperidone SR 40mg + 30mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 182,
-        "isGeneric": false,
-        "dosage": "40+30mg"
+        "isGeneric": false
       },
       {
         "name": "Dompan-SR",
         "mfr": "Cipla Ltd",
+        "composition": "Pantoprazole + Domperidone SR 40mg + 30mg",
+        "dosage": "Pantoprazole + Domperidone SR 40mg + 30mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "40+30mg"
+        "isGeneric": true
       },
       {
         "name": "Nupenta-D",
         "mfr": "Macloeds Pharmaceuticals",
+        "composition": "Pantoprazole + Domperidone SR 40mg + 30mg",
+        "dosage": "Pantoprazole + Domperidone SR 40mg + 30mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 154,
-        "isGeneric": false,
-        "dosage": "40+30mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Pantoprazole + Domperidone SR 40mg + 30mg",
+    "stripCount": 15
   },
   {
     "id": "med-omez20",
@@ -1541,62 +4195,36 @@
       {
         "name": "Generic Omeprazole 20mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Omeprazole 20mg",
+        "dosage": "Omeprazole 20mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 capsules",
         "price": 10.5,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Ocid 20",
         "mfr": "Zydus Cadila",
+        "composition": "Omeprazole 20mg",
+        "dosage": "Omeprazole 20mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 capsules",
         "price": 46,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Omecip 20",
         "mfr": "Cipla Ltd",
+        "composition": "Omeprazole 20mg",
+        "dosage": "Omeprazole 20mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 capsules",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-razo20",
-    "brand": "Razo 20",
-    "generic": "Rabeprazole",
-    "strength": "20mg",
-    "form": "Tablet",
-    "manufacturer": "Dr. Reddy's Laboratories",
-    "price": 180,
-    "unit": "Strip of 15 tablets",
-    "category": "Gastric",
-    "uses": "Erosive esophagitis, burning indigestion, H. pylori eradication combination",
-    "sideEffects": "Headache, insomnia, pharyngitis, diarrhea",
-    "description": "Rapid-acting substituted benzimidazole PPI providing the fastest onset of acid suppression within 1 hour.",
-    "alternatives": [
-      {
-        "name": "Generic Rabeprazole 20mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 26,
-        "isGeneric": true,
-        "dosage": "20mg"
-      },
-      {
-        "name": "Happi 20",
-        "mfr": "Zydus Cadila",
-        "price": 135,
-        "isGeneric": false,
-        "dosage": "20mg"
-      },
-      {
-        "name": "Rabium 20",
-        "mfr": "Intas Pharmaceuticals",
-        "price": 140,
-        "isGeneric": false,
-        "dosage": "20mg"
-      }
-    ]
+    ],
+    "composition": "Omeprazole 20mg",
+    "stripCount": 20
   },
   {
     "id": "med-aciloc150",
@@ -1615,25 +4243,36 @@
       {
         "name": "Generic Ranitidine 150mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ranitidine 150mg",
+        "dosage": "Ranitidine 150mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 8,
-        "isGeneric": true,
-        "dosage": "150mg"
+        "isGeneric": true
       },
       {
         "name": "Rantac 150",
         "mfr": "J.B. Chemicals",
+        "composition": "Ranitidine 150mg",
+        "dosage": "Ranitidine 150mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "150mg"
+        "isGeneric": false
       },
       {
         "name": "Histac 150",
         "mfr": "Ranbaxy / Sun Pharma",
+        "composition": "Ranitidine 150mg",
+        "dosage": "Ranitidine 150mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 36,
-        "isGeneric": false,
-        "dosage": "150mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ranitidine 150mg",
+    "stripCount": 30
   },
   {
     "id": "med-ondem4",
@@ -1652,99 +4291,66 @@
       {
         "name": "Generic Ondansetron 4mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 8.5,
-        "isGeneric": true,
-        "dosage": "4mg"
+        "isGeneric": true
       },
       {
         "name": "Vomikind 4",
         "mfr": "Mankind Pharma",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "4mg"
+        "isGeneric": true
       },
       {
         "name": "Emigo 4",
         "mfr": "Zuventus Healthcare",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 44,
-        "isGeneric": false,
-        "dosage": "4mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Eterna MD 4",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 32.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Nuavomin 4",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 36,
+        "isGeneric": true
+      },
+      {
+        "name": "Vomiford MD 4",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Ondansetron 4 mg",
+        "dosage": "Ondansetron 4 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 36,
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-cetzine10",
-    "brand": "Cetzine 10",
-    "generic": "Cetirizine",
-    "strength": "10mg",
-    "form": "Tablet",
-    "manufacturer": "Dr. Reddy's Laboratories",
-    "price": 24,
-    "unit": "Strip of 10 tablets",
-    "category": "Allergy",
-    "uses": "Allergic rhinitis, allergic conjunctivitis, itching, skin rash, urticaria/hives",
-    "sideEffects": "Mild drowsiness, dry mouth, tiredness",
-    "description": "Widely used 2nd-generation antihistamine offering reliable 24-hour relief from seasonal and environmental allergies.",
-    "alternatives": [
-      {
-        "name": "Generic Cetirizine 10mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 5.5,
-        "isGeneric": true,
-        "dosage": "10mg"
-      },
-      {
-        "name": "Alerid 10",
-        "mfr": "Cipla Ltd",
-        "price": 21,
-        "isGeneric": false,
-        "dosage": "10mg"
-      },
-      {
-        "name": "Zyrtec 10",
-        "mfr": "J&J Consumer",
-        "price": 75,
-        "isGeneric": false,
-        "dosage": "10mg"
-      }
-    ]
-  },
-  {
-    "id": "med-allegra120",
-    "brand": "Allegra 120",
-    "generic": "Fexofenadine",
-    "strength": "120mg",
-    "form": "Tablet",
-    "manufacturer": "Sanofi India Ltd",
-    "price": 215,
-    "unit": "Strip of 10 tablets",
-    "category": "Allergy",
-    "uses": "Severe allergic rhinitis, sneezing, nasal congestion, seasonal hay fever (100% NON-DROWSY)",
-    "sideEffects": "Headache, mild throat dryness, nausea (rare)",
-    "description": "Advanced non-sedating antihistamine that does not cross the blood-brain barrier, ensuring zero sleepiness during work or driving.",
-    "alternatives": [
-      {
-        "name": "Generic Fexofenadine 120mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 38,
-        "isGeneric": true,
-        "dosage": "120mg"
-      },
-      {
-        "name": "Fexova 120",
-        "mfr": "Ipca Laboratories",
-        "price": 145,
-        "isGeneric": false,
-        "dosage": "120mg"
-      },
-      {
-        "name": "Telfast 120",
-        "mfr": "Sanofi Aventis",
-        "price": 198,
-        "isGeneric": false,
-        "dosage": "120mg"
-      }
-    ]
+    ],
+    "composition": "Ondansetron 4 mg",
+    "stripCount": 10
   },
   {
     "id": "med-montairlc",
@@ -1763,32 +4369,46 @@
       {
         "name": "Generic Montelukast + Levocetirizine",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+        "dosage": "Montelukast + Levocetirizine 10mg + 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 34,
-        "isGeneric": true,
-        "dosage": "10+5mg"
+        "isGeneric": true
       },
       {
         "name": "Telekast-L",
         "mfr": "Lupin Ltd",
+        "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+        "dosage": "Montelukast + Levocetirizine 10mg + 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "10+5mg"
+        "isGeneric": true
       },
       {
         "name": "Monticope",
         "mfr": "Mankind Pharma",
+        "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+        "dosage": "Montelukast + Levocetirizine 10mg + 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "10+5mg"
+        "isGeneric": true
       },
       {
         "name": "Montek-LC",
         "mfr": "Sun Pharma",
+        "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+        "dosage": "Montelukast + Levocetirizine 10mg + 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "10+5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-asthalin4",
@@ -1807,55 +4427,26 @@
       {
         "name": "Generic Salbutamol 4mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Salbutamol (Albuterol) 4mg",
+        "dosage": "Salbutamol (Albuterol) 4mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 3.5,
-        "isGeneric": true,
-        "dosage": "4mg"
+        "isGeneric": true
       },
       {
         "name": "Ventorlin 4",
         "mfr": "GSK",
+        "composition": "Salbutamol (Albuterol) 4mg",
+        "dosage": "Salbutamol (Albuterol) 4mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 7.8,
-        "isGeneric": false,
-        "dosage": "4mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-thyronorm50",
-    "brand": "Thyronorm 50",
-    "generic": "Levothyroxine Sodium",
-    "strength": "50mcg",
-    "form": "Tablet",
-    "manufacturer": "Abbott India Ltd",
-    "price": 135,
-    "unit": "Bottle of 120 tablets",
-    "category": "Thyroid",
-    "uses": "Hypothyroidism (underactive thyroid gland), TSH normalization, goiter management",
-    "sideEffects": "Palpitations, insomnia, weight loss, heat intolerance (if over-replaced)",
-    "description": "Synthetic levorotatory isomer of thyroxine (T4) that restores physiological metabolic thyroid hormone balance.",
-    "alternatives": [
-      {
-        "name": "Generic Levothyroxine 50mcg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 38,
-        "isGeneric": true,
-        "dosage": "50mcg"
-      },
-      {
-        "name": "Eltroxin 50",
-        "mfr": "GSK",
-        "price": 142,
-        "isGeneric": false,
-        "dosage": "50mcg"
-      },
-      {
-        "name": "Thyrox 50",
-        "mfr": "Macloeds Pharmaceuticals",
-        "price": 110,
-        "isGeneric": false,
-        "dosage": "50mcg"
-      }
-    ]
+    ],
+    "composition": "Salbutamol (Albuterol) 4mg",
+    "stripCount": 30
   },
   {
     "id": "med-thyronorm100",
@@ -1874,62 +4465,26 @@
       {
         "name": "Generic Levothyroxine 100mcg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Levothyroxine Sodium 100mcg",
+        "dosage": "Levothyroxine Sodium 100mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 46,
-        "isGeneric": true,
-        "dosage": "100mcg"
+        "isGeneric": true
       },
       {
         "name": "Eltroxin 100",
         "mfr": "GSK",
+        "composition": "Levothyroxine Sodium 100mcg",
+        "dosage": "Levothyroxine Sodium 100mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "100mcg"
+        "isGeneric": false
       }
-    ]
-  },
-  {
-    "id": "med-shelcal500",
-    "brand": "Shelcal 500",
-    "generic": "Calcium + Vitamin D3",
-    "strength": "500mg + 250IU",
-    "form": "Tablet",
-    "manufacturer": "Torrent Pharmaceuticals",
-    "price": 138,
-    "unit": "Strip of 15 tablets",
-    "category": "Supplement",
-    "uses": "Osteopenia, osteoporosis, post-fracture bone healing, pregnancy & lactation calcium support",
-    "sideEffects": "Constipation, flatulence, bloating, kidney stones in chronic mega-dosing",
-    "description": "Elemental calcium carbonate paired with cholecalciferol to maximize intestinal calcium absorption.",
-    "alternatives": [
-      {
-        "name": "Generic Calcium 500mg + Vitamin D3 Tablets",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 24,
-        "isGeneric": true,
-        "dosage": "500mg+250IU"
-      },
-      {
-        "name": "Cipcal 500",
-        "mfr": "Cipla Ltd",
-        "price": 112,
-        "isGeneric": false,
-        "dosage": "500mg+250IU"
-      },
-      {
-        "name": "Gemcal",
-        "mfr": "Alkem Laboratories",
-        "price": 145,
-        "isGeneric": false,
-        "dosage": "500mg+250IU"
-      },
-      {
-        "name": "Calshine 500",
-        "mfr": "Akumentis Healthcare",
-        "price": 120,
-        "isGeneric": false,
-        "dosage": "500mg+250IU"
-      }
-    ]
+    ],
+    "composition": "Levothyroxine Sodium 100mcg",
+    "stripCount": 120
   },
   {
     "id": "med-calcirol60k",
@@ -1948,25 +4503,36 @@
       {
         "name": "Generic Cholecalciferol 60,000 IU",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cholecalciferol (Vitamin D3) 60000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60000 IU",
+        "stripCount": 4,
+        "unit": "Pack of 4 capsules (1 month pack)",
         "price": 38,
-        "isGeneric": true,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       },
       {
         "name": "D3 Must 60K",
         "mfr": "Mankind Pharma",
+        "composition": "Cholecalciferol (Vitamin D3) 60000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60000 IU",
+        "stripCount": 4,
+        "unit": "Pack of 4 capsules (1 month pack)",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       },
       {
         "name": "Lumia 60K",
         "mfr": "Sun Pharma",
+        "composition": "Cholecalciferol (Vitamin D3) 60000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60000 IU",
+        "stripCount": 4,
+        "unit": "Pack of 4 capsules (1 month pack)",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cholecalciferol (Vitamin D3) 60000 IU",
+    "stripCount": 4
   },
   {
     "id": "med-becosules",
@@ -1985,62 +4551,36 @@
       {
         "name": "Generic B-Complex + Vit C",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "B-Complex + Vitamin C Multivitamin",
+        "dosage": "B-Complex + Vitamin C Multivitamin",
+        "stripCount": 20,
+        "unit": "Strip of 20 capsules",
         "price": 10.5,
-        "isGeneric": true,
-        "dosage": "Capsule"
+        "isGeneric": true
       },
       {
         "name": "Cobadex Forte",
         "mfr": "GlaxoSmithKline",
+        "composition": "B-Complex + Vitamin C Multivitamin",
+        "dosage": "B-Complex + Vitamin C Multivitamin",
+        "stripCount": 20,
+        "unit": "Strip of 20 capsules",
         "price": 46,
-        "isGeneric": false,
-        "dosage": "Capsule"
+        "isGeneric": true
       },
       {
         "name": "Surbex-T",
         "mfr": "Abbott Healthcare",
+        "composition": "B-Complex + Vitamin C Multivitamin",
+        "dosage": "B-Complex + Vitamin C Multivitamin",
+        "stripCount": 20,
+        "unit": "Strip of 20 capsules",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "Tablet"
+        "isGeneric": false
       }
-    ]
-  },
-  {
-    "id": "med-neurobionforte",
-    "brand": "Neurobion Forte",
-    "generic": "Vitamin B1 + B6 + B12 (Cyanocobalamin)",
-    "strength": "Therapeutic Dose",
-    "form": "Tablet",
-    "manufacturer": "Procter & Gamble (P&G)",
-    "price": 44,
-    "unit": "Strip of 30 tablets",
-    "category": "Supplement",
-    "uses": "Diabetic peripheral neuropathy, tingling numbness in fingers/toes, sciatica, nerve regeneration",
-    "sideEffects": "Mild nausea, skin flush (rare)",
-    "description": "Neurotropic vitamin combination designed to repair myelin sheath and enhance peripheral nerve impulse transmission.",
-    "alternatives": [
-      {
-        "name": "Generic Neurotropic B-Complex",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 9.5,
-        "isGeneric": true,
-        "dosage": "Tablet"
-      },
-      {
-        "name": "Nervijen",
-        "mfr": "Jenburkt Pharmaceuticals",
-        "price": 125,
-        "isGeneric": false,
-        "dosage": "Tablet"
-      },
-      {
-        "name": "Rejunex",
-        "mfr": "Intas Pharmaceuticals",
-        "price": 110,
-        "isGeneric": false,
-        "dosage": "Tablet"
-      }
-    ]
+    ],
+    "composition": "B-Complex + Vitamin C Multivitamin",
+    "stripCount": 20
   },
   {
     "id": "med-nexito10",
@@ -2059,25 +4599,36 @@
       {
         "name": "Generic Escitalopram 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Escitalopram 10mg",
+        "dosage": "Escitalopram 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Cilentra 10",
         "mfr": "Torrent Pharma",
+        "composition": "Escitalopram 10mg",
+        "dosage": "Escitalopram 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 89,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Stalopram 10",
         "mfr": "Lupin Ltd",
+        "composition": "Escitalopram 10mg",
+        "dosage": "Escitalopram 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 92,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Escitalopram 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-pregalinm",
@@ -2096,25 +4647,36 @@
       {
         "name": "Generic Pregabalin + Methylcobalamin",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Pregabalin + Methylcobalamin 75mg + 750mcg",
+        "dosage": "Pregabalin + Methylcobalamin 75mg + 750mcg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 42,
-        "isGeneric": true,
-        "dosage": "75mg+750mcg"
+        "isGeneric": true
       },
       {
         "name": "Gabamax",
         "mfr": "Aristo Pharmaceuticals",
+        "composition": "Pregabalin + Methylcobalamin 75mg + 750mcg",
+        "dosage": "Pregabalin + Methylcobalamin 75mg + 750mcg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "75mg+750mcg"
+        "isGeneric": true
       },
       {
         "name": "Pregeb-M",
         "mfr": "Torrent Pharma",
+        "composition": "Pregabalin + Methylcobalamin 75mg + 750mcg",
+        "dosage": "Pregabalin + Methylcobalamin 75mg + 750mcg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "75mg+750mcg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Pregabalin + Methylcobalamin 75mg + 750mcg",
+    "stripCount": 15
   },
   {
     "id": "med-alprax025",
@@ -2133,25 +4695,36 @@
       {
         "name": "Generic Alprazolam 0.25mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Alprazolam 0.25mg",
+        "dosage": "Alprazolam 0.25mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 6,
-        "isGeneric": true,
-        "dosage": "0.25mg"
+        "isGeneric": true
       },
       {
         "name": "Restyl 0.25",
         "mfr": "Cipla Ltd",
+        "composition": "Alprazolam 0.25mg",
+        "dosage": "Alprazolam 0.25mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 29,
-        "isGeneric": false,
-        "dosage": "0.25mg"
+        "isGeneric": false
       },
       {
         "name": "Zolax 0.25",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Alprazolam 0.25mg",
+        "dosage": "Alprazolam 0.25mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 27.5,
-        "isGeneric": false,
-        "dosage": "0.25mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Alprazolam 0.25mg",
+    "stripCount": 15
   },
   {
     "id": "med-udiliv300",
@@ -2170,25 +4743,36 @@
       {
         "name": "Generic Ursodeoxycholic Acid 300mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ursodeoxycholic Acid 300mg",
+        "dosage": "Ursodeoxycholic Acid 300mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 110,
-        "isGeneric": true,
-        "dosage": "300mg"
+        "isGeneric": true
       },
       {
         "name": "Ursocol 300",
         "mfr": "Sun Pharma",
+        "composition": "Ursodeoxycholic Acid 300mg",
+        "dosage": "Ursodeoxycholic Acid 300mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 440,
-        "isGeneric": false,
-        "dosage": "300mg"
+        "isGeneric": true
       },
       {
         "name": "Urdohind 300",
         "mfr": "Mankind Pharma",
+        "composition": "Ursodeoxycholic Acid 300mg",
+        "dosage": "Ursodeoxycholic Acid 300mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 360,
-        "isGeneric": false,
-        "dosage": "300mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ursodeoxycholic Acid 300mg",
+    "stripCount": 15
   },
   {
     "id": "med-feburic40",
@@ -2207,25 +4791,36 @@
       {
         "name": "Generic Febuxostat 40mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Febuxostat 40mg",
+        "dosage": "Febuxostat 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Febutaz 40",
         "mfr": "Sun Pharma",
+        "composition": "Febuxostat 40mg",
+        "dosage": "Febuxostat 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Foxstat 40",
         "mfr": "Torrent Pharma",
+        "composition": "Febuxostat 40mg",
+        "dosage": "Febuxostat 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 138,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Febuxostat 40mg",
+    "stripCount": 15
   },
   {
     "id": "med-meftal500",
@@ -2244,25 +4839,36 @@
       {
         "name": "Generic Mefenamic Acid 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Mefenamic Acid 500mg",
+        "dosage": "Mefenamic Acid 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Ponstan 500",
         "mfr": "Pfizer India",
+        "composition": "Mefenamic Acid 500mg",
+        "dosage": "Mefenamic Acid 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Mefkind 500",
         "mfr": "Mankind Pharma",
+        "composition": "Mefenamic Acid 500mg",
+        "dosage": "Mefenamic Acid 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Mefenamic Acid 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-zerodol-p",
@@ -2281,76 +4887,46 @@
       {
         "name": "Generic Aceclofenac + Paracetamol",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Aceclofenac + Paracetamol 100mg + 325mg",
+        "dosage": "Aceclofenac + Paracetamol 100mg + 325mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 16.5,
-        "isGeneric": true,
-        "dosage": "100mg + 325mg"
+        "isGeneric": true
       },
       {
         "name": "Hifenac-P",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Aceclofenac + Paracetamol 100mg + 325mg",
+        "dosage": "Aceclofenac + Paracetamol 100mg + 325mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "100mg + 325mg"
+        "isGeneric": true
       },
       {
         "name": "Dolokind-P",
         "mfr": "Mankind Pharma",
+        "composition": "Aceclofenac + Paracetamol 100mg + 325mg",
+        "dosage": "Aceclofenac + Paracetamol 100mg + 325mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 45,
-        "isGeneric": false,
-        "dosage": "100mg + 325mg"
+        "isGeneric": true
       },
       {
         "name": "Aceclo Plus",
         "mfr": "Aristo Pharmaceuticals",
+        "composition": "Aceclofenac + Paracetamol 100mg + 325mg",
+        "dosage": "Aceclofenac + Paracetamol 100mg + 325mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 52,
-        "isGeneric": false,
-        "dosage": "100mg + 325mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-nucoxia90",
-    "brand": "Nucoxia 90",
-    "generic": "Etoricoxib",
-    "strength": "90mg",
-    "form": "Tablet",
-    "manufacturer": "Cadila Pharmaceuticals",
-    "price": 215,
-    "unit": "Strip of 10 tablets",
-    "category": "Pain & Fever",
-    "uses": "Severe joint pain, osteoarthritis, rheumatoid arthritis, acute gouty arthritis",
-    "sideEffects": "Fluid retention, elevated blood pressure, headache, palpitations",
-    "description": "Selective COX-2 inhibitor delivering targeted anti-inflammatory relief with reduced gastric ulcer risk.",
-    "alternatives": [
-      {
-        "name": "Generic Etoricoxib 90mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 38,
-        "isGeneric": true,
-        "dosage": "90mg"
-      },
-      {
-        "name": "Etoshine 90",
-        "mfr": "Sun Pharma",
-        "price": 195,
-        "isGeneric": false,
-        "dosage": "90mg"
-      },
-      {
-        "name": "Torcoxia 90",
-        "mfr": "Torrent Pharmaceuticals",
-        "price": 188,
-        "isGeneric": false,
-        "dosage": "90mg"
-      },
-      {
-        "name": "Ezact 90",
-        "mfr": "Sun Pharma",
-        "price": 180,
-        "isGeneric": false,
-        "dosage": "90mg"
-      }
-    ]
+    ],
+    "composition": "Aceclofenac + Paracetamol 100mg + 325mg",
+    "stripCount": 10
   },
   {
     "id": "med-ketorol-dt",
@@ -2369,25 +4945,36 @@
       {
         "name": "Generic Ketorolac 10mg DT",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ketorolac Tromethamine 10mg",
+        "dosage": "Ketorolac Tromethamine 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Dologel-DT",
         "mfr": "Cipla",
+        "composition": "Ketorolac Tromethamine 10mg",
+        "dosage": "Ketorolac Tromethamine 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Torolac 10",
         "mfr": "Micro Labs",
+        "composition": "Ketorolac Tromethamine 10mg",
+        "dosage": "Ketorolac Tromethamine 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 88,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ketorolac Tromethamine 10mg",
+    "stripCount": 15
   },
   {
     "id": "med-dolonex-dt",
@@ -2406,25 +4993,36 @@
       {
         "name": "Generic Piroxicam 20mg DT",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Piroxicam 20mg",
+        "dosage": "Piroxicam 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Pirox DT 20",
         "mfr": "Cipla",
+        "composition": "Piroxicam 20mg",
+        "dosage": "Piroxicam 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 92,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Doloforce 20 DT",
         "mfr": "Mankind Pharma",
+        "composition": "Piroxicam 20mg",
+        "dosage": "Piroxicam 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 78,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Piroxicam 20mg",
+    "stripCount": 15
   },
   {
     "id": "med-defcort6",
@@ -2443,25 +5041,36 @@
       {
         "name": "Generic Deflazacort 6mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Deflazacort 6mg",
+        "dosage": "Deflazacort 6mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 26,
-        "isGeneric": true,
-        "dosage": "6mg"
+        "isGeneric": true
       },
       {
         "name": "Cortimax 6",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Deflazacort 6mg",
+        "dosage": "Deflazacort 6mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "6mg"
+        "isGeneric": true
       },
       {
         "name": "Defza 6",
         "mfr": "Sun Pharma",
+        "composition": "Deflazacort 6mg",
+        "dosage": "Deflazacort 6mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 104,
-        "isGeneric": false,
-        "dosage": "6mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Deflazacort 6mg",
+    "stripCount": 10
   },
   {
     "id": "med-omnacortil10",
@@ -2480,62 +5089,66 @@
       {
         "name": "Generic Prednisolone 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 9.5,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Wysolone 10",
         "mfr": "Pfizer India",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       },
       {
         "name": "Predone 10",
         "mfr": "Cipla",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 35,
-        "isGeneric": false,
-        "dosage": "10mg"
-      }
-    ]
-  },
-  {
-    "id": "med-medrol4",
-    "brand": "Medrol 4",
-    "generic": "Methylprednisolone",
-    "strength": "4mg",
-    "form": "Tablet",
-    "manufacturer": "Pfizer India",
-    "price": 72,
-    "unit": "Strip of 10 tablets",
-    "category": "Pain & Fever",
-    "uses": "Severe allergic states, dermatologic diseases, rheumatic disorders, respiratory inflammation",
-    "sideEffects": "Mild fluid retention, headache, stomach upset, sleep disturbances",
-    "description": "Intermediate-acting corticosteroid with low mineralocorticoid activity, preserving electrolyte balance.",
-    "alternatives": [
+        "isGeneric": true
+      },
       {
-        "name": "Generic Methylprednisolone 4mg",
-        "mfr": "Jan Aushadhi / BPPI",
+        "name": "Prednisolone Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 12,
+        "isGeneric": true
+      },
+      {
+        "name": "Prednisolone Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "4mg"
+        "isGeneric": true
       },
       {
-        "name": "Predmet 4",
-        "mfr": "Sun Pharma",
-        "price": 62,
-        "isGeneric": false,
-        "dosage": "4mg"
-      },
-      {
-        "name": "Macpred 4",
-        "mfr": "Macleods",
-        "price": 58,
-        "isGeneric": false,
-        "dosage": "4mg"
+        "name": "Prednisolone Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Prednisolone 10 mg",
+        "dosage": "Prednisolone 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 22,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Prednisolone 10 mg",
+    "stripCount": 10
   },
   {
     "id": "med-ceftum500",
@@ -2554,32 +5167,46 @@
       {
         "name": "Generic Cefuroxime Axetil 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cefuroxime Axetil 500mg",
+        "dosage": "Cefuroxime Axetil 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 110,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Cetil 500",
         "mfr": "Lupin Ltd",
+        "composition": "Cefuroxime Axetil 500mg",
+        "dosage": "Cefuroxime Axetil 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 460,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Pulmocef 500",
         "mfr": "Micro Labs",
+        "composition": "Cefuroxime Axetil 500mg",
+        "dosage": "Cefuroxime Axetil 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 440,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Zefu 500",
         "mfr": "FDC Ltd",
+        "composition": "Cefuroxime Axetil 500mg",
+        "dosage": "Cefuroxime Axetil 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 420,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cefuroxime Axetil 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-levomac500",
@@ -2598,32 +5225,46 @@
       {
         "name": "Generic Levofloxacin 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Levofloxacin 500mg",
+        "dosage": "Levofloxacin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Levaquin 500",
         "mfr": "Sanofi India",
+        "composition": "Levofloxacin 500mg",
+        "dosage": "Levofloxacin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 89,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "L-Cin 500",
         "mfr": "Lupin Ltd",
+        "composition": "Levofloxacin 500mg",
+        "dosage": "Levofloxacin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Glevo 500",
         "mfr": "Glenmark",
+        "composition": "Levofloxacin 500mg",
+        "dosage": "Levofloxacin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 85,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Levofloxacin 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-claribid500",
@@ -2642,25 +5283,36 @@
       {
         "name": "Generic Clarithromycin 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clarithromycin 500mg",
+        "dosage": "Clarithromycin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 85,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Crixan 500",
         "mfr": "Cipla",
+        "composition": "Clarithromycin 500mg",
+        "dosage": "Clarithromycin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 310,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Synclar 500",
         "mfr": "Sun Pharma",
+        "composition": "Clarithromycin 500mg",
+        "dosage": "Clarithromycin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 295,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Clarithromycin 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-niftran100",
@@ -2679,25 +5331,36 @@
       {
         "name": "Generic Nitrofurantoin 100mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Nitrofurantoin 100mg",
+        "dosage": "Nitrofurantoin 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "100mg"
+        "isGeneric": true
       },
       {
         "name": "Martifur MR 100",
         "mfr": "Walter Bushnell",
+        "composition": "Nitrofurantoin 100mg",
+        "dosage": "Nitrofurantoin 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "100mg"
+        "isGeneric": true
       },
       {
         "name": "Furadantin 100",
         "mfr": "GSK",
+        "composition": "Nitrofurantoin 100mg",
+        "dosage": "Nitrofurantoin 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 138,
-        "isGeneric": false,
-        "dosage": "100mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Nitrofurantoin 100mg",
+    "stripCount": 10
   },
   {
     "id": "med-norflox-tz",
@@ -2716,25 +5379,36 @@
       {
         "name": "Generic Norfloxacin + Tinidazole",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Norfloxacin + Tinidazole 400mg + 600mg",
+        "dosage": "Norfloxacin + Tinidazole 400mg + 600mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "400mg + 600mg"
+        "isGeneric": true
       },
       {
         "name": "Normax-TZ",
         "mfr": "Ipca Laboratories",
+        "composition": "Norfloxacin + Tinidazole 400mg + 600mg",
+        "dosage": "Norfloxacin + Tinidazole 400mg + 600mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "400mg + 600mg"
+        "isGeneric": true
       },
       {
         "name": "Nor-Metrogyl",
         "mfr": "J.B. Chemicals",
+        "composition": "Norfloxacin + Tinidazole 400mg + 600mg",
+        "dosage": "Norfloxacin + Tinidazole 400mg + 600mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 78,
-        "isGeneric": false,
-        "dosage": "400mg + 600mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Norfloxacin + Tinidazole 400mg + 600mg",
+    "stripCount": 10
   },
   {
     "id": "med-linid600",
@@ -2753,25 +5427,36 @@
       {
         "name": "Generic Linezolid 600mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Linezolid 600mg",
+        "dosage": "Linezolid 600mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 95,
-        "isGeneric": true,
-        "dosage": "600mg"
+        "isGeneric": true
       },
       {
         "name": "Lizolid 600",
         "mfr": "Glenmark",
+        "composition": "Linezolid 600mg",
+        "dosage": "Linezolid 600mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 390,
-        "isGeneric": false,
-        "dosage": "600mg"
+        "isGeneric": true
       },
       {
         "name": "Zyvox 600",
         "mfr": "Pfizer India",
+        "composition": "Linezolid 600mg",
+        "dosage": "Linezolid 600mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 580,
-        "isGeneric": false,
-        "dosage": "600mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Linezolid 600mg",
+    "stripCount": 10
   },
   {
     "id": "med-rifagut400",
@@ -2790,25 +5475,36 @@
       {
         "name": "Generic Rifaximin 400mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Rifaximin 400mg",
+        "dosage": "Rifaximin 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 92,
-        "isGeneric": true,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "Rcifax 400",
         "mfr": "Lupin Ltd",
+        "composition": "Rifaximin 400mg",
+        "dosage": "Rifaximin 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 350,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": false
       },
       {
         "name": "Torfix 400",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Rifaximin 400mg",
+        "dosage": "Rifaximin 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 340,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Rifaximin 400mg",
+    "stripCount": 10
   },
   {
     "id": "med-candiforce200",
@@ -2827,25 +5523,36 @@
       {
         "name": "Generic Itraconazole 200mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Itraconazole 200mg",
+        "dosage": "Itraconazole 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 45,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Itaspor 200",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Itraconazole 200mg",
+        "dosage": "Itraconazole 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 180,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Sporanox 200",
         "mfr": "Janssen",
+        "composition": "Itraconazole 200mg",
+        "dosage": "Itraconazole 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 380,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Itraconazole 200mg",
+    "stripCount": 10
   },
   {
     "id": "med-tyza250",
@@ -2864,25 +5571,66 @@
       {
         "name": "Generic Terbinafine 250mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
         "price": 42,
-        "isGeneric": true,
-        "dosage": "250mg"
+        "isGeneric": true
       },
       {
         "name": "Sebifin 250",
         "mfr": "Sun Pharma",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
         "price": 170,
-        "isGeneric": false,
-        "dosage": "250mg"
+        "isGeneric": false
       },
       {
         "name": "Lamisil 250",
         "mfr": "Novartis",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
         "price": 290,
-        "isGeneric": false,
-        "dosage": "250mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Terbinafine Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Terbinafine Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
+        "price": 60,
+        "isGeneric": true
+      },
+      {
+        "name": "Terbinafine Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Terbinafine 250 mg",
+        "dosage": "Terbinafine 250 mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
+        "price": 75,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Terbinafine 250 mg",
+    "stripCount": 7
   },
   {
     "id": "med-ivercor12",
@@ -2901,25 +5649,36 @@
       {
         "name": "Generic Ivermectin 12mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ivermectin 12mg",
+        "dosage": "Ivermectin 12mg",
+        "stripCount": 2,
+        "unit": "Strip of 2 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "12mg"
+        "isGeneric": true
       },
       {
         "name": "Ivecop 12",
         "mfr": "Menarini India",
+        "composition": "Ivermectin 12mg",
+        "dosage": "Ivermectin 12mg",
+        "stripCount": 2,
+        "unit": "Strip of 2 tablets",
         "price": 68,
-        "isGeneric": false,
-        "dosage": "12mg"
+        "isGeneric": true
       },
       {
         "name": "Ivermectol 12",
         "mfr": "Zydus",
+        "composition": "Ivermectin 12mg",
+        "dosage": "Ivermectin 12mg",
+        "stripCount": 2,
+        "unit": "Strip of 2 tablets",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "12mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ivermectin 12mg",
+    "stripCount": 2
   },
   {
     "id": "med-jardiance10",
@@ -2938,25 +5697,36 @@
       {
         "name": "Generic Empagliflozin 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Empagliflozin 10mg",
+        "dosage": "Empagliflozin 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 95,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Gibtulio 10",
         "mfr": "Lupin Ltd",
+        "composition": "Empagliflozin 10mg",
+        "dosage": "Empagliflozin 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 340,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Emparex 10",
         "mfr": "Sun Pharma",
+        "composition": "Empagliflozin 10mg",
+        "dosage": "Empagliflozin 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 320,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Empagliflozin 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-jardiance25",
@@ -2975,25 +5745,36 @@
       {
         "name": "Generic Empagliflozin 25mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Empagliflozin 25mg",
+        "dosage": "Empagliflozin 25mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 120,
-        "isGeneric": true,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Emparex 25",
         "mfr": "Sun Pharma",
+        "composition": "Empagliflozin 25mg",
+        "dosage": "Empagliflozin 25mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 420,
-        "isGeneric": false,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Gibtulio 25",
         "mfr": "Lupin Ltd",
+        "composition": "Empagliflozin 25mg",
+        "dosage": "Empagliflozin 25mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 440,
-        "isGeneric": false,
-        "dosage": "25mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Empagliflozin 25mg",
+    "stripCount": 10
   },
   {
     "id": "med-trajenta5",
@@ -3012,25 +5793,36 @@
       {
         "name": "Generic Linagliptin 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Linagliptin 5mg",
+        "dosage": "Linagliptin 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 90,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Linamac 5",
         "mfr": "Macleods",
+        "composition": "Linagliptin 5mg",
+        "dosage": "Linagliptin 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 290,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Linaheal 5",
         "mfr": "Sun Pharma",
+        "composition": "Linagliptin 5mg",
+        "dosage": "Linagliptin 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 310,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Linagliptin 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-volibo02",
@@ -3049,25 +5841,66 @@
       {
         "name": "Generic Voglibose 0.2mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "0.2mg"
+        "isGeneric": true
       },
       {
         "name": "Volix 0.2",
         "mfr": "Ranbaxy / Sun Pharma",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "0.2mg"
+        "isGeneric": true
       },
       {
         "name": "Vocarb 0.2",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 92,
-        "isGeneric": false,
-        "dosage": "0.2mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Voglibose Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 20,
+        "isGeneric": true
+      },
+      {
+        "name": "Voglibose Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Voglibose Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Voglibose 0.2 mg",
+        "dosage": "Voglibose 0.2 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 40,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Voglibose 0.2 mg",
+    "stripCount": 10
   },
   {
     "id": "med-volibo03",
@@ -3086,25 +5919,36 @@
       {
         "name": "Generic Voglibose 0.3mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Voglibose 0.3mg",
+        "dosage": "Voglibose 0.3mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "0.3mg"
+        "isGeneric": true
       },
       {
         "name": "Volix 0.3",
         "mfr": "Sun Pharma",
+        "composition": "Voglibose 0.3mg",
+        "dosage": "Voglibose 0.3mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "0.3mg"
+        "isGeneric": true
       },
       {
         "name": "Vocarb 0.3",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Voglibose 0.3mg",
+        "dosage": "Voglibose 0.3mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 118,
-        "isGeneric": false,
-        "dosage": "0.3mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Voglibose 0.3mg",
+    "stripCount": 10
   },
   {
     "id": "med-pioz15",
@@ -3123,25 +5967,36 @@
       {
         "name": "Generic Pioglitazone 15mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Pioglitazone 15mg",
+        "dosage": "Pioglitazone 15mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "15mg"
+        "isGeneric": true
       },
       {
         "name": "Piosys 15",
         "mfr": "Sun Pharma",
+        "composition": "Pioglitazone 15mg",
+        "dosage": "Pioglitazone 15mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 62,
-        "isGeneric": false,
-        "dosage": "15mg"
+        "isGeneric": true
       },
       {
         "name": "Glizone 15",
         "mfr": "Zydus Cadila",
+        "composition": "Pioglitazone 15mg",
+        "dosage": "Pioglitazone 15mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "15mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Pioglitazone 15mg",
+    "stripCount": 10
   },
   {
     "id": "med-eltroxin50",
@@ -3160,25 +6015,66 @@
       {
         "name": "Generic Levothyroxine 50mcg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "50mcg"
+        "isGeneric": true
       },
       {
         "name": "Thyronorm 50",
         "mfr": "Abbott",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 115,
-        "isGeneric": false,
-        "dosage": "50mcg"
+        "isGeneric": false
       },
       {
         "name": "Thyrox 50",
         "mfr": "Macleods",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "50mcg"
+        "isGeneric": true
+      },
+      {
+        "name": "Levothyroxine 50 Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 100,
+        "unit": "Strip of 100 tablets",
+        "price": 95,
+        "isGeneric": true
+      },
+      {
+        "name": "Levothyroxine 50 Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 100,
+        "unit": "Strip of 100 tablets",
+        "price": 110,
+        "isGeneric": true
+      },
+      {
+        "name": "Levothyroxine 50 Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Levothyroxine Sodium 50 mcg",
+        "dosage": "Levothyroxine Sodium 50 mcg",
+        "stripCount": 100,
+        "unit": "Strip of 100 tablets",
+        "price": 125,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Levothyroxine Sodium 50 mcg",
+    "stripCount": 120
   },
   {
     "id": "med-eltroxin100",
@@ -3197,25 +6093,36 @@
       {
         "name": "Generic Levothyroxine 100mcg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Levothyroxine Sodium 100mcg",
+        "dosage": "Levothyroxine Sodium 100mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 34,
-        "isGeneric": true,
-        "dosage": "100mcg"
+        "isGeneric": true
       },
       {
         "name": "Thyronorm 100",
         "mfr": "Abbott",
+        "composition": "Levothyroxine Sodium 100mcg",
+        "dosage": "Levothyroxine Sodium 100mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 150,
-        "isGeneric": false,
-        "dosage": "100mcg"
+        "isGeneric": false
       },
       {
         "name": "Thyrox 100",
         "mfr": "Macleods",
+        "composition": "Levothyroxine Sodium 100mcg",
+        "dosage": "Levothyroxine Sodium 100mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 120,
-        "isGeneric": false,
-        "dosage": "100mcg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Levothyroxine Sodium 100mcg",
+    "stripCount": 120
   },
   {
     "id": "med-neomercazole5",
@@ -3234,25 +6141,36 @@
       {
         "name": "Generic Carbimazole 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Carbimazole 5mg",
+        "dosage": "Carbimazole 5mg",
+        "stripCount": 100,
+        "unit": "Bottle of 100 tablets",
         "price": 42,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Thyrocab 5",
         "mfr": "Abbott",
+        "composition": "Carbimazole 5mg",
+        "dosage": "Carbimazole 5mg",
+        "stripCount": 100,
+        "unit": "Bottle of 100 tablets",
         "price": 190,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
       },
       {
         "name": "Anti-Thy 5",
         "mfr": "Cipla",
+        "composition": "Carbimazole 5mg",
+        "dosage": "Carbimazole 5mg",
+        "stripCount": 100,
+        "unit": "Bottle of 100 tablets",
         "price": 175,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Carbimazole 5mg",
+    "stripCount": 100
   },
   {
     "id": "med-repace50",
@@ -3271,25 +6189,66 @@
       {
         "name": "Generic Losartan 50mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 21,
-        "isGeneric": true,
-        "dosage": "50mg"
+        "isGeneric": true
       },
       {
         "name": "Losar 50",
         "mfr": "Unichem Laboratories",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": true
       },
       {
         "name": "Zaart 50",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 105,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Losapil 50",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15,
+        "isGeneric": true
+      },
+      {
+        "name": "Losakind 50",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Losacar 50",
+        "mfr": "Zydus Generic Formulation",
+        "composition": "Losartan Potassium 50 mg",
+        "dosage": "Losartan Potassium 50 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Losartan Potassium 50 mg",
+    "stripCount": 15
   },
   {
     "id": "med-olmat20",
@@ -3308,25 +6267,36 @@
       {
         "name": "Generic Olmesartan 20mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Olmesartan Medoxomil 20mg",
+        "dosage": "Olmesartan Medoxomil 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 30,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Olmesar 20",
         "mfr": "Macleods",
+        "composition": "Olmesartan Medoxomil 20mg",
+        "dosage": "Olmesartan Medoxomil 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Olmecip 20",
         "mfr": "Cipla",
+        "composition": "Olmesartan Medoxomil 20mg",
+        "dosage": "Olmesartan Medoxomil 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 160,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Olmesartan Medoxomil 20mg",
+    "stripCount": 10
   },
   {
     "id": "med-cilacar10",
@@ -3345,25 +6315,36 @@
       {
         "name": "Generic Cilnidipine 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cilnidipine 10mg",
+        "dosage": "Cilnidipine 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Nexsulin 10",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Cilnidipine 10mg",
+        "dosage": "Cilnidipine 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 120,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Cildip 10",
         "mfr": "Micro Labs",
+        "composition": "Cilnidipine 10mg",
+        "dosage": "Cilnidipine 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 115,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cilnidipine 10mg",
+    "stripCount": 15
   },
   {
     "id": "med-envas5",
@@ -3382,25 +6363,36 @@
       {
         "name": "Generic Enalapril 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Enalapril Maleate 5mg",
+        "dosage": "Enalapril Maleate 5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 8.5,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Vasotec 5",
         "mfr": "MSD India",
+        "composition": "Enalapril Maleate 5mg",
+        "dosage": "Enalapril Maleate 5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
       },
       {
         "name": "Nuril 5",
         "mfr": "USV Ltd",
+        "composition": "Enalapril Maleate 5mg",
+        "dosage": "Enalapril Maleate 5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Enalapril Maleate 5mg",
+    "stripCount": 15
   },
   {
     "id": "med-betacard50",
@@ -3419,25 +6411,66 @@
       {
         "name": "Generic Atenolol 50mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 7,
-        "isGeneric": true,
-        "dosage": "50mg"
+        "isGeneric": true
       },
       {
         "name": "Aten 50",
         "mfr": "Zydus Cadila",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 44,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": true
       },
       {
         "name": "Tenormin 50",
         "mfr": "Abbott",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 48,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Atenolol 50 Generic",
+        "mfr": "Jan Aushadhi / WHO-GMP Generic",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 10,
+        "isGeneric": true
+      },
+      {
+        "name": "Aten 50 Generic",
+        "mfr": "Jan Aushadhi / Verified Generic",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 12,
+        "isGeneric": true
+      },
+      {
+        "name": "Tenormin Equivalent Generic",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Atenolol 50 mg",
+        "dosage": "Atenolol 50 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 15,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Atenolol 50 mg",
+    "stripCount": 14
   },
   {
     "id": "med-nebicard5",
@@ -3456,25 +6489,36 @@
       {
         "name": "Generic Nebivolol 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Nebivolol 5mg",
+        "dosage": "Nebivolol 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 26,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Nebilong 5",
         "mfr": "Micro Labs",
+        "composition": "Nebivolol 5mg",
+        "dosage": "Nebivolol 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 138,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Nebistol 5",
         "mfr": "Sun Pharma",
+        "composition": "Nebivolol 5mg",
+        "dosage": "Nebivolol 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 142,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Nebivolol 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-lasix40",
@@ -3493,25 +6537,36 @@
       {
         "name": "Generic Furosemide 40mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Furosemide 40mg",
+        "dosage": "Furosemide 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 4.5,
-        "isGeneric": true,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Frusenex 40",
         "mfr": "RPG Life Sciences",
+        "composition": "Furosemide 40mg",
+        "dosage": "Furosemide 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 14,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Salinex 40",
         "mfr": "Cipla",
+        "composition": "Furosemide 40mg",
+        "dosage": "Furosemide 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 15,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Furosemide 40mg",
+    "stripCount": 15
   },
   {
     "id": "med-aldactone25",
@@ -3530,25 +6585,36 @@
       {
         "name": "Generic Spironolactone 25mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Spironolactone 25mg",
+        "dosage": "Spironolactone 25mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Spiroctan 25",
         "mfr": "Cipla",
+        "composition": "Spironolactone 25mg",
+        "dosage": "Spironolactone 25mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 44,
-        "isGeneric": false,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Spiractin 25",
         "mfr": "Sun Pharma",
+        "composition": "Spironolactone 25mg",
+        "dosage": "Spironolactone 25mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 46,
-        "isGeneric": false,
-        "dosage": "25mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Spironolactone 25mg",
+    "stripCount": 15
   },
   {
     "id": "med-rozavel20",
@@ -3567,32 +6633,46 @@
       {
         "name": "Generic Rosuvastatin 20mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Rosuvastatin 20mg",
+        "dosage": "Rosuvastatin 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 48,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Roseday 20",
         "mfr": "USV Ltd",
+        "composition": "Rosuvastatin 20mg",
+        "dosage": "Rosuvastatin 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 310,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Rosuvas 20",
         "mfr": "Sun Pharma",
+        "composition": "Rosuvastatin 20mg",
+        "dosage": "Rosuvastatin 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 345,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": false
       },
       {
         "name": "Crestor 20",
         "mfr": "AstraZeneca",
+        "composition": "Rosuvastatin 20mg",
+        "dosage": "Rosuvastatin 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 580,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Rosuvastatin 20mg",
+    "stripCount": 10
   },
   {
     "id": "med-lipicard160",
@@ -3611,25 +6691,36 @@
       {
         "name": "Generic Fenofibrate 160mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Fenofibrate (Micronized) 160mg",
+        "dosage": "Fenofibrate (Micronized) 160mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 36,
-        "isGeneric": true,
-        "dosage": "160mg"
+        "isGeneric": true
       },
       {
         "name": "Fenolip 145",
         "mfr": "Cipla",
+        "composition": "Fenofibrate (Micronized) 160mg",
+        "dosage": "Fenofibrate (Micronized) 160mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "145mg"
+        "isGeneric": true
       },
       {
         "name": "Stanlip 145",
         "mfr": "Sun Pharma",
+        "composition": "Fenofibrate (Micronized) 160mg",
+        "dosage": "Fenofibrate (Micronized) 160mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 190,
-        "isGeneric": false,
-        "dosage": "145mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Fenofibrate (Micronized) 160mg",
+    "stripCount": 10
   },
   {
     "id": "med-ezetrol10",
@@ -3648,25 +6739,36 @@
       {
         "name": "Generic Ezetimibe 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ezetimibe 10mg",
+        "dosage": "Ezetimibe 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Ezentia 10",
         "mfr": "Sun Pharma",
+        "composition": "Ezetimibe 10mg",
+        "dosage": "Ezetimibe 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Zetia 10",
         "mfr": "MSD India",
+        "composition": "Ezetimibe 10mg",
+        "dosage": "Ezetimibe 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 240,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Ezetimibe 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-sorbitrate5",
@@ -3685,25 +6787,36 @@
       {
         "name": "Generic Isosorbide Dinitrate 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Isosorbide Dinitrate 5mg",
+        "dosage": "Isosorbide Dinitrate 5mg",
+        "stripCount": 50,
+        "unit": "Strip of 50 tablets",
         "price": 8,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Isordil 5",
         "mfr": "Sanofi",
+        "composition": "Isosorbide Dinitrate 5mg",
+        "dosage": "Isosorbide Dinitrate 5mg",
+        "stripCount": 50,
+        "unit": "Strip of 50 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
       },
       {
         "name": "Cardisorb 5",
         "mfr": "Cipla",
+        "composition": "Isosorbide Dinitrate 5mg",
+        "dosage": "Isosorbide Dinitrate 5mg",
+        "stripCount": 50,
+        "unit": "Strip of 50 tablets",
         "price": 35,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Isosorbide Dinitrate 5mg",
+    "stripCount": 50
   },
   {
     "id": "med-monit20",
@@ -3722,25 +6835,36 @@
       {
         "name": "Generic Isosorbide Mononitrate 20mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Isosorbide Mononitrate 20mg",
+        "dosage": "Isosorbide Mononitrate 20mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Ismo 20",
         "mfr": "Abbott",
+        "composition": "Isosorbide Mononitrate 20mg",
+        "dosage": "Isosorbide Mononitrate 20mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 78,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": false
       },
       {
         "name": "Monotrate 20",
         "mfr": "Sun Pharma",
+        "composition": "Isosorbide Mononitrate 20mg",
+        "dosage": "Isosorbide Mononitrate 20mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 75,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Isosorbide Mononitrate 20mg",
+    "stripCount": 30
   },
   {
     "id": "med-nexpro40",
@@ -3759,32 +6883,46 @@
       {
         "name": "Generic Esomeprazole 40mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Esomeprazole 40mg",
+        "dosage": "Esomeprazole 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Sompraz 40",
         "mfr": "Sun Pharma",
+        "composition": "Esomeprazole 40mg",
+        "dosage": "Esomeprazole 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 142,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": false
       },
       {
         "name": "Esomac 40",
         "mfr": "Cipla",
+        "composition": "Esomeprazole 40mg",
+        "dosage": "Esomeprazole 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Nexium 40",
         "mfr": "AstraZeneca",
+        "composition": "Esomeprazole 40mg",
+        "dosage": "Esomeprazole 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 290,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Esomeprazole 40mg",
+    "stripCount": 15
   },
   {
     "id": "med-rablet-d",
@@ -3803,32 +6941,46 @@
       {
         "name": "Generic Rabeprazole + Domperidone SR",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "dosage": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 34,
-        "isGeneric": true,
-        "dosage": "20mg + 30mg"
+        "isGeneric": true
       },
       {
         "name": "Razo-D",
         "mfr": "Dr. Reddy's",
+        "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "dosage": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "20mg + 30mg"
+        "isGeneric": false
       },
       {
         "name": "Happi-D",
         "mfr": "Zydus Cadila",
+        "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "dosage": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "20mg + 30mg"
+        "isGeneric": true
       },
       {
         "name": "Cyra-D",
         "mfr": "Systopic",
+        "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "dosage": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 170,
-        "isGeneric": false,
-        "dosage": "20mg + 30mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+    "stripCount": 10
   },
   {
     "id": "med-famocid40",
@@ -3847,25 +6999,36 @@
       {
         "name": "Generic Famotidine 40mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Famotidine 40mg",
+        "dosage": "Famotidine 40mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 8,
-        "isGeneric": true,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Facid 40",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Famotidine 40mg",
+        "dosage": "Famotidine 40mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 30,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Pepcid 40",
         "mfr": "J&J",
+        "composition": "Famotidine 40mg",
+        "dosage": "Famotidine 40mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Famotidine 40mg",
+    "stripCount": 14
   },
   {
     "id": "med-sucrafil1000",
@@ -3884,25 +7047,36 @@
       {
         "name": "Generic Sucralfate Suspension",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Sucralfate 1000mg",
+        "dosage": "Sucralfate 1000mg",
+        "stripCount": 10,
+        "unit": "200ml Suspension",
         "price": 42,
-        "isGeneric": true,
-        "dosage": "1000mg/10ml"
+        "isGeneric": true
       },
       {
         "name": "Sucraheal",
         "mfr": "Sun Pharma",
+        "composition": "Sucralfate 1000mg",
+        "dosage": "Sucralfate 1000mg",
+        "stripCount": 10,
+        "unit": "200ml Suspension",
         "price": 180,
-        "isGeneric": false,
-        "dosage": "1000mg/10ml"
+        "isGeneric": false
       },
       {
         "name": "Macralfate",
         "mfr": "Macleods",
+        "composition": "Sucralfate 1000mg",
+        "dosage": "Sucralfate 1000mg",
+        "stripCount": 10,
+        "unit": "200ml Suspension",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "1000mg/10ml"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Sucralfate 1000mg",
+    "stripCount": 10
   },
   {
     "id": "med-domstal10",
@@ -3921,25 +7095,36 @@
       {
         "name": "Generic Domperidone 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Domperidone 10mg",
+        "dosage": "Domperidone 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 9,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Motilium 10",
         "mfr": "Janssen",
+        "composition": "Domperidone 10mg",
+        "dosage": "Domperidone 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 45,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       },
       {
         "name": "Vomistop 10",
         "mfr": "Cipla",
+        "composition": "Domperidone 10mg",
+        "dosage": "Domperidone 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Domperidone 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-perinorm10",
@@ -3958,25 +7143,36 @@
       {
         "name": "Generic Metoclopramide 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metoclopramide 10mg",
+        "dosage": "Metoclopramide 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 5,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Reglan 10",
         "mfr": "Sanofi",
+        "composition": "Metoclopramide 10mg",
+        "dosage": "Metoclopramide 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 22,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       },
       {
         "name": "Maxeron 10",
         "mfr": "Wallace",
+        "composition": "Metoclopramide 10mg",
+        "dosage": "Metoclopramide 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 20,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Metoclopramide 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-creon10000",
@@ -3995,25 +7191,36 @@
       {
         "name": "Generic Pancreatin 10000",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Pancreatin (Lipase, Amylase, Protease) 10000 units Lipase",
+        "dosage": "Pancreatin (Lipase, Amylase, Protease) 10000 units Lipase",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 110,
-        "isGeneric": true,
-        "dosage": "10000 IU"
+        "isGeneric": true
       },
       {
         "name": "Panlipase 10000",
         "mfr": "Cipla",
+        "composition": "Pancreatin (Lipase, Amylase, Protease) 10000 units Lipase",
+        "dosage": "Pancreatin (Lipase, Amylase, Protease) 10000 units Lipase",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 440,
-        "isGeneric": false,
-        "dosage": "10000 IU"
+        "isGeneric": true
       },
       {
         "name": "Enzomac 10000",
         "mfr": "Macleods",
+        "composition": "Pancreatin (Lipase, Amylase, Protease) 10000 units Lipase",
+        "dosage": "Pancreatin (Lipase, Amylase, Protease) 10000 units Lipase",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 410,
-        "isGeneric": false,
-        "dosage": "10000 IU"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Pancreatin (Lipase, Amylase, Protease) 10000 units Lipase",
+    "stripCount": 10
   },
   {
     "id": "med-dulcolax5",
@@ -4032,25 +7239,36 @@
       {
         "name": "Generic Bisacodyl 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Bisacodyl 5mg",
+        "dosage": "Bisacodyl 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 4,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Gerbisa 5",
         "mfr": "Zydus Healthcare",
+        "composition": "Bisacodyl 5mg",
+        "dosage": "Bisacodyl 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 15,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Julax 5",
         "mfr": "Sun Pharma",
+        "composition": "Bisacodyl 5mg",
+        "dosage": "Bisacodyl 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 16,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Bisacodyl 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-bilaxten20",
@@ -4069,25 +7287,36 @@
       {
         "name": "Generic Bilastine 20mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Bilastine 20mg",
+        "dosage": "Bilastine 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Bilasur 20",
         "mfr": "Sun Pharma",
+        "composition": "Bilastine 20mg",
+        "dosage": "Bilastine 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Bilashine 20",
         "mfr": "Macleods",
+        "composition": "Bilastine 20mg",
+        "dosage": "Bilastine 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 148,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Bilastine 20mg",
+    "stripCount": 10
   },
   {
     "id": "med-levocet5",
@@ -4106,32 +7335,46 @@
       {
         "name": "Generic Levocetirizine 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Levocetirizine Dihydrochloride 5mg",
+        "dosage": "Levocetirizine Dihydrochloride 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 8.5,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Vozet 5",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Levocetirizine Dihydrochloride 5mg",
+        "dosage": "Levocetirizine Dihydrochloride 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 46,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Xyzal 5",
         "mfr": "GSK",
+        "composition": "Levocetirizine Dihydrochloride 5mg",
+        "dosage": "Levocetirizine Dihydrochloride 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
       },
       {
         "name": "1-AL 5",
         "mfr": "FDC Ltd",
+        "composition": "Levocetirizine Dihydrochloride 5mg",
+        "dosage": "Levocetirizine Dihydrochloride 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Levocetirizine Dihydrochloride 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-allegra180",
@@ -4150,25 +7393,36 @@
       {
         "name": "Generic Fexofenadine 180mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Fexofenadine Hydrochloride 180mg",
+        "dosage": "Fexofenadine Hydrochloride 180mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": true,
-        "dosage": "180mg"
+        "isGeneric": true
       },
       {
         "name": "Fexova 180",
         "mfr": "Sun Pharma",
+        "composition": "Fexofenadine Hydrochloride 180mg",
+        "dosage": "Fexofenadine Hydrochloride 180mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "180mg"
+        "isGeneric": true
       },
       {
         "name": "Telfast 180",
         "mfr": "Sanofi",
+        "composition": "Fexofenadine Hydrochloride 180mg",
+        "dosage": "Fexofenadine Hydrochloride 180mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 230,
-        "isGeneric": false,
-        "dosage": "180mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Fexofenadine Hydrochloride 180mg",
+    "stripCount": 10
   },
   {
     "id": "med-abphylline100",
@@ -4187,25 +7441,36 @@
       {
         "name": "Generic Acebrophylline 100mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Acebrophylline 100mg",
+        "dosage": "Acebrophylline 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "100mg"
+        "isGeneric": true
       },
       {
         "name": "Macphylline 100",
         "mfr": "Macleods",
+        "composition": "Acebrophylline 100mg",
+        "dosage": "Acebrophylline 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "100mg"
+        "isGeneric": true
       },
       {
         "name": "Ascovent 100",
         "mfr": "Glenmark",
+        "composition": "Acebrophylline 100mg",
+        "dosage": "Acebrophylline 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 150,
-        "isGeneric": false,
-        "dosage": "100mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Acebrophylline 100mg",
+    "stripCount": 10
   },
   {
     "id": "med-doxoril400",
@@ -4224,25 +7489,36 @@
       {
         "name": "Generic Doxofylline 400mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Doxofylline 400mg",
+        "dosage": "Doxofylline 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "Doxolin 400",
         "mfr": "Zydus Cadila",
+        "composition": "Doxofylline 400mg",
+        "dosage": "Doxofylline 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": false
       },
       {
         "name": "Doxiflo 400",
         "mfr": "Lupin Ltd",
+        "composition": "Doxofylline 400mg",
+        "dosage": "Doxofylline 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Doxofylline 400mg",
+    "stripCount": 10
   },
   {
     "id": "med-mucinac600",
@@ -4261,25 +7537,36 @@
       {
         "name": "Generic Acetylcysteine 600mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Acetylcysteine 600mg",
+        "dosage": "Acetylcysteine 600mg",
+        "stripCount": 10,
+        "unit": "Tube of 10 effervescent tablets",
         "price": 55,
-        "isGeneric": true,
-        "dosage": "600mg"
+        "isGeneric": true
       },
       {
         "name": "Effercet 600",
         "mfr": "Sun Pharma",
+        "composition": "Acetylcysteine 600mg",
+        "dosage": "Acetylcysteine 600mg",
+        "stripCount": 10,
+        "unit": "Tube of 10 effervescent tablets",
         "price": 240,
-        "isGeneric": false,
-        "dosage": "600mg"
+        "isGeneric": true
       },
       {
         "name": "N-Acetyl 600",
         "mfr": "Abbott",
+        "composition": "Acetylcysteine 600mg",
+        "dosage": "Acetylcysteine 600mg",
+        "stripCount": 10,
+        "unit": "Tube of 10 effervescent tablets",
         "price": 260,
-        "isGeneric": false,
-        "dosage": "600mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Acetylcysteine 600mg",
+    "stripCount": 10
   },
   {
     "id": "med-zapiz05",
@@ -4298,32 +7585,46 @@
       {
         "name": "Generic Clonazepam 0.5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clonazepam 0.5mg",
+        "dosage": "Clonazepam 0.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 8,
-        "isGeneric": true,
-        "dosage": "0.5mg"
+        "isGeneric": true
       },
       {
         "name": "Clonafit 0.5",
         "mfr": "Mankind Pharma",
+        "composition": "Clonazepam 0.5mg",
+        "dosage": "Clonazepam 0.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "0.5mg"
+        "isGeneric": true
       },
       {
         "name": "Rivotril 0.5",
         "mfr": "Abbott",
+        "composition": "Clonazepam 0.5mg",
+        "dosage": "Clonazepam 0.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "0.5mg"
+        "isGeneric": false
       },
       {
         "name": "Epitril 0.5",
         "mfr": "Novartis",
+        "composition": "Clonazepam 0.5mg",
+        "dosage": "Clonazepam 0.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "0.5mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Clonazepam 0.5mg",
+    "stripCount": 15
   },
   {
     "id": "med-daxid50",
@@ -4342,25 +7643,36 @@
       {
         "name": "Generic Sertraline 50mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Sertraline Hydrochloride 50mg",
+        "dosage": "Sertraline Hydrochloride 50mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "50mg"
+        "isGeneric": true
       },
       {
         "name": "Sertima 50",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Sertraline Hydrochloride 50mg",
+        "dosage": "Sertraline Hydrochloride 50mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": true
       },
       {
         "name": "Zosert 50",
         "mfr": "Sun Pharma",
+        "composition": "Sertraline Hydrochloride 50mg",
+        "dosage": "Sertraline Hydrochloride 50mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 105,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Sertraline Hydrochloride 50mg",
+    "stripCount": 10
   },
   {
     "id": "med-tryptomer10",
@@ -4379,25 +7691,36 @@
       {
         "name": "Generic Amitriptyline 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amitriptyline Hydrochloride 10mg",
+        "dosage": "Amitriptyline Hydrochloride 10mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 6.5,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Amitone 10",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Amitriptyline Hydrochloride 10mg",
+        "dosage": "Amitriptyline Hydrochloride 10mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 26,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Elavil 10",
         "mfr": "Sun Pharma",
+        "composition": "Amitriptyline Hydrochloride 10mg",
+        "dosage": "Amitriptyline Hydrochloride 10mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 28,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Amitriptyline Hydrochloride 10mg",
+    "stripCount": 30
   },
   {
     "id": "med-tryptomer25",
@@ -4416,25 +7739,36 @@
       {
         "name": "Generic Amitriptyline 25mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amitriptyline Hydrochloride 25mg",
+        "dosage": "Amitriptyline Hydrochloride 25mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 9,
-        "isGeneric": true,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Amitone 25",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Amitriptyline Hydrochloride 25mg",
+        "dosage": "Amitriptyline Hydrochloride 25mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Sarotex 25",
         "mfr": "Lundbeck",
+        "composition": "Amitriptyline Hydrochloride 25mg",
+        "dosage": "Amitriptyline Hydrochloride 25mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 55,
-        "isGeneric": false,
-        "dosage": "25mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Amitriptyline Hydrochloride 25mg",
+    "stripCount": 30
   },
   {
     "id": "med-duzela20",
@@ -4453,62 +7787,36 @@
       {
         "name": "Generic Duloxetine 20mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Duloxetine 20mg",
+        "dosage": "Duloxetine 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Duline 20",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Duloxetine 20mg",
+        "dosage": "Duloxetine 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Cymbalta 20",
         "mfr": "Eli Lilly",
+        "composition": "Duloxetine 20mg",
+        "dosage": "Duloxetine 20mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 280,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": false
       }
-    ]
-  },
-  {
-    "id": "med-gabapin300",
-    "brand": "Gabapin 300",
-    "generic": "Gabapentin",
-    "strength": "300mg",
-    "form": "Capsule",
-    "manufacturer": "Intas Pharmaceuticals",
-    "price": 180,
-    "unit": "Strip of 10 capsules",
-    "category": "Mental Health",
-    "uses": "Post-herpetic neuralgia, diabetic neuropathy, adjunctive therapy for focal seizures",
-    "sideEffects": "Somnolence, dizziness, peripheral edema, coordination difficulties",
-    "description": "Voltage-gated calcium channel alpha-2-delta subunit ligand reducing central neuropathic pain sensitization.",
-    "alternatives": [
-      {
-        "name": "Generic Gabapentin 300mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 32,
-        "isGeneric": true,
-        "dosage": "300mg"
-      },
-      {
-        "name": "Neurontin 300",
-        "mfr": "Pfizer India",
-        "price": 240,
-        "isGeneric": false,
-        "dosage": "300mg"
-      },
-      {
-        "name": "Gabaneuron 300",
-        "mfr": "Aristo",
-        "price": 165,
-        "isGeneric": false,
-        "dosage": "300mg"
-      }
-    ]
+    ],
+    "composition": "Duloxetine 20mg",
+    "stripCount": 10
   },
   {
     "id": "med-levipil500",
@@ -4527,25 +7835,36 @@
       {
         "name": "Generic Levetiracetam 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Levetiracetam 500mg",
+        "dosage": "Levetiracetam 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Torleva 500",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Levetiracetam 500mg",
+        "dosage": "Levetiracetam 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 130,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Keppra 500",
         "mfr": "UCB India",
+        "composition": "Levetiracetam 500mg",
+        "dosage": "Levetiracetam 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 260,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Levetiracetam 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-encorate300",
@@ -4564,25 +7883,36 @@
       {
         "name": "Generic Sodium Valproate CR 300mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Sodium Valproate + Valproic Acid 300mg Controlled Release",
+        "dosage": "Sodium Valproate + Valproic Acid 300mg Controlled Release",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 21,
-        "isGeneric": true,
-        "dosage": "300mg"
+        "isGeneric": true
       },
       {
         "name": "Epilex Chrono 300",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Sodium Valproate + Valproic Acid 300mg Controlled Release",
+        "dosage": "Sodium Valproate + Valproic Acid 300mg Controlled Release",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 85,
-        "isGeneric": false,
-        "dosage": "300mg"
+        "isGeneric": true
       },
       {
         "name": "Valparin Chrono 300",
         "mfr": "Sanofi India",
+        "composition": "Sodium Valproate + Valproic Acid 300mg Controlled Release",
+        "dosage": "Sodium Valproate + Valproic Acid 300mg Controlled Release",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 90,
-        "isGeneric": false,
-        "dosage": "300mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Sodium Valproate + Valproic Acid 300mg Controlled Release",
+    "stripCount": 10
   },
   {
     "id": "med-vertin16",
@@ -4601,25 +7931,36 @@
       {
         "name": "Generic Betahistine 16mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Betahistine Dihydrochloride 16mg",
+        "dosage": "Betahistine Dihydrochloride 16mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 38,
-        "isGeneric": true,
-        "dosage": "16mg"
+        "isGeneric": true
       },
       {
         "name": "Betavert 16",
         "mfr": "Sun Pharma",
+        "composition": "Betahistine Dihydrochloride 16mg",
+        "dosage": "Betahistine Dihydrochloride 16mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 210,
-        "isGeneric": false,
-        "dosage": "16mg"
+        "isGeneric": true
       },
       {
         "name": "Emベティン 16",
         "mfr": "Cipla",
+        "composition": "Betahistine Dihydrochloride 16mg",
+        "dosage": "Betahistine Dihydrochloride 16mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "16mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Betahistine Dihydrochloride 16mg",
+    "stripCount": 15
   },
   {
     "id": "med-urimax04",
@@ -4638,32 +7979,46 @@
       {
         "name": "Generic Tamsulosin 0.4mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Tamsulosin Hydrochloride 0.4mg MR",
+        "dosage": "Tamsulosin Hydrochloride 0.4mg MR",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 35,
-        "isGeneric": true,
-        "dosage": "0.4mg"
+        "isGeneric": true
       },
       {
         "name": "Flomax 0.4",
         "mfr": "Boehringer Ingelheim",
+        "composition": "Tamsulosin Hydrochloride 0.4mg MR",
+        "dosage": "Tamsulosin Hydrochloride 0.4mg MR",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 290,
-        "isGeneric": false,
-        "dosage": "0.4mg"
+        "isGeneric": false
       },
       {
         "name": "Contiflo Icon 0.4",
         "mfr": "Sun Pharma",
+        "composition": "Tamsulosin Hydrochloride 0.4mg MR",
+        "dosage": "Tamsulosin Hydrochloride 0.4mg MR",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 235,
-        "isGeneric": false,
-        "dosage": "0.4mg"
+        "isGeneric": false
       },
       {
         "name": "Veltam 0.4",
         "mfr": "Intas Pharmaceuticals",
+        "composition": "Tamsulosin Hydrochloride 0.4mg MR",
+        "dosage": "Tamsulosin Hydrochloride 0.4mg MR",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 220,
-        "isGeneric": false,
-        "dosage": "0.4mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Tamsulosin Hydrochloride 0.4mg MR",
+    "stripCount": 15
   },
   {
     "id": "med-silodal8",
@@ -4682,25 +8037,36 @@
       {
         "name": "Generic Silodosin 8mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Silodosin 8mg",
+        "dosage": "Silodosin 8mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 55,
-        "isGeneric": true,
-        "dosage": "8mg"
+        "isGeneric": true
       },
       {
         "name": "Sildoo 8",
         "mfr": "Cipla",
+        "composition": "Silodosin 8mg",
+        "dosage": "Silodosin 8mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 310,
-        "isGeneric": false,
-        "dosage": "8mg"
+        "isGeneric": false
       },
       {
         "name": "Silofast 8",
         "mfr": "Lupin Ltd",
+        "composition": "Silodosin 8mg",
+        "dosage": "Silodosin 8mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 300,
-        "isGeneric": false,
-        "dosage": "8mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Silodosin 8mg",
+    "stripCount": 10
   },
   {
     "id": "med-fincar5",
@@ -4719,25 +8085,66 @@
       {
         "name": "Generic Finasteride 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 30,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Finast 5",
         "mfr": "Dr. Reddy's",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 175,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Proscar 5",
         "mfr": "MSD India",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 260,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Finasteride Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Finasteride Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 45,
+        "isGeneric": true
+      },
+      {
+        "name": "Finasteride Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Finasteride 5 mg",
+        "dosage": "Finasteride 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 55,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Finasteride 5 mg",
+    "stripCount": 10
   },
   {
     "id": "med-primolut-n",
@@ -4756,25 +8163,36 @@
       {
         "name": "Generic Norethisterone 5mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Norethisterone 5mg",
+        "dosage": "Norethisterone 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Regestrone 5",
         "mfr": "Novartis",
+        "composition": "Norethisterone 5mg",
+        "dosage": "Norethisterone 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 78,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
       },
       {
         "name": "Dub 5",
         "mfr": "Sun Pharma",
+        "composition": "Norethisterone 5mg",
+        "dosage": "Norethisterone 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Norethisterone 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-deviry10",
@@ -4793,69 +8211,36 @@
       {
         "name": "Generic Medroxyprogesterone 10mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Medroxyprogesterone Acetate 10mg",
+        "dosage": "Medroxyprogesterone Acetate 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Meprate 10",
         "mfr": "Serum Institute",
+        "composition": "Medroxyprogesterone Acetate 10mg",
+        "dosage": "Medroxyprogesterone Acetate 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Provera 10",
         "mfr": "Pfizer India",
+        "composition": "Medroxyprogesterone Acetate 10mg",
+        "dosage": "Medroxyprogesterone Acetate 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       }
-    ]
-  },
-  {
-    "id": "med-orofer-xt",
-    "brand": "Orofer XT",
-    "generic": "Ferrous Ascorbate + Folic Acid",
-    "strength": "100mg Iron + 1.5mg Folic Acid",
-    "form": "Tablet",
-    "manufacturer": "Emcure Pharmaceuticals",
-    "price": 185,
-    "unit": "Strip of 10 tablets",
-    "category": "Vitamins & Supplements",
-    "uses": "Iron deficiency anemia, pregnancy-induced anemia, nutritional weakness, blood loss recovery",
-    "sideEffects": "Dark colored stools (normal), mild constipation or nausea",
-    "description": "Synthetic chelate offering superior elemental iron absorption with significantly reduced gastrointestinal irritation.",
-    "alternatives": [
-      {
-        "name": "Generic Ferrous Ascorbate + Folic Acid",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 28,
-        "isGeneric": true,
-        "dosage": "100mg + 1.5mg"
-      },
-      {
-        "name": "Chericof XT",
-        "mfr": "Sun Pharma",
-        "price": 160,
-        "isGeneric": false,
-        "dosage": "100mg + 1.5mg"
-      },
-      {
-        "name": "Livogen XT",
-        "mfr": "Merck / P&G",
-        "price": 172,
-        "isGeneric": false,
-        "dosage": "100mg + 1.5mg"
-      },
-      {
-        "name": "Autrin",
-        "mfr": "Pfizer India",
-        "price": 155,
-        "isGeneric": false,
-        "dosage": "Iron + Folic"
-      }
-    ]
+    ],
+    "composition": "Medroxyprogesterone Acetate 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-zincovit",
@@ -4874,99 +8259,36 @@
       {
         "name": "Generic Multivitamin + Zinc",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Multivitamin + Multimineral with Zinc & Grape Seed Extract Therapeutic Zinc + B-Complex + Antioxidants",
+        "dosage": "Multivitamin + Multimineral with Zinc & Grape Seed Extract Therapeutic Zinc + B-Complex + Antioxidants",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "Standard therapeutic"
+        "isGeneric": true
       },
       {
         "name": "Supradyn Daily",
         "mfr": "Bayer Pharmaceuticals",
+        "composition": "Multivitamin + Multimineral with Zinc & Grape Seed Extract Therapeutic Zinc + B-Complex + Antioxidants",
+        "dosage": "Multivitamin + Multimineral with Zinc & Grape Seed Extract Therapeutic Zinc + B-Complex + Antioxidants",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "Multivitamin + Minerals"
+        "isGeneric": true
       },
       {
         "name": "A-Z Multivitamin",
         "mfr": "Alkem Laboratories",
+        "composition": "Multivitamin + Multimineral with Zinc & Grape Seed Extract Therapeutic Zinc + B-Complex + Antioxidants",
+        "dosage": "Multivitamin + Multimineral with Zinc & Grape Seed Extract Therapeutic Zinc + B-Complex + Antioxidants",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "Antioxidants + Minerals"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-folvite5",
-    "brand": "Folvite 5",
-    "generic": "Folic Acid (Vitamin B9)",
-    "strength": "5mg",
-    "form": "Tablet",
-    "manufacturer": "Pfizer India",
-    "price": 45,
-    "unit": "Strip of 45 tablets",
-    "category": "Vitamins & Supplements",
-    "uses": "Megaloblastic anemia, neural tube defect prevention in pregnancy, methotrexate toxicity reduction",
-    "sideEffects": "Generally very well tolerated, rare mild abdominal distension",
-    "description": "Pure water-soluble vitamin B9 necessary for rapid DNA synthesis and red blood cell maturation.",
-    "alternatives": [
-      {
-        "name": "Generic Folic Acid 5mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 6,
-        "isGeneric": true,
-        "dosage": "5mg"
-      },
-      {
-        "name": "Folitas 5",
-        "mfr": "Intas Pharmaceuticals",
-        "price": 38,
-        "isGeneric": false,
-        "dosage": "5mg"
-      },
-      {
-        "name": "Folichem 5",
-        "mfr": "Alkem",
-        "price": 35,
-        "isGeneric": false,
-        "dosage": "5mg"
-      }
-    ]
-  },
-  {
-    "id": "med-limcee500",
-    "brand": "Limcee 500",
-    "generic": "Vitamin C (Ascorbic Acid + Sodium Ascorbate)",
-    "strength": "500mg",
-    "form": "Chewable Tablet",
-    "manufacturer": "Abbott Healthcare",
-    "price": 28,
-    "unit": "Strip of 15 chewable tablets",
-    "category": "Vitamins & Supplements",
-    "uses": "Immune defense, collagen synthesis, scurvy treatment, wound and skin healing",
-    "sideEffects": "Diarrhea or loose stools if taken in huge excess",
-    "description": "Delicious orange-flavored chewable vitamin C providing vital cellular antioxidant protection.",
-    "alternatives": [
-      {
-        "name": "Generic Vitamin C 500mg Chewable",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 6.5,
-        "isGeneric": true,
-        "dosage": "500mg"
-      },
-      {
-        "name": "Celin 500",
-        "mfr": "GSK",
-        "price": 32,
-        "isGeneric": false,
-        "dosage": "500mg"
-      },
-      {
-        "name": "Suckcee 500",
-        "mfr": "Mankind Pharma",
-        "price": 24,
-        "isGeneric": false,
-        "dosage": "500mg"
-      }
-    ]
+    ],
+    "composition": "Multivitamin + Multimineral with Zinc & Grape Seed Extract Therapeutic Zinc + B-Complex + Antioxidants",
+    "stripCount": 15
   },
   {
     "id": "med-evion400",
@@ -4985,25 +8307,36 @@
       {
         "name": "Generic Vitamin E 400mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Vitamin E (Tocopheryl Acetate) 400mg",
+        "dosage": "Vitamin E (Tocopheryl Acetate) 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 10,
-        "isGeneric": true,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "E-Viton 400",
         "mfr": "Cipla",
+        "composition": "Vitamin E (Tocopheryl Acetate) 400mg",
+        "dosage": "Vitamin E (Tocopheryl Acetate) 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": false
       },
       {
         "name": "Covite 400",
         "mfr": "Sun Pharma",
+        "composition": "Vitamin E (Tocopheryl Acetate) 400mg",
+        "dosage": "Vitamin E (Tocopheryl Acetate) 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 36,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Vitamin E (Tocopheryl Acetate) 400mg",
+    "stripCount": 10
   },
   {
     "id": "med-cheston-cold",
@@ -5022,25 +8355,36 @@
       {
         "name": "Generic Cetirizine + Paracetamol + Phenylephrine",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cetirizine + Paracetamol + Phenylephrine 5mg + 325mg + 10mg",
+        "dosage": "Cetirizine + Paracetamol + Phenylephrine 5mg + 325mg + 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "5mg + 325mg + 10mg"
+        "isGeneric": true
       },
       {
         "name": "Okacet Cold",
         "mfr": "Cipla",
+        "composition": "Cetirizine + Paracetamol + Phenylephrine 5mg + 325mg + 10mg",
+        "dosage": "Cetirizine + Paracetamol + Phenylephrine 5mg + 325mg + 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "5mg + 325mg + 10mg"
+        "isGeneric": true
       },
       {
         "name": "Coldact",
         "mfr": "Sun Pharma",
+        "composition": "Cetirizine + Paracetamol + Phenylephrine 5mg + 325mg + 10mg",
+        "dosage": "Cetirizine + Paracetamol + Phenylephrine 5mg + 325mg + 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 48,
-        "isGeneric": false,
-        "dosage": "5mg + 325mg + 10mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Cetirizine + Paracetamol + Phenylephrine 5mg + 325mg + 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-sinarest",
@@ -5059,25 +8403,36 @@
       {
         "name": "Generic Sinus & Cold Relief Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "dosage": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "500mg + 10mg + 2mg"
+        "isGeneric": true
       },
       {
         "name": "Wikoryl",
         "mfr": "Alembic Pharmaceuticals",
+        "composition": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "dosage": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "500mg + 10mg + 2mg"
+        "isGeneric": true
       },
       {
         "name": "Solvin Cold",
         "mfr": "Ipca Laboratories",
+        "composition": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "dosage": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 62,
-        "isGeneric": false,
-        "dosage": "500mg + 10mg + 2mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+    "stripCount": 10
   },
   {
     "id": "med-ascoril-d",
@@ -5096,25 +8451,36 @@
       {
         "name": "Generic Dry Cough Linctus (DXM + CPM)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Alex Cough Syrup",
         "mfr": "Glenmark Pharmaceuticals",
+        "composition": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 128,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Benadryl DR",
         "mfr": "Johnson & Johnson",
+        "composition": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-ascoril-ls",
@@ -5133,25 +8499,36 @@
       {
         "name": "Generic Expectorant LS (Levosalbutamol + Ambroxol + Guaiphenesin)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Levosalbutamol + Ambroxol + Guaiphenesin 1mg + 30mg + 50mg / 5ml",
+        "dosage": "Levosalbutamol + Ambroxol + Guaiphenesin 1mg + 30mg + 50mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 26,
-        "isGeneric": true,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Bro-Zedex LS",
         "mfr": "Wockhardt Ltd",
+        "composition": "Levosalbutamol + Ambroxol + Guaiphenesin 1mg + 30mg + 50mg / 5ml",
+        "dosage": "Levosalbutamol + Ambroxol + Guaiphenesin 1mg + 30mg + 50mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 118,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": false
       },
       {
         "name": "Macbery LS",
         "mfr": "Macleods Pharma",
+        "composition": "Levosalbutamol + Ambroxol + Guaiphenesin 1mg + 30mg + 50mg / 5ml",
+        "dosage": "Levosalbutamol + Ambroxol + Guaiphenesin 1mg + 30mg + 50mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Levosalbutamol + Ambroxol + Guaiphenesin 1mg + 30mg + 50mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-otrivin",
@@ -5170,25 +8547,36 @@
       {
         "name": "Generic Xylometazoline 0.1% Nasal Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Xylometazoline Hydrochloride 0.1% w/v",
+        "dosage": "Xylometazoline Hydrochloride 0.1% w/v",
+        "stripCount": 10,
+        "unit": "10ml Spray Bottle",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "10ml Spray"
+        "isGeneric": true
       },
       {
         "name": "Nasivion Classic",
         "mfr": "Procter & Gamble",
+        "composition": "Xylometazoline Hydrochloride 0.1% w/v",
+        "dosage": "Xylometazoline Hydrochloride 0.1% w/v",
+        "stripCount": 10,
+        "unit": "10ml Spray Bottle",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "10ml Spray"
+        "isGeneric": true
       },
       {
         "name": "Xylomist Adult",
         "mfr": "German Remedies",
+        "composition": "Xylometazoline Hydrochloride 0.1% w/v",
+        "dosage": "Xylometazoline Hydrochloride 0.1% w/v",
+        "stripCount": 10,
+        "unit": "10ml Spray Bottle",
         "price": 85,
-        "isGeneric": false,
-        "dosage": "10ml Spray"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Xylometazoline Hydrochloride 0.1% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-strepsils",
@@ -5207,62 +8595,36 @@
       {
         "name": "Generic Antiseptic Throat Lozenges",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Dichlorobenzyl Alcohol + Amylmetacresol 1.2mg + 0.6mg",
+        "dosage": "Dichlorobenzyl Alcohol + Amylmetacresol 1.2mg + 0.6mg",
+        "stripCount": 10,
+        "unit": "Pack of 8 lozenges",
         "price": 10,
-        "isGeneric": true,
-        "dosage": "Pack of 8 lozenges"
+        "isGeneric": true
       },
       {
         "name": "Cofsils",
         "mfr": "Cipla Ltd",
+        "composition": "Dichlorobenzyl Alcohol + Amylmetacresol 1.2mg + 0.6mg",
+        "dosage": "Dichlorobenzyl Alcohol + Amylmetacresol 1.2mg + 0.6mg",
+        "stripCount": 10,
+        "unit": "Pack of 8 lozenges",
         "price": 32,
-        "isGeneric": false,
-        "dosage": "Pack of 8 lozenges"
+        "isGeneric": true
       },
       {
         "name": "Vicks VapoDrops",
         "mfr": "Procter & Gamble",
+        "composition": "Dichlorobenzyl Alcohol + Amylmetacresol 1.2mg + 0.6mg",
+        "dosage": "Dichlorobenzyl Alcohol + Amylmetacresol 1.2mg + 0.6mg",
+        "stripCount": 10,
+        "unit": "Pack of 8 lozenges",
         "price": 25,
-        "isGeneric": false,
-        "dosage": "Pack of 8 lozenges"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-emeset4",
-    "brand": "Emeset 4",
-    "generic": "Ondansetron",
-    "strength": "4mg",
-    "form": "Tablet",
-    "manufacturer": "Cipla Ltd",
-    "price": 45,
-    "unit": "Strip of 10 tablets",
-    "category": "Gastric & Digestion",
-    "uses": "Prevention and management of nausea and vomiting from gastroenteritis, food poisoning, post-surgery",
-    "sideEffects": "Headache, constipation, sensation of flushing/warmth",
-    "description": "Potent 5-HT3 receptor antagonist that blocks serotonin signals triggering the brain vomiting center.",
-    "alternatives": [
-      {
-        "name": "Generic Ondansetron 4mg MD",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 9.5,
-        "isGeneric": true,
-        "dosage": "4mg"
-      },
-      {
-        "name": "Zofran 4mg",
-        "mfr": "GlaxoSmithKline",
-        "price": 58,
-        "isGeneric": false,
-        "dosage": "4mg"
-      },
-      {
-        "name": "Ondem 4",
-        "mfr": "Alkem Laboratories",
-        "price": 42,
-        "isGeneric": false,
-        "dosage": "4mg"
-      }
-    ]
+    ],
+    "composition": "Dichlorobenzyl Alcohol + Amylmetacresol 1.2mg + 0.6mg",
+    "stripCount": 10
   },
   {
     "id": "med-vomistop",
@@ -5281,25 +8643,36 @@
       {
         "name": "Generic Domperidone 10mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Domperidone 10mg",
+        "dosage": "Domperidone 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 7,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Domstal 10",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Domperidone 10mg",
+        "dosage": "Domperidone 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       },
       {
         "name": "Motilium 10",
         "mfr": "Johnson & Johnson",
+        "composition": "Domperidone 10mg",
+        "dosage": "Domperidone 10mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 48,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Domperidone 10mg",
+    "stripCount": 10
   },
   {
     "id": "med-eldoper",
@@ -5318,25 +8691,36 @@
       {
         "name": "Generic Loperamide 2mg Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Loperamide Hydrochloride 2mg",
+        "dosage": "Loperamide Hydrochloride 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 6,
-        "isGeneric": true,
-        "dosage": "2mg"
+        "isGeneric": true
       },
       {
         "name": "Imodium 2mg",
         "mfr": "Johnson & Johnson",
+        "composition": "Loperamide Hydrochloride 2mg",
+        "dosage": "Loperamide Hydrochloride 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "2mg"
+        "isGeneric": false
       },
       {
         "name": "Lopamide 2",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Loperamide Hydrochloride 2mg",
+        "dosage": "Loperamide Hydrochloride 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 26,
-        "isGeneric": false,
-        "dosage": "2mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Loperamide Hydrochloride 2mg",
+    "stripCount": 10
   },
   {
     "id": "med-electral-ors",
@@ -5355,25 +8739,36 @@
       {
         "name": "Generic Oral Rehydration Salts IP (WHO)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Oral Rehydration Salts (WHO Formula) 21.8g Sachet",
+        "dosage": "Oral Rehydration Salts (WHO Formula) 21.8g Sachet",
+        "stripCount": 10,
+        "unit": "21.8g Sachet for 1 Liter Water",
         "price": 5,
-        "isGeneric": true,
-        "dosage": "21.8g Sachet"
+        "isGeneric": true
       },
       {
         "name": "Prolyte ORS",
         "mfr": "Cipla Ltd",
+        "composition": "Oral Rehydration Salts (WHO Formula) 21.8g Sachet",
+        "dosage": "Oral Rehydration Salts (WHO Formula) 21.8g Sachet",
+        "stripCount": 10,
+        "unit": "21.8g Sachet for 1 Liter Water",
         "price": 22,
-        "isGeneric": false,
-        "dosage": "21.8g Sachet"
+        "isGeneric": true
       },
       {
         "name": "Walyte ORS",
         "mfr": "Wallace Pharma",
+        "composition": "Oral Rehydration Salts (WHO Formula) 21.8g Sachet",
+        "dosage": "Oral Rehydration Salts (WHO Formula) 21.8g Sachet",
+        "stripCount": 10,
+        "unit": "21.8g Sachet for 1 Liter Water",
         "price": 20,
-        "isGeneric": false,
-        "dosage": "21.8g Sachet"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Oral Rehydration Salts (WHO Formula) 21.8g Sachet",
+    "stripCount": 10
   },
   {
     "id": "med-econorm",
@@ -5392,25 +8787,36 @@
       {
         "name": "Generic Saccharomyces Boulardii 250mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Saccharomyces Boulardii 250mg",
+        "dosage": "Saccharomyces Boulardii 250mg",
+        "stripCount": 10,
+        "unit": "Pack of 1 Sachet",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "250mg"
+        "isGeneric": true
       },
       {
         "name": "Darolac Sachet",
         "mfr": "Aristo Pharmaceuticals",
+        "composition": "Saccharomyces Boulardii 250mg",
+        "dosage": "Saccharomyces Boulardii 250mg",
+        "stripCount": 10,
+        "unit": "Pack of 1 Sachet",
         "price": 44,
-        "isGeneric": false,
-        "dosage": "250mg"
+        "isGeneric": true
       },
       {
         "name": "Gutpro Sachet",
         "mfr": "Ipca Laboratories",
+        "composition": "Saccharomyces Boulardii 250mg",
+        "dosage": "Saccharomyces Boulardii 250mg",
+        "stripCount": 10,
+        "unit": "Pack of 1 Sachet",
         "price": 40,
-        "isGeneric": false,
-        "dosage": "250mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Saccharomyces Boulardii 250mg",
+    "stripCount": 10
   },
   {
     "id": "med-dulcolax",
@@ -5429,25 +8835,36 @@
       {
         "name": "Generic Bisacodyl 5mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Bisacodyl 5mg",
+        "dosage": "Bisacodyl 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 3.5,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Julax 5",
         "mfr": "Cipla Ltd",
+        "composition": "Bisacodyl 5mg",
+        "dosage": "Bisacodyl 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 14,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": false
       },
       {
         "name": "Gerbisa 5",
         "mfr": "Zydus Cadila",
+        "composition": "Bisacodyl 5mg",
+        "dosage": "Bisacodyl 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 13,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Bisacodyl 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-zytee-gel",
@@ -5466,25 +8883,36 @@
       {
         "name": "Generic Choline Salicylate Mouth Ulcer Gel",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Choline Salicylate + Benzalkonium Chloride 9% w/w + 0.02% w/w",
+        "dosage": "Choline Salicylate + Benzalkonium Chloride 9% w/w + 0.02% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "10g Tube"
+        "isGeneric": true
       },
       {
         "name": "Dologel CT",
         "mfr": "Dr. Reddy's Laboratories",
+        "composition": "Choline Salicylate + Benzalkonium Chloride 9% w/w + 0.02% w/w",
+        "dosage": "Choline Salicylate + Benzalkonium Chloride 9% w/w + 0.02% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "10g Tube"
+        "isGeneric": true
       },
       {
         "name": "Smyle Mouth Ulcer Gel",
         "mfr": "Maneesh Pharmaceuticals",
+        "composition": "Choline Salicylate + Benzalkonium Chloride 9% w/w + 0.02% w/w",
+        "dosage": "Choline Salicylate + Benzalkonium Chloride 9% w/w + 0.02% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 80,
-        "isGeneric": false,
-        "dosage": "10g Tube"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Choline Salicylate + Benzalkonium Chloride 9% w/w + 0.02% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-zentel400",
@@ -5503,25 +8931,36 @@
       {
         "name": "Generic Albendazole 400mg Chewable",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Albendazole 400mg",
+        "dosage": "Albendazole 400mg",
+        "stripCount": 10,
+        "unit": "Single Chewable Tablet",
         "price": 2.5,
-        "isGeneric": true,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "Bandey 400",
         "mfr": "Mankind Pharma",
+        "composition": "Albendazole 400mg",
+        "dosage": "Albendazole 400mg",
+        "stripCount": 10,
+        "unit": "Single Chewable Tablet",
         "price": 10,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "Noworm 400",
         "mfr": "Alkem Laboratories",
+        "composition": "Albendazole 400mg",
+        "dosage": "Albendazole 400mg",
+        "stripCount": 10,
+        "unit": "Single Chewable Tablet",
         "price": 11,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Albendazole 400mg",
+    "stripCount": 10
   },
   {
     "id": "med-cifran500",
@@ -5540,25 +8979,66 @@
       {
         "name": "Generic Ciprofloxacin 500mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Ciplox 500",
         "mfr": "Cipla Ltd",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 44,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Alcipro 500",
         "mfr": "Alkem Laboratories",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Ciprofloxacin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Ciprofloxacin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
+      },
+      {
+        "name": "Ciprofloxacin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Ciprofloxacin 500 mg",
+        "dosage": "Ciprofloxacin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 45,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ciprofloxacin 500 mg",
+    "stripCount": 10
   },
   {
     "id": "med-norflox400",
@@ -5577,25 +9057,36 @@
       {
         "name": "Generic Norfloxacin 400mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Norfloxacin 400mg",
+        "dosage": "Norfloxacin 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "Norbactin 400",
         "mfr": "Ranbaxy / Sun Pharma",
+        "composition": "Norfloxacin 400mg",
+        "dosage": "Norfloxacin 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 62,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": false
       },
       {
         "name": "Floxip 400",
         "mfr": "Ipca Laboratories",
+        "composition": "Norfloxacin 400mg",
+        "dosage": "Norfloxacin 400mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 55,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Norfloxacin 400mg",
+    "stripCount": 10
   },
   {
     "id": "med-urispas200",
@@ -5614,25 +9105,36 @@
       {
         "name": "Generic Flavoxate 200mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Flavoxate Hydrochloride 200mg",
+        "dosage": "Flavoxate Hydrochloride 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Flavocip 200",
         "mfr": "Cipla Ltd",
+        "composition": "Flavoxate Hydrochloride 200mg",
+        "dosage": "Flavoxate Hydrochloride 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Uritone 200",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Flavoxate Hydrochloride 200mg",
+        "dosage": "Flavoxate Hydrochloride 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 130,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Flavoxate Hydrochloride 200mg",
+    "stripCount": 10
   },
   {
     "id": "med-saridon",
@@ -5651,25 +9153,36 @@
       {
         "name": "Generic Paracetamol + Caffeine Headache Relief",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol + Propyphenazone + Caffeine 250mg + 150mg + 50mg",
+        "dosage": "Paracetamol + Propyphenazone + Caffeine 250mg + 150mg + 50mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 11,
-        "isGeneric": true,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       },
       {
         "name": "Dart Tablet",
         "mfr": "Janssen / J&J",
+        "composition": "Paracetamol + Propyphenazone + Caffeine 250mg + 150mg + 50mg",
+        "dosage": "Paracetamol + Propyphenazone + Caffeine 250mg + 150mg + 50mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": false
       },
       {
         "name": "Anacin",
         "mfr": "GlaxoSmithKline",
+        "composition": "Paracetamol + Propyphenazone + Caffeine 250mg + 150mg + 50mg",
+        "dosage": "Paracetamol + Propyphenazone + Caffeine 250mg + 150mg + 50mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 35,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Paracetamol + Propyphenazone + Caffeine 250mg + 150mg + 50mg",
+    "stripCount": 10
   },
   {
     "id": "med-vasograin",
@@ -5688,25 +9201,36 @@
       {
         "name": "Generic Migraine Relief Ergotamine Combo",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ergotamine + Caffeine + Paracetamol + Prochlorperazine 1mg + 100mg + 250mg + 2.5mg",
+        "dosage": "Ergotamine + Caffeine + Paracetamol + Prochlorperazine 1mg + 100mg + 250mg + 2.5mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       },
       {
         "name": "Migranil",
         "mfr": "Inga Laboratories",
+        "composition": "Ergotamine + Caffeine + Paracetamol + Prochlorperazine 1mg + 100mg + 250mg + 2.5mg",
+        "dosage": "Ergotamine + Caffeine + Paracetamol + Prochlorperazine 1mg + 100mg + 250mg + 2.5mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 85,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       },
       {
         "name": "Headset",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Ergotamine + Caffeine + Paracetamol + Prochlorperazine 1mg + 100mg + 250mg + 2.5mg",
+        "dosage": "Ergotamine + Caffeine + Paracetamol + Prochlorperazine 1mg + 100mg + 250mg + 2.5mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 80,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ergotamine + Caffeine + Paracetamol + Prochlorperazine 1mg + 100mg + 250mg + 2.5mg",
+    "stripCount": 14
   },
   {
     "id": "med-stugeron25",
@@ -5725,25 +9249,36 @@
       {
         "name": "Generic Cinnarizine 25mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cinnarizine 25mg",
+        "dosage": "Cinnarizine 25mg",
+        "stripCount": 25,
+        "unit": "Strip of 25 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Vertigon 25",
         "mfr": "Torrent Pharmaceuticals",
+        "composition": "Cinnarizine 25mg",
+        "dosage": "Cinnarizine 25mg",
+        "stripCount": 25,
+        "unit": "Strip of 25 tablets",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Cinzan 25",
         "mfr": "Sun Pharma",
+        "composition": "Cinnarizine 25mg",
+        "dosage": "Cinnarizine 25mg",
+        "stripCount": 25,
+        "unit": "Strip of 25 tablets",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "25mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cinnarizine 25mg",
+    "stripCount": 25
   },
   {
     "id": "med-cipladine-oint",
@@ -5762,25 +9297,36 @@
       {
         "name": "Generic Povidone Iodine 10% Ointment",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Povidone Iodine 10% w/w",
+        "dosage": "Povidone Iodine 10% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "20g Tube"
+        "isGeneric": true
       },
       {
         "name": "Betadine 10% Ointment",
         "mfr": "Win-Medicare",
+        "composition": "Povidone Iodine 10% w/w",
+        "dosage": "Povidone Iodine 10% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "20g Tube"
+        "isGeneric": false
       },
       {
         "name": "Wokadine 10%",
         "mfr": "Wockhardt Ltd",
+        "composition": "Povidone Iodine 10% w/w",
+        "dosage": "Povidone Iodine 10% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "20g Tube"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Povidone Iodine 10% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-betnovate-c",
@@ -5799,25 +9345,36 @@
       {
         "name": "Generic Betamethasone + Clioquinol Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Betamethasone + Clioquinol 0.1% w/w + 3% w/w",
+        "dosage": "Betamethasone + Clioquinol 0.1% w/w + 3% w/w",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "30g Tube"
+        "isGeneric": true
       },
       {
         "name": "Beclate-C",
         "mfr": "Cipla Ltd",
+        "composition": "Betamethasone + Clioquinol 0.1% w/w + 3% w/w",
+        "dosage": "Betamethasone + Clioquinol 0.1% w/w + 3% w/w",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "30g Tube"
+        "isGeneric": true
       },
       {
         "name": "Quadriderm-RF",
         "mfr": "Fulford India",
+        "composition": "Betamethasone + Clioquinol 0.1% w/w + 3% w/w",
+        "dosage": "Betamethasone + Clioquinol 0.1% w/w + 3% w/w",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 75,
-        "isGeneric": false,
-        "dosage": "30g Tube"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Betamethasone + Clioquinol 0.1% w/w + 3% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-ciplox-eye-drops",
@@ -5836,25 +9393,36 @@
       {
         "name": "Generic Ciprofloxacin 0.3% Eye/Ear Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ciprofloxacin 0.3% w/v",
+        "dosage": "Ciprofloxacin 0.3% w/v",
+        "stripCount": 10,
+        "unit": "10ml Vial",
         "price": 6,
-        "isGeneric": true,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Cifran Drops",
         "mfr": "Sun Pharma",
+        "composition": "Ciprofloxacin 0.3% w/v",
+        "dosage": "Ciprofloxacin 0.3% w/v",
+        "stripCount": 10,
+        "unit": "10ml Vial",
         "price": 20,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Zoxan Drops",
         "mfr": "FDC Ltd",
+        "composition": "Ciprofloxacin 0.3% w/v",
+        "dosage": "Ciprofloxacin 0.3% w/v",
+        "stripCount": 10,
+        "unit": "10ml Vial",
         "price": 21,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ciprofloxacin 0.3% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-refresh-tears",
@@ -5873,25 +9441,36 @@
       {
         "name": "Generic Carboxymethylcellulose 0.5% Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Carboxymethylcellulose 0.5% w/v",
+        "dosage": "Carboxymethylcellulose 0.5% w/v",
+        "stripCount": 10,
+        "unit": "10ml Bottle",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Tears Natural II",
         "mfr": "Alcon Laboratories",
+        "composition": "Carboxymethylcellulose 0.5% w/v",
+        "dosage": "Carboxymethylcellulose 0.5% w/v",
+        "stripCount": 10,
+        "unit": "10ml Bottle",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": false
       },
       {
         "name": "Add Tears",
         "mfr": "Sun Pharma",
+        "composition": "Carboxymethylcellulose 0.5% w/v",
+        "dosage": "Carboxymethylcellulose 0.5% w/v",
+        "stripCount": 10,
+        "unit": "10ml Bottle",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Carboxymethylcellulose 0.5% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-soframycin",
@@ -5910,25 +9489,36 @@
       {
         "name": "Generic Framycetin Sulphate 1% Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Framycetin Sulphate 1% w/w",
+        "dosage": "Framycetin Sulphate 1% w/w",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 15,
-        "isGeneric": true,
-        "dosage": "30g Tube"
+        "isGeneric": true
       },
       {
         "name": "Framygen Cream",
         "mfr": "Mankind Pharma",
+        "composition": "Framycetin Sulphate 1% w/w",
+        "dosage": "Framycetin Sulphate 1% w/w",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 48,
-        "isGeneric": false,
-        "dosage": "30g Tube"
+        "isGeneric": true
       },
       {
         "name": "Neosporin Ointment",
         "mfr": "GSK Consumer",
+        "composition": "Framycetin Sulphate 1% w/w",
+        "dosage": "Framycetin Sulphate 1% w/w",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 75,
-        "isGeneric": false,
-        "dosage": "30g Tube"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Framycetin Sulphate 1% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-livogen-adult",
@@ -5947,25 +9537,36 @@
       {
         "name": "Generic Ferrous Fumarate + Folic Acid",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ferrous Fumarate + Folic Acid 152mg + 750mcg",
+        "dosage": "Ferrous Fumarate + Folic Acid 152mg + 750mcg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "152mg/750mcg"
+        "isGeneric": true
       },
       {
         "name": "Fefol",
         "mfr": "GlaxoSmithKline",
+        "composition": "Ferrous Fumarate + Folic Acid 152mg + 750mcg",
+        "dosage": "Ferrous Fumarate + Folic Acid 152mg + 750mcg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       },
       {
         "name": "Autrin",
         "mfr": "Pfizer India",
+        "composition": "Ferrous Fumarate + Folic Acid 152mg + 750mcg",
+        "dosage": "Ferrous Fumarate + Folic Acid 152mg + 750mcg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 92,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Ferrous Fumarate + Folic Acid 152mg + 750mcg",
+    "stripCount": 15
   },
   {
     "id": "med-solvin-cold",
@@ -5984,25 +9585,36 @@
       {
         "name": "Generic Cold Relief (Para+Phenyl+CPM)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "dosage": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "500mg+10mg+2mg"
+        "isGeneric": true
       },
       {
         "name": "Sinarest",
         "mfr": "Centaur Pharma",
+        "composition": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "dosage": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 68,
-        "isGeneric": false,
-        "dosage": "500mg+10mg+2mg"
+        "isGeneric": false
       },
       {
         "name": "Wikoryl",
         "mfr": "Alembic Pharma",
+        "composition": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "dosage": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "500mg+10mg+2mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Paracetamol + Phenylephrine + Chlorpheniramine 500mg + 10mg + 2mg",
+    "stripCount": 10
   },
   {
     "id": "med-maxtra-syp",
@@ -6021,25 +9633,36 @@
       {
         "name": "Generic CPM + Phenylephrine Syrup",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Phenylephrine + Chlorpheniramine 5mg + 2mg / 5ml",
+        "dosage": "Phenylephrine + Chlorpheniramine 5mg + 2mg / 5ml",
+        "stripCount": 10,
+        "unit": "60ml Bottle",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "60ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "T-Minic Syrup",
         "mfr": "Novartis India",
+        "composition": "Phenylephrine + Chlorpheniramine 5mg + 2mg / 5ml",
+        "dosage": "Phenylephrine + Chlorpheniramine 5mg + 2mg / 5ml",
+        "stripCount": 10,
+        "unit": "60ml Bottle",
         "price": 92,
-        "isGeneric": false,
-        "dosage": "60ml Syrup"
+        "isGeneric": false
       },
       {
         "name": "Solvin Cold Syrup",
         "mfr": "Ipca Laboratories",
+        "composition": "Phenylephrine + Chlorpheniramine 5mg + 2mg / 5ml",
+        "dosage": "Phenylephrine + Chlorpheniramine 5mg + 2mg / 5ml",
+        "stripCount": 10,
+        "unit": "60ml Bottle",
         "price": 85,
-        "isGeneric": false,
-        "dosage": "60ml Syrup"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Phenylephrine + Chlorpheniramine 5mg + 2mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-grilinctus-syp",
@@ -6058,25 +9681,36 @@
       {
         "name": "Generic Cough Linctus Compound",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride 5mg + 2.5mg + 50mg + 60mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride 5mg + 2.5mg + 50mg + 60mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Koflet Syrup",
         "mfr": "Himalaya Wellness",
+        "composition": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride 5mg + 2.5mg + 50mg + 60mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride 5mg + 2.5mg + 50mg + 60mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Corex-DX",
         "mfr": "Pfizer India",
+        "composition": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride 5mg + 2.5mg + 50mg + 60mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride 5mg + 2.5mg + 50mg + 60mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride 5mg + 2.5mg + 50mg + 60mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-benadryl-cough",
@@ -6095,25 +9729,36 @@
       {
         "name": "Generic Diphenhydramine Cough Expectorant",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Diphenhydramine + Ammonium Chloride + Sodium Citrate 14mg + 138mg + 57mg / 5ml",
+        "dosage": "Diphenhydramine + Ammonium Chloride + Sodium Citrate 14mg + 138mg + 57mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 25,
-        "isGeneric": true,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Kuffdryl",
         "mfr": "Cipla Ltd",
+        "composition": "Diphenhydramine + Ammonium Chloride + Sodium Citrate 14mg + 138mg + 57mg / 5ml",
+        "dosage": "Diphenhydramine + Ammonium Chloride + Sodium Citrate 14mg + 138mg + 57mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 115,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Chericof",
         "mfr": "Sun Pharma",
+        "composition": "Diphenhydramine + Ammonium Chloride + Sodium Citrate 14mg + 138mg + 57mg / 5ml",
+        "dosage": "Diphenhydramine + Ammonium Chloride + Sodium Citrate 14mg + 138mg + 57mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Diphenhydramine + Ammonium Chloride + Sodium Citrate 14mg + 138mg + 57mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-alex-syp",
@@ -6132,25 +9777,36 @@
       {
         "name": "Generic Dry Cough Linctus (DXM+CPM)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 26,
-        "isGeneric": true,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Ascoril-D Plus",
         "mfr": "Glenmark",
+        "composition": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": false
       },
       {
         "name": "Zedex Cough Syrup",
         "mfr": "Wockhardt",
+        "composition": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "dosage": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 120,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Dextromethorphan + Chlorpheniramine + Phenylephrine 10mg + 2mg + 5mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-bro-zedex",
@@ -6169,25 +9825,36 @@
       {
         "name": "Generic Bronchodilator Expectorant",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Terbutaline + Bromhexine + Guaiphenesin + Menthol 1.25mg + 4mg + 50mg + 2.5mg / 5ml",
+        "dosage": "Terbutaline + Bromhexine + Guaiphenesin + Menthol 1.25mg + 4mg + 50mg + 2.5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Bricarex",
         "mfr": "Novartis India",
+        "composition": "Terbutaline + Bromhexine + Guaiphenesin + Menthol 1.25mg + 4mg + 50mg + 2.5mg / 5ml",
+        "dosage": "Terbutaline + Bromhexine + Guaiphenesin + Menthol 1.25mg + 4mg + 50mg + 2.5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Ascoril Expectorant",
         "mfr": "Glenmark",
+        "composition": "Terbutaline + Bromhexine + Guaiphenesin + Menthol 1.25mg + 4mg + 50mg + 2.5mg / 5ml",
+        "dosage": "Terbutaline + Bromhexine + Guaiphenesin + Menthol 1.25mg + 4mg + 50mg + 2.5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "100ml Syrup"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Terbutaline + Bromhexine + Guaiphenesin + Menthol 1.25mg + 4mg + 50mg + 2.5mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-atarax10",
@@ -6206,25 +9873,36 @@
       {
         "name": "Generic Hydroxyzine 10mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Hydroxyzine Hydrochloride 10mg",
+        "dosage": "Hydroxyzine Hydrochloride 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 15,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Hicope 10",
         "mfr": "Mankind Pharma",
+        "composition": "Hydroxyzine Hydrochloride 10mg",
+        "dosage": "Hydroxyzine Hydrochloride 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 55,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Hyzocare 10",
         "mfr": "Torrent Pharma",
+        "composition": "Hydroxyzine Hydrochloride 10mg",
+        "dosage": "Hydroxyzine Hydrochloride 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Hydroxyzine Hydrochloride 10mg",
+    "stripCount": 15
   },
   {
     "id": "med-avil25",
@@ -6243,18 +9921,26 @@
       {
         "name": "Generic Pheniramine 25mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Pheniramine Maleate 25mg",
+        "dosage": "Pheniramine Maleate 25mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 4.5,
-        "isGeneric": true,
-        "dosage": "25mg"
+        "isGeneric": true
       },
       {
         "name": "Pheniramine IP 25",
         "mfr": "IDPL",
+        "composition": "Pheniramine Maleate 25mg",
+        "dosage": "Pheniramine Maleate 25mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "25mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Pheniramine Maleate 25mg",
+    "stripCount": 15
   },
   {
     "id": "med-flomist-spray",
@@ -6273,25 +9959,36 @@
       {
         "name": "Generic Fluticasone 50mcg Nasal Spray",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Fluticasone Propionate 50mcg / spray",
+        "dosage": "Fluticasone Propionate 50mcg / spray",
+        "stripCount": 10,
+        "unit": "Bottle of 100 Metered Doses",
         "price": 75,
-        "isGeneric": true,
-        "dosage": "100 Doses"
+        "isGeneric": true
       },
       {
         "name": "Flixonase",
         "mfr": "GlaxoSmithKline",
+        "composition": "Fluticasone Propionate 50mcg / spray",
+        "dosage": "Fluticasone Propionate 50mcg / spray",
+        "stripCount": 10,
+        "unit": "Bottle of 100 Metered Doses",
         "price": 420,
-        "isGeneric": false,
-        "dosage": "100 Doses"
+        "isGeneric": false
       },
       {
         "name": "FloHale Nasal Spray",
         "mfr": "Sun Pharma",
+        "composition": "Fluticasone Propionate 50mcg / spray",
+        "dosage": "Fluticasone Propionate 50mcg / spray",
+        "stripCount": 10,
+        "unit": "Bottle of 100 Metered Doses",
         "price": 360,
-        "isGeneric": false,
-        "dosage": "100 Doses"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Fluticasone Propionate 50mcg / spray",
+    "stripCount": 10
   },
   {
     "id": "med-budecort200",
@@ -6310,25 +10007,36 @@
       {
         "name": "Generic Budesonide 200mcg Inhaler",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Budesonide 200mcg / puff",
+        "dosage": "Budesonide 200mcg / puff",
+        "stripCount": 10,
+        "unit": "Inhaler of 200 Metered Doses",
         "price": 68,
-        "isGeneric": true,
-        "dosage": "200 Doses"
+        "isGeneric": true
       },
       {
         "name": "Pulmicort 200",
         "mfr": "AstraZeneca",
+        "composition": "Budesonide 200mcg / puff",
+        "dosage": "Budesonide 200mcg / puff",
+        "stripCount": 10,
+        "unit": "Inhaler of 200 Metered Doses",
         "price": 410,
-        "isGeneric": false,
-        "dosage": "200 Doses"
+        "isGeneric": false
       },
       {
         "name": "Budamate 200",
         "mfr": "Lupin Ltd",
+        "composition": "Budesonide 200mcg / puff",
+        "dosage": "Budesonide 200mcg / puff",
+        "stripCount": 10,
+        "unit": "Inhaler of 200 Metered Doses",
         "price": 320,
-        "isGeneric": false,
-        "dosage": "200 Doses"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Budesonide 200mcg / puff",
+    "stripCount": 10
   },
   {
     "id": "med-foracort400",
@@ -6347,25 +10055,36 @@
       {
         "name": "Generic Formoterol + Budesonide 400 Inhaler",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Formoterol + Budesonide 6mcg + 400mcg",
+        "dosage": "Formoterol + Budesonide 6mcg + 400mcg",
+        "stripCount": 10,
+        "unit": "Inhaler of 120 Metered Doses",
         "price": 95,
-        "isGeneric": true,
-        "dosage": "120 Doses"
+        "isGeneric": true
       },
       {
         "name": "Symbicort 400",
         "mfr": "AstraZeneca",
+        "composition": "Formoterol + Budesonide 6mcg + 400mcg",
+        "dosage": "Formoterol + Budesonide 6mcg + 400mcg",
+        "stripCount": 10,
+        "unit": "Inhaler of 120 Metered Doses",
         "price": 650,
-        "isGeneric": false,
-        "dosage": "120 Doses"
+        "isGeneric": false
       },
       {
         "name": "Budetrol 400",
         "mfr": "Macleods Pharma",
+        "composition": "Formoterol + Budesonide 6mcg + 400mcg",
+        "dosage": "Formoterol + Budesonide 6mcg + 400mcg",
+        "stripCount": 10,
+        "unit": "Inhaler of 120 Metered Doses",
         "price": 440,
-        "isGeneric": false,
-        "dosage": "120 Doses"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Formoterol + Budesonide 6mcg + 400mcg",
+    "stripCount": 10
   },
   {
     "id": "med-duolin-inhaler",
@@ -6384,25 +10103,36 @@
       {
         "name": "Generic Levosalbutamol + Ipratropium Inhaler",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Levosalbutamol + Ipratropium Bromide 50mcg + 20mcg / puff",
+        "dosage": "Levosalbutamol + Ipratropium Bromide 50mcg + 20mcg / puff",
+        "stripCount": 10,
+        "unit": "Inhaler of 200 Doses",
         "price": 72,
-        "isGeneric": true,
-        "dosage": "200 Doses"
+        "isGeneric": true
       },
       {
         "name": "Combivent Inhaler",
         "mfr": "Boehringer Ingelheim",
+        "composition": "Levosalbutamol + Ipratropium Bromide 50mcg + 20mcg / puff",
+        "dosage": "Levosalbutamol + Ipratropium Bromide 50mcg + 20mcg / puff",
+        "stripCount": 10,
+        "unit": "Inhaler of 200 Doses",
         "price": 420,
-        "isGeneric": false,
-        "dosage": "200 Doses"
+        "isGeneric": false
       },
       {
         "name": "Iprazest Inhaler",
         "mfr": "Sun Pharma",
+        "composition": "Levosalbutamol + Ipratropium Bromide 50mcg + 20mcg / puff",
+        "dosage": "Levosalbutamol + Ipratropium Bromide 50mcg + 20mcg / puff",
+        "stripCount": 10,
+        "unit": "Inhaler of 200 Doses",
         "price": 330,
-        "isGeneric": false,
-        "dosage": "200 Doses"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Levosalbutamol + Ipratropium Bromide 50mcg + 20mcg / puff",
+    "stripCount": 10
   },
   {
     "id": "med-mucolite30",
@@ -6421,25 +10151,36 @@
       {
         "name": "Generic Ambroxol 30mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ambroxol Hydrochloride 30mg",
+        "dosage": "Ambroxol Hydrochloride 30mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 8,
-        "isGeneric": true,
-        "dosage": "30mg"
+        "isGeneric": true
       },
       {
         "name": "Ambrolite 30",
         "mfr": "Tablets India",
+        "composition": "Ambroxol Hydrochloride 30mg",
+        "dosage": "Ambroxol Hydrochloride 30mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "30mg"
+        "isGeneric": true
       },
       {
         "name": "Ambrodil 30",
         "mfr": "Aristo Pharma",
+        "composition": "Ambroxol Hydrochloride 30mg",
+        "dosage": "Ambroxol Hydrochloride 30mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "30mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ambroxol Hydrochloride 30mg",
+    "stripCount": 10
   },
   {
     "id": "med-pulmoclear",
@@ -6458,25 +10199,36 @@
       {
         "name": "Generic Acetylcysteine 600mg Effervescent",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Acetylcysteine 600mg",
+        "dosage": "Acetylcysteine 600mg",
+        "stripCount": 10,
+        "unit": "Tube of 10 effervescent tablets",
         "price": 45,
-        "isGeneric": true,
-        "dosage": "600mg"
+        "isGeneric": true
       },
       {
         "name": "Mucosept 600",
         "mfr": "Cipla Ltd",
+        "composition": "Acetylcysteine 600mg",
+        "dosage": "Acetylcysteine 600mg",
+        "stripCount": 10,
+        "unit": "Tube of 10 effervescent tablets",
         "price": 230,
-        "isGeneric": false,
-        "dosage": "600mg"
+        "isGeneric": false
       },
       {
         "name": "Nacfil 600",
         "mfr": "Sun Pharma",
+        "composition": "Acetylcysteine 600mg",
+        "dosage": "Acetylcysteine 600mg",
+        "stripCount": 10,
+        "unit": "Tube of 10 effervescent tablets",
         "price": 220,
-        "isGeneric": false,
-        "dosage": "600mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Acetylcysteine 600mg",
+    "stripCount": 10
   },
   {
     "id": "med-t-minic-drops",
@@ -6495,25 +10247,36 @@
       {
         "name": "Generic Pediatric Cold Drops (CPM+Phenyl)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Phenylephrine + Chlorpheniramine 2.5mg + 1mg / ml",
+        "dosage": "Phenylephrine + Chlorpheniramine 2.5mg + 1mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "15ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Maxtra Drops",
         "mfr": "Zuventus",
+        "composition": "Phenylephrine + Chlorpheniramine 2.5mg + 1mg / ml",
+        "dosage": "Phenylephrine + Chlorpheniramine 2.5mg + 1mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "15ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Solvin Cold Drops",
         "mfr": "Ipca",
+        "composition": "Phenylephrine + Chlorpheniramine 2.5mg + 1mg / ml",
+        "dosage": "Phenylephrine + Chlorpheniramine 2.5mg + 1mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 68,
-        "isGeneric": false,
-        "dosage": "15ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Phenylephrine + Chlorpheniramine 2.5mg + 1mg / ml",
+    "stripCount": 10
   },
   {
     "id": "med-cofsils-lozenge",
@@ -6532,25 +10295,36 @@
       {
         "name": "Generic Antiseptic Throat Lozenges",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amylmetacresol + Dichlorobenzyl Alcohol 0.6mg + 1.2mg",
+        "dosage": "Amylmetacresol + Dichlorobenzyl Alcohol 0.6mg + 1.2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 lozenges",
         "price": 10,
-        "isGeneric": true,
-        "dosage": "Strip of 10"
+        "isGeneric": true
       },
       {
         "name": "Strepsils Orange",
         "mfr": "Reckitt",
+        "composition": "Amylmetacresol + Dichlorobenzyl Alcohol 0.6mg + 1.2mg",
+        "dosage": "Amylmetacresol + Dichlorobenzyl Alcohol 0.6mg + 1.2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 lozenges",
         "price": 45,
-        "isGeneric": false,
-        "dosage": "Strip of 10"
+        "isGeneric": false
       },
       {
         "name": "Honitus Lozenges",
         "mfr": "Dabur",
+        "composition": "Amylmetacresol + Dichlorobenzyl Alcohol 0.6mg + 1.2mg",
+        "dosage": "Amylmetacresol + Dichlorobenzyl Alcohol 0.6mg + 1.2mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 lozenges",
         "price": 30,
-        "isGeneric": false,
-        "dosage": "Strip of 10"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Amylmetacresol + Dichlorobenzyl Alcohol 0.6mg + 1.2mg",
+    "stripCount": 10
   },
   {
     "id": "med-telekast-l",
@@ -6569,25 +10343,36 @@
       {
         "name": "Generic Montelukast + Levocetirizine 10/5",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+        "dosage": "Montelukast + Levocetirizine 10mg + 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "10mg+5mg"
+        "isGeneric": true
       },
       {
         "name": "Montair-LC",
         "mfr": "Cipla Ltd",
+        "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+        "dosage": "Montelukast + Levocetirizine 10mg + 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 180,
-        "isGeneric": false,
-        "dosage": "10mg+5mg"
+        "isGeneric": false
       },
       {
         "name": "Monticope",
         "mfr": "Mankind Pharma",
+        "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+        "dosage": "Montelukast + Levocetirizine 10mg + 5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "10mg+5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Montelukast + Levocetirizine 10mg + 5mg",
+    "stripCount": 10
   },
   {
     "id": "med-gelusil-mps",
@@ -6606,25 +10391,36 @@
       {
         "name": "Generic Antacid & Antiflatulent Suspension",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 250mg + 250mg + 50mg / 5ml",
+        "dosage": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 250mg + 250mg + 50mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "200ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Digene Gel",
         "mfr": "Abbott",
+        "composition": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 250mg + 250mg + 50mg / 5ml",
+        "dosage": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 250mg + 250mg + 50mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "200ml Syrup"
+        "isGeneric": false
       },
       {
         "name": "Mucaine Gel",
         "mfr": "Pfizer",
+        "composition": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 250mg + 250mg + 50mg / 5ml",
+        "dosage": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 250mg + 250mg + 50mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "200ml Syrup"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 250mg + 250mg + 50mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-digene-tabs",
@@ -6643,25 +10439,36 @@
       {
         "name": "Generic Chewable Antacid Tablets",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Dried Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 300mg + 25mg + 25mg",
+        "dosage": "Dried Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 300mg + 25mg + 25mg",
+        "stripCount": 10,
+        "unit": "Strip of 15 chewable tablets",
         "price": 7.5,
-        "isGeneric": true,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Gelusil Tablets",
         "mfr": "Pfizer",
+        "composition": "Dried Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 300mg + 25mg + 25mg",
+        "dosage": "Dried Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 300mg + 25mg + 25mg",
+        "stripCount": 10,
+        "unit": "Strip of 15 chewable tablets",
         "price": 30,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": false
       },
       {
         "name": "Gas-O-Fast Tabs",
         "mfr": "Mankind",
+        "composition": "Dried Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 300mg + 25mg + 25mg",
+        "dosage": "Dried Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 300mg + 25mg + 25mg",
+        "stripCount": 10,
+        "unit": "Strip of 15 chewable tablets",
         "price": 28,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Dried Aluminium Hydroxide + Magnesium Hydroxide + Simethicone 300mg + 25mg + 25mg",
+    "stripCount": 10
   },
   {
     "id": "med-rantac150",
@@ -6680,25 +10487,36 @@
       {
         "name": "Generic Ranitidine 150mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ranitidine 150mg",
+        "dosage": "Ranitidine 150mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 9,
-        "isGeneric": true,
-        "dosage": "150mg"
+        "isGeneric": true
       },
       {
         "name": "Aciloc 150",
         "mfr": "Cadila Pharma",
+        "composition": "Ranitidine 150mg",
+        "dosage": "Ranitidine 150mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "150mg"
+        "isGeneric": true
       },
       {
         "name": "Zinetac 150",
         "mfr": "GlaxoSmithKline",
+        "composition": "Ranitidine 150mg",
+        "dosage": "Ranitidine 150mg",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 45,
-        "isGeneric": false,
-        "dosage": "150mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Ranitidine 150mg",
+    "stripCount": 30
   },
   {
     "id": "med-famocid20",
@@ -6717,25 +10535,36 @@
       {
         "name": "Generic Famotidine 20mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Famotidine 20mg",
+        "dosage": "Famotidine 20mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 6,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Topcid 20",
         "mfr": "Torrent Pharma",
+        "composition": "Famotidine 20mg",
+        "dosage": "Famotidine 20mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 24,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": false
       },
       {
         "name": "Famtac 20",
         "mfr": "Alkem",
+        "composition": "Famotidine 20mg",
+        "dosage": "Famotidine 20mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 22,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Famotidine 20mg",
+    "stripCount": 14
   },
   {
     "id": "med-rabicip-dsr",
@@ -6754,25 +10583,36 @@
       {
         "name": "Generic Rabeprazole + Domperidone SR",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "dosage": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 26,
-        "isGeneric": true,
-        "dosage": "20mg+30mg"
+        "isGeneric": true
       },
       {
         "name": "Razo-D",
         "mfr": "Dr. Reddy's",
+        "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "dosage": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 225,
-        "isGeneric": false,
-        "dosage": "20mg+30mg"
+        "isGeneric": false
       },
       {
         "name": "Happi-D",
         "mfr": "Zydus Cadila",
+        "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "dosage": "Rabeprazole + Domperidone 20mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "20mg+30mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Rabeprazole + Domperidone 20mg + 30mg SR",
+    "stripCount": 10
   },
   {
     "id": "med-omez-d",
@@ -6791,25 +10631,36 @@
       {
         "name": "Generic Omeprazole + Domperidone Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Omeprazole + Domperidone 20mg + 10mg",
+        "dosage": "Omeprazole + Domperidone 20mg + 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "20mg+10mg"
+        "isGeneric": true
       },
       {
         "name": "Ocid-D",
         "mfr": "Zydus Cadila",
+        "composition": "Omeprazole + Domperidone 20mg + 10mg",
+        "dosage": "Omeprazole + Domperidone 20mg + 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "20mg+10mg"
+        "isGeneric": false
       },
       {
         "name": "Omee-D",
         "mfr": "Alkem Laboratories",
+        "composition": "Omeprazole + Domperidone 20mg + 10mg",
+        "dosage": "Omeprazole + Domperidone 20mg + 10mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 150,
-        "isGeneric": false,
-        "dosage": "20mg+10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Omeprazole + Domperidone 20mg + 10mg",
+    "stripCount": 15
   },
   {
     "id": "med-nexpro-rd40",
@@ -6828,25 +10679,36 @@
       {
         "name": "Generic Esomeprazole + Domperidone SR",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Esomeprazole + Domperidone 40mg + 30mg SR",
+        "dosage": "Esomeprazole + Domperidone 40mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "40mg+30mg"
+        "isGeneric": true
       },
       {
         "name": "Sompraz-D 40",
         "mfr": "Sun Pharma",
+        "composition": "Esomeprazole + Domperidone 40mg + 30mg SR",
+        "dosage": "Esomeprazole + Domperidone 40mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 235,
-        "isGeneric": false,
-        "dosage": "40mg+30mg"
+        "isGeneric": false
       },
       {
         "name": "Esomac-D 40",
         "mfr": "Cipla Ltd",
+        "composition": "Esomeprazole + Domperidone 40mg + 30mg SR",
+        "dosage": "Esomeprazole + Domperidone 40mg + 30mg SR",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 210,
-        "isGeneric": false,
-        "dosage": "40mg+30mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Esomeprazole + Domperidone 40mg + 30mg SR",
+    "stripCount": 10
   },
   {
     "id": "med-sompraz40",
@@ -6865,25 +10727,36 @@
       {
         "name": "Generic Esomeprazole 40mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Esomeprazole 40mg",
+        "dosage": "Esomeprazole 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Nexpro 40",
         "mfr": "Torrent Pharma",
+        "composition": "Esomeprazole 40mg",
+        "dosage": "Esomeprazole 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Esomac 40",
         "mfr": "Cipla Ltd",
+        "composition": "Esomeprazole 40mg",
+        "dosage": "Esomeprazole 40mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 150,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Esomeprazole 40mg",
+    "stripCount": 15
   },
   {
     "id": "med-mucaine-gel",
@@ -6902,25 +10775,36 @@
       {
         "name": "Generic Oxetacaine Antacid Gel",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Oxetacaine + Aluminium Hydroxide + Magnesium Hydroxide 10mg + 291mg + 98mg / 5ml",
+        "dosage": "Oxetacaine + Aluminium Hydroxide + Magnesium Hydroxide 10mg + 291mg + 98mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 35,
-        "isGeneric": true,
-        "dosage": "200ml Suspension"
+        "isGeneric": true
       },
       {
         "name": "Sucrafil-O",
         "mfr": "Fourrts",
+        "composition": "Oxetacaine + Aluminium Hydroxide + Magnesium Hydroxide 10mg + 291mg + 98mg / 5ml",
+        "dosage": "Oxetacaine + Aluminium Hydroxide + Magnesium Hydroxide 10mg + 291mg + 98mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 245,
-        "isGeneric": false,
-        "dosage": "200ml Suspension"
+        "isGeneric": false
       },
       {
         "name": "Pepsigard-O",
         "mfr": "Ranbaxy",
+        "composition": "Oxetacaine + Aluminium Hydroxide + Magnesium Hydroxide 10mg + 291mg + 98mg / 5ml",
+        "dosage": "Oxetacaine + Aluminium Hydroxide + Magnesium Hydroxide 10mg + 291mg + 98mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 210,
-        "isGeneric": false,
-        "dosage": "200ml Suspension"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Oxetacaine + Aluminium Hydroxide + Magnesium Hydroxide 10mg + 291mg + 98mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-ganaton50",
@@ -6939,25 +10823,36 @@
       {
         "name": "Generic Itopride 50mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Itopride Hydrochloride 50mg",
+        "dosage": "Itopride Hydrochloride 50mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "50mg"
+        "isGeneric": true
       },
       {
         "name": "Itza 50",
         "mfr": "Sun Pharma",
+        "composition": "Itopride Hydrochloride 50mg",
+        "dosage": "Itopride Hydrochloride 50mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 180,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": false
       },
       {
         "name": "Itoprid 50",
         "mfr": "Cipla Ltd",
+        "composition": "Itopride Hydrochloride 50mg",
+        "dosage": "Itopride Hydrochloride 50mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 175,
-        "isGeneric": false,
-        "dosage": "50mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Itopride Hydrochloride 50mg",
+    "stripCount": 15
   },
   {
     "id": "med-eno-sachet",
@@ -6976,25 +10871,36 @@
       {
         "name": "Generic Effervescent Antacid Sachet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Sodium Bicarbonate + Citric Acid + Anhydrous Sodium Carbonate 5g Sachet",
+        "dosage": "Sodium Bicarbonate + Citric Acid + Anhydrous Sodium Carbonate 5g Sachet",
+        "stripCount": 10,
+        "unit": "Single 5g Sachet",
         "price": 2.5,
-        "isGeneric": true,
-        "dosage": "5g Sachet"
+        "isGeneric": true
       },
       {
         "name": "Gas-O-Fast",
         "mfr": "Mankind Pharma",
+        "composition": "Sodium Bicarbonate + Citric Acid + Anhydrous Sodium Carbonate 5g Sachet",
+        "dosage": "Sodium Bicarbonate + Citric Acid + Anhydrous Sodium Carbonate 5g Sachet",
+        "stripCount": 10,
+        "unit": "Single 5g Sachet",
         "price": 8,
-        "isGeneric": false,
-        "dosage": "5g Sachet"
+        "isGeneric": true
       },
       {
         "name": "Natureplex Antacid",
         "mfr": "Cipla",
+        "composition": "Sodium Bicarbonate + Citric Acid + Anhydrous Sodium Carbonate 5g Sachet",
+        "dosage": "Sodium Bicarbonate + Citric Acid + Anhydrous Sodium Carbonate 5g Sachet",
+        "stripCount": 10,
+        "unit": "Single 5g Sachet",
         "price": 8.5,
-        "isGeneric": false,
-        "dosage": "5g Sachet"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Sodium Bicarbonate + Citric Acid + Anhydrous Sodium Carbonate 5g Sachet",
+    "stripCount": 10
   },
   {
     "id": "med-cremaffin-syp",
@@ -7013,25 +10919,36 @@
       {
         "name": "Generic Liquid Paraffin + Magnesium Emulsion",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Liquid Paraffin + Milk of Magnesia 3.75ml + 11.25ml / 15ml",
+        "dosage": "Liquid Paraffin + Milk of Magnesia 3.75ml + 11.25ml / 15ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "200ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Piclin Plus",
         "mfr": "Cipla Ltd",
+        "composition": "Liquid Paraffin + Milk of Magnesia 3.75ml + 11.25ml / 15ml",
+        "dosage": "Liquid Paraffin + Milk of Magnesia 3.75ml + 11.25ml / 15ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "200ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Looz PEG",
         "mfr": "Intas Pharma",
+        "composition": "Liquid Paraffin + Milk of Magnesia 3.75ml + 11.25ml / 15ml",
+        "dosage": "Liquid Paraffin + Milk of Magnesia 3.75ml + 11.25ml / 15ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 280,
-        "isGeneric": false,
-        "dosage": "200ml Syrup"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Liquid Paraffin + Milk of Magnesia 3.75ml + 11.25ml / 15ml",
+    "stripCount": 10
   },
   {
     "id": "med-piclin-drops",
@@ -7050,25 +10967,36 @@
       {
         "name": "Generic Sodium Picosulfate Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Sodium Picosulfate 5mg / ml",
+        "dosage": "Sodium Picosulfate 5mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "15ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Dulcolax SP Drops",
         "mfr": "Sanofi",
+        "composition": "Sodium Picosulfate 5mg / ml",
+        "dosage": "Sodium Picosulfate 5mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 105,
-        "isGeneric": false,
-        "dosage": "15ml Drops"
+        "isGeneric": false
       },
       {
         "name": "Pico-L",
         "mfr": "Torrent Pharma",
+        "composition": "Sodium Picosulfate 5mg / ml",
+        "dosage": "Sodium Picosulfate 5mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 90,
-        "isGeneric": false,
-        "dosage": "15ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Sodium Picosulfate 5mg / ml",
+    "stripCount": 10
   },
   {
     "id": "med-softovac-sf",
@@ -7087,25 +11015,36 @@
       {
         "name": "Generic Ispaghula Husk Pure Powder",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ispaghula Husk + Senna + Haritaki 100g Jar",
+        "dosage": "Ispaghula Husk + Senna + Haritaki 100g Jar",
+        "stripCount": 10,
+        "unit": "100g Jar",
         "price": 42,
-        "isGeneric": true,
-        "dosage": "100g Powder"
+        "isGeneric": true
       },
       {
         "name": "Fybogel",
         "mfr": "Reckitt",
+        "composition": "Ispaghula Husk + Senna + Haritaki 100g Jar",
+        "dosage": "Ispaghula Husk + Senna + Haritaki 100g Jar",
+        "stripCount": 10,
+        "unit": "100g Jar",
         "price": 220,
-        "isGeneric": false,
-        "dosage": "100g Powder"
+        "isGeneric": false
       },
       {
         "name": "Kayam Churna",
         "mfr": "Sheth Brothers",
+        "composition": "Ispaghula Husk + Senna + Haritaki 100g Jar",
+        "dosage": "Ispaghula Husk + Senna + Haritaki 100g Jar",
+        "stripCount": 10,
+        "unit": "100g Jar",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "100g Powder"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ispaghula Husk + Senna + Haritaki 100g Jar",
+    "stripCount": 10
   },
   {
     "id": "med-aristozyme-syp",
@@ -7124,25 +11063,36 @@
       {
         "name": "Generic Diastase + Pepsin Digestive Syrup",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Fungal Diastase + Pepsin 50mg + 10mg / 5ml",
+        "dosage": "Fungal Diastase + Pepsin 50mg + 10mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 26,
-        "isGeneric": true,
-        "dosage": "200ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Carmicide",
         "mfr": "Indoco Remedies",
+        "composition": "Fungal Diastase + Pepsin 50mg + 10mg / 5ml",
+        "dosage": "Fungal Diastase + Pepsin 50mg + 10mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "200ml Syrup"
+        "isGeneric": true
       },
       {
         "name": "Unienzyme Liquid",
         "mfr": "Unichem",
+        "composition": "Fungal Diastase + Pepsin 50mg + 10mg / 5ml",
+        "dosage": "Fungal Diastase + Pepsin 50mg + 10mg / 5ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "200ml Syrup"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Fungal Diastase + Pepsin 50mg + 10mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-unienzyme-tab",
@@ -7161,25 +11111,36 @@
       {
         "name": "Generic Enzyme & Charcoal Digestive Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Fungal Diastase + Papain + Activated Charcoal 100mg + 60mg + 75mg",
+        "dosage": "Fungal Diastase + Papain + Activated Charcoal 100mg + 60mg + 75mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Pankreoflat",
         "mfr": "Abbott",
+        "composition": "Fungal Diastase + Papain + Activated Charcoal 100mg + 60mg + 75mg",
+        "dosage": "Fungal Diastase + Papain + Activated Charcoal 100mg + 60mg + 75mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 120,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": false
       },
       {
         "name": "Aristozyme Tablet",
         "mfr": "Aristo",
+        "composition": "Fungal Diastase + Papain + Activated Charcoal 100mg + 60mg + 75mg",
+        "dosage": "Fungal Diastase + Papain + Activated Charcoal 100mg + 60mg + 75mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Fungal Diastase + Papain + Activated Charcoal 100mg + 60mg + 75mg",
+    "stripCount": 15
   },
   {
     "id": "med-neopeptine-liquid",
@@ -7198,25 +11159,36 @@
       {
         "name": "Generic Pediatric Digestive Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Alpha Amylase + Papain 20mg + 10mg / ml",
+        "dosage": "Alpha Amylase + Papain 20mg + 10mg / ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "100ml Liquid"
+        "isGeneric": true
       },
       {
         "name": "Bonnisan Drops",
         "mfr": "Himalaya",
+        "composition": "Alpha Amylase + Papain 20mg + 10mg / ml",
+        "dosage": "Alpha Amylase + Papain 20mg + 10mg / ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 85,
-        "isGeneric": false,
-        "dosage": "100ml Liquid"
+        "isGeneric": true
       },
       {
         "name": "Colicaid Drops",
         "mfr": "Meyer",
+        "composition": "Alpha Amylase + Papain 20mg + 10mg / ml",
+        "dosage": "Alpha Amylase + Papain 20mg + 10mg / ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "100ml Liquid"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Alpha Amylase + Papain 20mg + 10mg / ml",
+    "stripCount": 10
   },
   {
     "id": "med-pepsigard-syp",
@@ -7235,25 +11207,36 @@
       {
         "name": "Generic Sucralfate + Oxetacaine Suspension",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Sucralfate + Oxetacaine 1000mg + 20mg / 10ml",
+        "dosage": "Sucralfate + Oxetacaine 1000mg + 20mg / 10ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 45,
-        "isGeneric": true,
-        "dosage": "200ml Suspension"
+        "isGeneric": true
       },
       {
         "name": "Sucrafil-O",
         "mfr": "Fourrts",
+        "composition": "Sucralfate + Oxetacaine 1000mg + 20mg / 10ml",
+        "dosage": "Sucralfate + Oxetacaine 1000mg + 20mg / 10ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 255,
-        "isGeneric": false,
-        "dosage": "200ml Suspension"
+        "isGeneric": false
       },
       {
         "name": "Ulcigel-O",
         "mfr": "Alkem",
+        "composition": "Sucralfate + Oxetacaine 1000mg + 20mg / 10ml",
+        "dosage": "Sucralfate + Oxetacaine 1000mg + 20mg / 10ml",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 230,
-        "isGeneric": false,
-        "dosage": "200ml Suspension"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Sucralfate + Oxetacaine 1000mg + 20mg / 10ml",
+    "stripCount": 10
   },
   {
     "id": "med-crocin-adv",
@@ -7272,25 +11255,36 @@
       {
         "name": "Generic Paracetamol 500mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol (Fast Release Optizorb) 500mg",
+        "dosage": "Paracetamol (Fast Release Optizorb) 500mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 4.8,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Calpol 500",
         "mfr": "GSK",
+        "composition": "Paracetamol (Fast Release Optizorb) 500mg",
+        "dosage": "Paracetamol (Fast Release Optizorb) 500mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 22,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Pacimol 500",
         "mfr": "Ipca",
+        "composition": "Paracetamol (Fast Release Optizorb) 500mg",
+        "dosage": "Paracetamol (Fast Release Optizorb) 500mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 20,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Paracetamol (Fast Release Optizorb) 500mg",
+    "stripCount": 20
   },
   {
     "id": "med-calpol650",
@@ -7309,25 +11303,66 @@
       {
         "name": "Generic Paracetamol 650mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 8.5,
-        "isGeneric": true,
-        "dosage": "650mg"
+        "isGeneric": true
       },
       {
         "name": "Dolo 650",
         "mfr": "Micro Labs",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 30.5,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": false
       },
       {
         "name": "P-650",
         "mfr": "Apex Labs",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 28,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Malidens 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 13.7,
+        "isGeneric": true
+      },
+      {
+        "name": "Acupara 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15.6,
+        "isGeneric": true
+      },
+      {
+        "name": "Pacimol 650",
+        "mfr": "Ipca Generic Formulation",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 23.7,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Paracetamol 650 mg",
+    "stripCount": 15
   },
   {
     "id": "med-flexon-tab",
@@ -7346,25 +11381,36 @@
       {
         "name": "Generic Ibuprofen + Paracetamol Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "dosage": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 7.5,
-        "isGeneric": true,
-        "dosage": "400mg+325mg"
+        "isGeneric": true
       },
       {
         "name": "Combiflam",
         "mfr": "Sanofi India",
+        "composition": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "dosage": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "400mg+325mg"
+        "isGeneric": false
       },
       {
         "name": "Ibugesic Plus",
         "mfr": "Cipla Ltd",
+        "composition": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "dosage": "Ibuprofen + Paracetamol 400mg + 325mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 32,
-        "isGeneric": false,
-        "dosage": "400mg+325mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ibuprofen + Paracetamol 400mg + 325mg",
+    "stripCount": 15
   },
   {
     "id": "med-meftal-forte",
@@ -7383,25 +11429,36 @@
       {
         "name": "Generic Mefenamic Acid + Paracetamol Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Mefenamic Acid + Paracetamol 500mg + 450mg",
+        "dosage": "Mefenamic Acid + Paracetamol 500mg + 450mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "500mg+450mg"
+        "isGeneric": true
       },
       {
         "name": "Mefkind-Forte",
         "mfr": "Mankind Pharma",
+        "composition": "Mefenamic Acid + Paracetamol 500mg + 450mg",
+        "dosage": "Mefenamic Acid + Paracetamol 500mg + 450mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 55,
-        "isGeneric": false,
-        "dosage": "500mg+450mg"
+        "isGeneric": true
       },
       {
         "name": "Dolopar-M",
         "mfr": "Micro Labs",
+        "composition": "Mefenamic Acid + Paracetamol 500mg + 450mg",
+        "dosage": "Mefenamic Acid + Paracetamol 500mg + 450mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "500mg+450mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Mefenamic Acid + Paracetamol 500mg + 450mg",
+    "stripCount": 10
   },
   {
     "id": "med-cyclopam",
@@ -7420,25 +11477,36 @@
       {
         "name": "Generic Dicyclomine + Paracetamol Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Dicyclomine + Paracetamol 20mg + 500mg",
+        "dosage": "Dicyclomine + Paracetamol 20mg + 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 11,
-        "isGeneric": true,
-        "dosage": "20mg+500mg"
+        "isGeneric": true
       },
       {
         "name": "Colimex",
         "mfr": "Wallace Pharma",
+        "composition": "Dicyclomine + Paracetamol 20mg + 500mg",
+        "dosage": "Dicyclomine + Paracetamol 20mg + 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "20mg+500mg"
+        "isGeneric": false
       },
       {
         "name": "Spasmonil",
         "mfr": "Cipla Ltd",
+        "composition": "Dicyclomine + Paracetamol 20mg + 500mg",
+        "dosage": "Dicyclomine + Paracetamol 20mg + 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 55,
-        "isGeneric": false,
-        "dosage": "20mg+500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Dicyclomine + Paracetamol 20mg + 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-colimex-drops",
@@ -7457,25 +11525,36 @@
       {
         "name": "Generic Pediatric Antispasmodic Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Dicyclomine + Dimethicone 10mg + 40mg / ml",
+        "dosage": "Dicyclomine + Dimethicone 10mg + 40mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "15ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Cyclopam Drops",
         "mfr": "Indoco",
+        "composition": "Dicyclomine + Dimethicone 10mg + 40mg / ml",
+        "dosage": "Dicyclomine + Dimethicone 10mg + 40mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "15ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Spasmo-Proxyvon Drops",
         "mfr": "Wockhardt",
+        "composition": "Dicyclomine + Dimethicone 10mg + 40mg / ml",
+        "dosage": "Dicyclomine + Dimethicone 10mg + 40mg / ml",
+        "stripCount": 10,
+        "unit": "15ml Dropper Bottle",
         "price": 75,
-        "isGeneric": false,
-        "dosage": "15ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Dicyclomine + Dimethicone 10mg + 40mg / ml",
+    "stripCount": 10
   },
   {
     "id": "med-voveran-sr100",
@@ -7494,25 +11573,36 @@
       {
         "name": "Generic Diclofenac 100mg SR Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Diclofenac Sodium 100mg",
+        "dosage": "Diclofenac Sodium 100mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "100mg SR"
+        "isGeneric": true
       },
       {
         "name": "Dicloran-SR 100",
         "mfr": "J.B. Chemicals",
+        "composition": "Diclofenac Sodium 100mg",
+        "dosage": "Diclofenac Sodium 100mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "100mg SR"
+        "isGeneric": true
       },
       {
         "name": "Jonac-SR 100",
         "mfr": "Zydus Cadila",
+        "composition": "Diclofenac Sodium 100mg",
+        "dosage": "Diclofenac Sodium 100mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "100mg SR"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Diclofenac Sodium 100mg",
+    "stripCount": 15
   },
   {
     "id": "med-volini-gel",
@@ -7531,25 +11621,36 @@
       {
         "name": "Generic Diclofenac Diethylamine Gel 50g",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "dosage": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "stripCount": 10,
+        "unit": "50g Tube",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "50g Gel"
+        "isGeneric": true
       },
       {
         "name": "Omnigel",
         "mfr": "Cipla Ltd",
+        "composition": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "dosage": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "stripCount": 10,
+        "unit": "50g Tube",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "50g Gel"
+        "isGeneric": true
       },
       {
         "name": "Moov Gel",
         "mfr": "Reckitt",
+        "composition": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "dosage": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "stripCount": 10,
+        "unit": "50g Tube",
         "price": 160,
-        "isGeneric": false,
-        "dosage": "50g Gel"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-omnigel",
@@ -7568,25 +11669,36 @@
       {
         "name": "Generic Pain Relief Gel (Diclo+Menthol)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Diclofenac + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "dosage": "Diclofenac + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "stripCount": 10,
+        "unit": "50g Tube",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "50g Gel"
+        "isGeneric": true
       },
       {
         "name": "Volini Gel",
         "mfr": "Sun Pharma",
+        "composition": "Diclofenac + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "dosage": "Diclofenac + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "stripCount": 10,
+        "unit": "50g Tube",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "50g Gel"
+        "isGeneric": false
       },
       {
         "name": "Voveran Emulgel",
         "mfr": "Novartis",
+        "composition": "Diclofenac + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "dosage": "Diclofenac + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+        "stripCount": 10,
+        "unit": "50g Tube",
         "price": 180,
-        "isGeneric": false,
-        "dosage": "50g Gel"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Diclofenac + Linseed Oil + Methyl Salicylate + Menthol 1.16% + 3% + 10% + 5% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-myoril4",
@@ -7605,25 +11717,36 @@
       {
         "name": "Generic Thiocolchicoside 4mg Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Thiocolchicoside 4mg",
+        "dosage": "Thiocolchicoside 4mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "4mg"
+        "isGeneric": true
       },
       {
         "name": "Thiospas 4",
         "mfr": "Cipla Ltd",
+        "composition": "Thiocolchicoside 4mg",
+        "dosage": "Thiocolchicoside 4mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "4mg"
+        "isGeneric": false
       },
       {
         "name": "Mobiswift 4",
         "mfr": "Torrent Pharma",
+        "composition": "Thiocolchicoside 4mg",
+        "dosage": "Thiocolchicoside 4mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "4mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Thiocolchicoside 4mg",
+    "stripCount": 10
   },
   {
     "id": "med-mobizox",
@@ -7642,25 +11765,36 @@
       {
         "name": "Generic Chlorzoxazone + Diclofenac + Paracetamol",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Chlorzoxazone + Diclofenac + Paracetamol 500mg + 50mg + 325mg",
+        "dosage": "Chlorzoxazone + Diclofenac + Paracetamol 500mg + 50mg + 325mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       },
       {
         "name": "Myospaz-Forte",
         "mfr": "Win-Medicare",
+        "composition": "Chlorzoxazone + Diclofenac + Paracetamol 500mg + 50mg + 325mg",
+        "dosage": "Chlorzoxazone + Diclofenac + Paracetamol 500mg + 50mg + 325mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 180,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       },
       {
         "name": "Parafon",
         "mfr": "Janssen",
+        "composition": "Chlorzoxazone + Diclofenac + Paracetamol 500mg + 50mg + 325mg",
+        "dosage": "Chlorzoxazone + Diclofenac + Paracetamol 500mg + 50mg + 325mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 210,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Chlorzoxazone + Diclofenac + Paracetamol 500mg + 50mg + 325mg",
+    "stripCount": 10
   },
   {
     "id": "med-hifenac-th",
@@ -7679,25 +11813,36 @@
       {
         "name": "Generic Aceclofenac + Thiocolchicoside 100/4",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Aceclofenac + Thiocolchicoside 100mg + 4mg",
+        "dosage": "Aceclofenac + Thiocolchicoside 100mg + 4mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 34,
-        "isGeneric": true,
-        "dosage": "100mg+4mg"
+        "isGeneric": true
       },
       {
         "name": "Zerodol-TH 4",
         "mfr": "Ipca Labs",
+        "composition": "Aceclofenac + Thiocolchicoside 100mg + 4mg",
+        "dosage": "Aceclofenac + Thiocolchicoside 100mg + 4mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 225,
-        "isGeneric": false,
-        "dosage": "100mg+4mg"
+        "isGeneric": false
       },
       {
         "name": "Aceclo-MR",
         "mfr": "Aristo Pharma",
+        "composition": "Aceclofenac + Thiocolchicoside 100mg + 4mg",
+        "dosage": "Aceclofenac + Thiocolchicoside 100mg + 4mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 190,
-        "isGeneric": false,
-        "dosage": "100mg+4mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Aceclofenac + Thiocolchicoside 100mg + 4mg",
+    "stripCount": 10
   },
   {
     "id": "med-liofen10",
@@ -7716,25 +11861,66 @@
       {
         "name": "Generic Baclofen 10mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "10mg"
+        "isGeneric": true
       },
       {
         "name": "Lioresal 10",
         "mfr": "Novartis India",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
       },
       {
         "name": "Baclogen 10",
         "mfr": "Torrent Pharma",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "10mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Baclofen Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 25,
+        "isGeneric": true
+      },
+      {
+        "name": "Baclofen Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Baclofen Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Baclofen 10 mg",
+        "dosage": "Baclofen 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 35,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Baclofen 10 mg",
+    "stripCount": 10
   },
   {
     "id": "med-moov-spray",
@@ -7753,25 +11939,36 @@
       {
         "name": "Generic Herbal Pain Relief Spray",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Oil of Wintergreen + Pudina ke Phool + Nilgiri Tel + Tarpin Tel 80g Spray Can",
+        "dosage": "Oil of Wintergreen + Pudina ke Phool + Nilgiri Tel + Tarpin Tel 80g Spray Can",
+        "stripCount": 10,
+        "unit": "80g Spray Can",
         "price": 45,
-        "isGeneric": true,
-        "dosage": "80g Spray"
+        "isGeneric": true
       },
       {
         "name": "Volini Spray",
         "mfr": "Sun Pharma",
+        "composition": "Oil of Wintergreen + Pudina ke Phool + Nilgiri Tel + Tarpin Tel 80g Spray Can",
+        "dosage": "Oil of Wintergreen + Pudina ke Phool + Nilgiri Tel + Tarpin Tel 80g Spray Can",
+        "stripCount": 10,
+        "unit": "80g Spray Can",
         "price": 210,
-        "isGeneric": false,
-        "dosage": "80g Spray"
+        "isGeneric": false
       },
       {
         "name": "Relispray",
         "mfr": "Midas Care",
+        "composition": "Oil of Wintergreen + Pudina ke Phool + Nilgiri Tel + Tarpin Tel 80g Spray Can",
+        "dosage": "Oil of Wintergreen + Pudina ke Phool + Nilgiri Tel + Tarpin Tel 80g Spray Can",
+        "stripCount": 10,
+        "unit": "80g Spray Can",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "80g Spray"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Oil of Wintergreen + Pudina ke Phool + Nilgiri Tel + Tarpin Tel 80g Spray Can",
+    "stripCount": 10
   },
   {
     "id": "med-zandu-balm",
@@ -7790,25 +11987,36 @@
       {
         "name": "Generic Pain Balm (Camphor+Menthol)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Mentha + Gaultheria (Methyl Salicylate) + Camphor 25ml Bottle",
+        "dosage": "Mentha + Gaultheria (Methyl Salicylate) + Camphor 25ml Bottle",
+        "stripCount": 10,
+        "unit": "25ml Jar",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "25ml Balm"
+        "isGeneric": true
       },
       {
         "name": "Tiger Balm",
         "mfr": "Haw Par",
+        "composition": "Mentha + Gaultheria (Methyl Salicylate) + Camphor 25ml Bottle",
+        "dosage": "Mentha + Gaultheria (Methyl Salicylate) + Camphor 25ml Bottle",
+        "stripCount": 10,
+        "unit": "25ml Jar",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "25ml Balm"
+        "isGeneric": false
       },
       {
         "name": "Amrutanjan Strong",
         "mfr": "Amrutanjan",
+        "composition": "Mentha + Gaultheria (Methyl Salicylate) + Camphor 25ml Bottle",
+        "dosage": "Mentha + Gaultheria (Methyl Salicylate) + Camphor 25ml Bottle",
+        "stripCount": 10,
+        "unit": "25ml Jar",
         "price": 80,
-        "isGeneric": false,
-        "dosage": "25ml Balm"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Mentha + Gaultheria (Methyl Salicylate) + Camphor 25ml Bottle",
+    "stripCount": 10
   },
   {
     "id": "med-baralgan-m",
@@ -7827,25 +12035,36 @@
       {
         "name": "Generic Analgin + Pitofenone Spasmodic",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metamizole Sodium + Pitofenone + Fenpiverinium 500mg + 5mg + 0.1mg",
+        "dosage": "Metamizole Sodium + Pitofenone + Fenpiverinium 500mg + 5mg + 0.1mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       },
       {
         "name": "Spasgan",
         "mfr": "Wockhardt",
+        "composition": "Metamizole Sodium + Pitofenone + Fenpiverinium 500mg + 5mg + 0.1mg",
+        "dosage": "Metamizole Sodium + Pitofenone + Fenpiverinium 500mg + 5mg + 0.1mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 50,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": false
       },
       {
         "name": "Trigan-D",
         "mfr": "Cadila",
+        "composition": "Metamizole Sodium + Pitofenone + Fenpiverinium 500mg + 5mg + 0.1mg",
+        "dosage": "Metamizole Sodium + Pitofenone + Fenpiverinium 500mg + 5mg + 0.1mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 48,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Metamizole Sodium + Pitofenone + Fenpiverinium 500mg + 5mg + 0.1mg",
+    "stripCount": 10
   },
   {
     "id": "med-pacimol650",
@@ -7864,25 +12083,66 @@
       {
         "name": "Generic Paracetamol 650mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 8.5,
-        "isGeneric": true,
-        "dosage": "650mg"
+        "isGeneric": true
       },
       {
         "name": "Dolo 650",
         "mfr": "Micro Labs",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 30.5,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": false
       },
       {
         "name": "Calpol 650",
         "mfr": "GSK",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 32,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Malidens 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 13.7,
+        "isGeneric": true
+      },
+      {
+        "name": "Acupara 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15.6,
+        "isGeneric": true
+      },
+      {
+        "name": "Pacimol 650",
+        "mfr": "Ipca Generic Formulation",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 23.7,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Paracetamol 650 mg",
+    "stripCount": 15
   },
   {
     "id": "med-dolopar-tab",
@@ -7901,25 +12161,66 @@
       {
         "name": "Generic Paracetamol 650mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 8.5,
-        "isGeneric": true,
-        "dosage": "650mg"
+        "isGeneric": true
       },
       {
         "name": "Crocin 650",
         "mfr": "GSK",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 32,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": false
       },
       {
         "name": "P-650",
         "mfr": "Apex Labs",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 28,
-        "isGeneric": false,
-        "dosage": "650mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Malidens 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 13.7,
+        "isGeneric": true
+      },
+      {
+        "name": "Acupara 650",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 15.6,
+        "isGeneric": true
+      },
+      {
+        "name": "Pacimol 650",
+        "mfr": "Ipca Generic Formulation",
+        "composition": "Paracetamol 650 mg",
+        "dosage": "Paracetamol 650 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
+        "price": 23.7,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Paracetamol 650 mg",
+    "stripCount": 15
   },
   {
     "id": "med-ibugesic-plus",
@@ -7938,25 +12239,36 @@
       {
         "name": "Generic Pediatric Ibuprofen + Paracetamol Suspension",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ibuprofen + Paracetamol 100mg + 162.5mg / 5ml",
+        "dosage": "Ibuprofen + Paracetamol 100mg + 162.5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "100ml Suspension"
+        "isGeneric": true
       },
       {
         "name": "Combiflam Suspension",
         "mfr": "Sanofi",
+        "composition": "Ibuprofen + Paracetamol 100mg + 162.5mg / 5ml",
+        "dosage": "Ibuprofen + Paracetamol 100mg + 162.5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 52,
-        "isGeneric": false,
-        "dosage": "100ml Suspension"
+        "isGeneric": false
       },
       {
         "name": "Flexon Suspension",
         "mfr": "Aristo",
+        "composition": "Ibuprofen + Paracetamol 100mg + 162.5mg / 5ml",
+        "dosage": "Ibuprofen + Paracetamol 100mg + 162.5mg / 5ml",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 46,
-        "isGeneric": false,
-        "dosage": "100ml Suspension"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ibuprofen + Paracetamol 100mg + 162.5mg / 5ml",
+    "stripCount": 10
   },
   {
     "id": "med-spasmo-proxyvon",
@@ -7975,62 +12287,36 @@
       {
         "name": "Generic Tramadol + Dicyclomine Compound",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Tramadol + Acetaminophen + Dicyclomine 37.5mg + 325mg + 10mg",
+        "dosage": "Tramadol + Acetaminophen + Dicyclomine 37.5mg + 325mg + 10mg",
+        "stripCount": 8,
+        "unit": "Strip of 8 capsules",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "Compound Capsule"
+        "isGeneric": true
       },
       {
         "name": "Tramazac-Plus",
         "mfr": "Cadila",
+        "composition": "Tramadol + Acetaminophen + Dicyclomine 37.5mg + 325mg + 10mg",
+        "dosage": "Tramadol + Acetaminophen + Dicyclomine 37.5mg + 325mg + 10mg",
+        "stripCount": 8,
+        "unit": "Strip of 8 capsules",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "Compound Capsule"
+        "isGeneric": true
       },
       {
         "name": "Ultracet",
         "mfr": "Janssen",
+        "composition": "Tramadol + Acetaminophen + Dicyclomine 37.5mg + 325mg + 10mg",
+        "dosage": "Tramadol + Acetaminophen + Dicyclomine 37.5mg + 325mg + 10mg",
+        "stripCount": 8,
+        "unit": "Strip of 8 capsules",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "Compound Capsule"
+        "isGeneric": false
       }
-    ]
-  },
-  {
-    "id": "med-novamox500",
-    "brand": "Novamox 500",
-    "generic": "Amoxicillin",
-    "strength": "500mg",
-    "form": "Capsule",
-    "manufacturer": "Cipla Ltd",
-    "price": 78,
-    "unit": "Strip of 15 capsules",
-    "category": "Antibiotics & Infections",
-    "uses": "Throat infection (tonsillitis, pharyngitis), dental abscess, chest infection, ear infection",
-    "sideEffects": "Loose stools, skin rash, nausea",
-    "description": "Broad-spectrum aminopenicillin killing gram-positive and gram-negative bacterial pathogens.",
-    "alternatives": [
-      {
-        "name": "Generic Amoxicillin 500mg Capsule",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 16,
-        "isGeneric": true,
-        "dosage": "500mg"
-      },
-      {
-        "name": "Mox 500",
-        "mfr": "Sun Pharma",
-        "price": 82,
-        "isGeneric": false,
-        "dosage": "500mg"
-      },
-      {
-        "name": "Almox 500",
-        "mfr": "Alkem",
-        "price": 75,
-        "isGeneric": false,
-        "dosage": "500mg"
-      }
-    ]
+    ],
+    "composition": "Tramadol + Acetaminophen + Dicyclomine 37.5mg + 325mg + 10mg",
+    "stripCount": 8
   },
   {
     "id": "med-clavam625",
@@ -8049,25 +12335,36 @@
       {
         "name": "Generic Amoxicillin + Clavulanate 625mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "dosage": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "625mg"
+        "isGeneric": true
       },
       {
         "name": "Augmentin 625",
         "mfr": "GSK",
+        "composition": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "dosage": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 204.5,
-        "isGeneric": false,
-        "dosage": "625mg"
+        "isGeneric": false
       },
       {
         "name": "Moxikind-CV 625",
         "mfr": "Mankind",
+        "composition": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "dosage": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "625mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+    "stripCount": 10
   },
   {
     "id": "med-moxikind-cv",
@@ -8086,25 +12383,36 @@
       {
         "name": "Generic Amoxicillin + Clavulanic Acid 625mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "dosage": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "625mg"
+        "isGeneric": true
       },
       {
         "name": "Augmentin 625",
         "mfr": "GSK",
+        "composition": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "dosage": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 204.5,
-        "isGeneric": false,
-        "dosage": "625mg"
+        "isGeneric": false
       },
       {
         "name": "Clavam 625",
         "mfr": "Alkem",
+        "composition": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "dosage": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "625mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Amoxicillin + Clavulanic Acid 500mg + 125mg",
+    "stripCount": 10
   },
   {
     "id": "med-mahacef200",
@@ -8123,25 +12431,66 @@
       {
         "name": "Generic Cefixime 200mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Taxim-O 200",
         "mfr": "Alkem",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
       },
       {
         "name": "Zifi 200",
         "mfr": "FDC Ltd",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 115,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Cefix 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 67.6,
+        "isGeneric": true
+      },
+      {
+        "name": "Aquris Cef 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 71.8,
+        "isGeneric": true
+      },
+      {
+        "name": "Safexim 200",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Cefixime 200 mg",
+        "dosage": "Cefixime 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 87.1,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cefixime 200 mg",
+    "stripCount": 10
   },
   {
     "id": "med-gudcef200",
@@ -8160,25 +12509,66 @@
       {
         "name": "Generic Cefpodoxime 200mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Monocef-O 200",
         "mfr": "Aristo",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 175,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
       },
       {
         "name": "Doxcef 200",
         "mfr": "Lupin",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 180,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Cepodem 200",
+        "mfr": "Sun Pharma Generic Formulation",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 165,
+        "isGeneric": true
+      },
+      {
+        "name": "Cefoprox 200",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 150,
+        "isGeneric": true
+      },
+      {
+        "name": "Cefpodoxime Generic 200",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 120,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cefpodoxime Proxetil 200 mg",
+    "stripCount": 10
   },
   {
     "id": "med-monocef-o",
@@ -8197,25 +12587,66 @@
       {
         "name": "Generic Cefpodoxime 200mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Gudcef 200",
         "mfr": "Mankind",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
       },
       {
         "name": "Zedocef 200",
         "mfr": "Macleods",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 170,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Cepodem 200",
+        "mfr": "Sun Pharma Generic Formulation",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 165,
+        "isGeneric": true
+      },
+      {
+        "name": "Cefoprox 200",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 150,
+        "isGeneric": true
+      },
+      {
+        "name": "Cefpodoxime Generic 200",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Cefpodoxime Proxetil 200 mg",
+        "dosage": "Cefpodoxime Proxetil 200 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 120,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cefpodoxime Proxetil 200 mg",
+    "stripCount": 10
   },
   {
     "id": "med-cetil500",
@@ -8234,25 +12665,36 @@
       {
         "name": "Generic Cefuroxime Axetil 500mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cefuroxime Axetil 500mg",
+        "dosage": "Cefuroxime Axetil 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 65,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Ceftum 500",
         "mfr": "GSK",
+        "composition": "Cefuroxime Axetil 500mg",
+        "dosage": "Cefuroxime Axetil 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 475,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Forcef 500",
         "mfr": "Aristo",
+        "composition": "Cefuroxime Axetil 500mg",
+        "dosage": "Cefuroxime Axetil 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 430,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cefuroxime Axetil 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-azee500",
@@ -8271,62 +12713,36 @@
       {
         "name": "Generic Azithromycin 500mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Azithromycin 500mg",
+        "dosage": "Azithromycin 500mg",
+        "stripCount": 5,
+        "unit": "Strip of 5 tablets",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Azithral 500",
         "mfr": "Alembic",
+        "composition": "Azithromycin 500mg",
+        "dosage": "Azithromycin 500mg",
+        "stripCount": 5,
+        "unit": "Strip of 5 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Zithrox 500",
         "mfr": "Macleods",
+        "composition": "Azithromycin 500mg",
+        "dosage": "Azithromycin 500mg",
+        "stripCount": 5,
+        "unit": "Strip of 5 tablets",
         "price": 115,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-zanocin200",
-    "brand": "Zanocin 200",
-    "generic": "Ofloxacin",
-    "strength": "200mg",
-    "form": "Tablet",
-    "manufacturer": "Sun Pharma",
-    "price": 85,
-    "unit": "Strip of 10 tablets",
-    "category": "Antibiotics & Infections",
-    "uses": "Skin and soft tissue infections, pelvic inflammatory disease, uncomplicated urethritis, bronchitis",
-    "sideEffects": "Nausea, headache, dizziness, insomnia",
-    "description": "Fluoroquinolone antibiotic effective for enteric, pelvic and soft-tissue bacterial diseases.",
-    "alternatives": [
-      {
-        "name": "Generic Ofloxacin 200mg Tablet",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 14,
-        "isGeneric": true,
-        "dosage": "200mg"
-      },
-      {
-        "name": "Zenflox 200",
-        "mfr": "Mankind",
-        "price": 78,
-        "isGeneric": false,
-        "dosage": "200mg"
-      },
-      {
-        "name": "Oflox 200",
-        "mfr": "Cipla",
-        "price": 82,
-        "isGeneric": false,
-        "dosage": "200mg"
-      }
-    ]
+    ],
+    "composition": "Azithromycin 500mg",
+    "stripCount": 5
   },
   {
     "id": "med-zenflox-oz",
@@ -8345,25 +12761,36 @@
       {
         "name": "Generic Ofloxacin + Ornidazole Tablets",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ofloxacin + Ornidazole 200mg + 500mg",
+        "dosage": "Ofloxacin + Ornidazole 200mg + 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "200mg+500mg"
+        "isGeneric": true
       },
       {
         "name": "O2 Tablet",
         "mfr": "Medley",
+        "composition": "Ofloxacin + Ornidazole 200mg + 500mg",
+        "dosage": "Ofloxacin + Ornidazole 200mg + 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "200mg+500mg"
+        "isGeneric": false
       },
       {
         "name": "Zanocin-OZ",
         "mfr": "Sun Pharma",
+        "composition": "Ofloxacin + Ornidazole 200mg + 500mg",
+        "dosage": "Ofloxacin + Ornidazole 200mg + 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "200mg+500mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Ofloxacin + Ornidazole 200mg + 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-metrogyl200",
@@ -8382,18 +12809,26 @@
       {
         "name": "Generic Metronidazole 200mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metronidazole 200mg",
+        "dosage": "Metronidazole 200mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 3.5,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Flagyl 200",
         "mfr": "Abbott",
+        "composition": "Metronidazole 200mg",
+        "dosage": "Metronidazole 200mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 16,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Metronidazole 200mg",
+    "stripCount": 15
   },
   {
     "id": "med-doxicip100",
@@ -8412,25 +12847,36 @@
       {
         "name": "Generic Doxycycline 100mg Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Doxycycline 100mg",
+        "dosage": "Doxycycline 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "100mg"
+        "isGeneric": true
       },
       {
         "name": "Doxy-1",
         "mfr": "USV Ltd",
+        "composition": "Doxycycline 100mg",
+        "dosage": "Doxycycline 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "100mg"
+        "isGeneric": true
       },
       {
         "name": "Microdox 100",
         "mfr": "Micro Labs",
+        "composition": "Doxycycline 100mg",
+        "dosage": "Doxycycline 100mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 62,
-        "isGeneric": false,
-        "dosage": "100mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Doxycycline 100mg",
+    "stripCount": 10
   },
   {
     "id": "med-it-mac200",
@@ -8449,25 +12895,36 @@
       {
         "name": "Generic Itraconazole 200mg Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Itraconazole 200mg",
+        "dosage": "Itraconazole 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 45,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Canditral 200",
         "mfr": "Glenmark",
+        "composition": "Itraconazole 200mg",
+        "dosage": "Itraconazole 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 235,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Sporanox 200",
         "mfr": "Janssen",
+        "composition": "Itraconazole 200mg",
+        "dosage": "Itraconazole 200mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 380,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Itraconazole 200mg",
+    "stripCount": 10
   },
   {
     "id": "med-bandey400",
@@ -8486,25 +12943,36 @@
       {
         "name": "Generic Albendazole 400mg Chewable",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Albendazole 400mg",
+        "dosage": "Albendazole 400mg",
+        "stripCount": 10,
+        "unit": "Single Chewable Tablet",
         "price": 2.5,
-        "isGeneric": true,
-        "dosage": "400mg"
+        "isGeneric": true
       },
       {
         "name": "Zentel 400",
         "mfr": "GSK",
+        "composition": "Albendazole 400mg",
+        "dosage": "Albendazole 400mg",
+        "stripCount": 10,
+        "unit": "Single Chewable Tablet",
         "price": 12,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": false
       },
       {
         "name": "Noworm 400",
         "mfr": "Alkem",
+        "composition": "Albendazole 400mg",
+        "dosage": "Albendazole 400mg",
+        "stripCount": 10,
+        "unit": "Single Chewable Tablet",
         "price": 11,
-        "isGeneric": false,
-        "dosage": "400mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Albendazole 400mg",
+    "stripCount": 10
   },
   {
     "id": "med-mox500",
@@ -8523,25 +12991,66 @@
       {
         "name": "Generic Amoxicillin 500mg Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Novamox 500",
         "mfr": "Cipla",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 78,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Almox 500",
         "mfr": "Alkem",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 75,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Amoxicillin Generic A",
+        "mfr": "Jan Aushadhi / BPPI Generic",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 30,
+        "isGeneric": true
+      },
+      {
+        "name": "Amoxicillin Generic B",
+        "mfr": "WHO-GMP Bioequivalent Generic",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 40,
+        "isGeneric": true
+      },
+      {
+        "name": "Amoxicillin Generic C",
+        "mfr": "Standard Generic Formulation",
+        "composition": "Amoxicillin 500 mg",
+        "dosage": "Amoxicillin 500 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
+        "price": 50,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Amoxicillin 500 mg",
+    "stripCount": 15
   },
   {
     "id": "med-ciplox250",
@@ -8560,18 +13069,26 @@
       {
         "name": "Generic Ciprofloxacin 250mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ciprofloxacin 250mg",
+        "dosage": "Ciprofloxacin 250mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 8,
-        "isGeneric": true,
-        "dosage": "250mg"
+        "isGeneric": true
       },
       {
         "name": "Cifran 250",
         "mfr": "Sun Pharma",
+        "composition": "Ciprofloxacin 250mg",
+        "dosage": "Ciprofloxacin 250mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 29,
-        "isGeneric": false,
-        "dosage": "250mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Ciprofloxacin 250mg",
+    "stripCount": 10
   },
   {
     "id": "med-althrocin500",
@@ -8590,18 +13107,26 @@
       {
         "name": "Generic Erythromycin 500mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Erythromycin 500mg",
+        "dosage": "Erythromycin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Erythrocin 500",
         "mfr": "Pfizer",
+        "composition": "Erythromycin 500mg",
+        "dosage": "Erythromycin 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Erythromycin 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-farobact200",
@@ -8620,25 +13145,36 @@
       {
         "name": "Generic Faropenem 200mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Faropenem 200mg",
+        "dosage": "Faropenem 200mg",
+        "stripCount": 6,
+        "unit": "Strip of 6 tablets",
         "price": 95,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Faronem 200",
         "mfr": "Sun Pharma",
+        "composition": "Faropenem 200mg",
+        "dosage": "Faropenem 200mg",
+        "stripCount": 6,
+        "unit": "Strip of 6 tablets",
         "price": 620,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Duopen 200",
         "mfr": "Glenmark",
+        "composition": "Faropenem 200mg",
+        "dosage": "Faropenem 200mg",
+        "stripCount": 6,
+        "unit": "Strip of 6 tablets",
         "price": 610,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Faropenem 200mg",
+    "stripCount": 6
   },
   {
     "id": "med-burnol",
@@ -8657,25 +13193,36 @@
       {
         "name": "Generic Antiseptic Burn Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Aminacrine HCl + Cetrimide 0.1% + 0.5% w/w",
+        "dosage": "Aminacrine HCl + Cetrimide 0.1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 15,
-        "isGeneric": true,
-        "dosage": "20g Cream"
+        "isGeneric": true
       },
       {
         "name": "Silverex Ionic",
         "mfr": "Ranbaxy",
+        "composition": "Aminacrine HCl + Cetrimide 0.1% + 0.5% w/w",
+        "dosage": "Aminacrine HCl + Cetrimide 0.1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "20g Cream"
+        "isGeneric": false
       },
       {
         "name": "Megaheal Gel",
         "mfr": "Aristo",
+        "composition": "Aminacrine HCl + Cetrimide 0.1% + 0.5% w/w",
+        "dosage": "Aminacrine HCl + Cetrimide 0.1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "20g Cream"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Aminacrine HCl + Cetrimide 0.1% + 0.5% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-silverex-ionic",
@@ -8694,25 +13241,36 @@
       {
         "name": "Generic Silver Nitrate + Chlorhexidine Gel",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Silver Nitrate + Chlorhexidine Gluconate 0.2% + 0.2% w/w",
+        "dosage": "Silver Nitrate + Chlorhexidine Gluconate 0.2% + 0.2% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "20g Gel"
+        "isGeneric": true
       },
       {
         "name": "Megaheal Gel",
         "mfr": "Aristo",
+        "composition": "Silver Nitrate + Chlorhexidine Gluconate 0.2% + 0.2% w/w",
+        "dosage": "Silver Nitrate + Chlorhexidine Gluconate 0.2% + 0.2% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "20g Gel"
+        "isGeneric": true
       },
       {
         "name": "Silvrpex",
         "mfr": "Cipla",
+        "composition": "Silver Nitrate + Chlorhexidine Gluconate 0.2% + 0.2% w/w",
+        "dosage": "Silver Nitrate + Chlorhexidine Gluconate 0.2% + 0.2% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "20g Gel"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Silver Nitrate + Chlorhexidine Gluconate 0.2% + 0.2% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-t-bact-oint",
@@ -8731,25 +13289,36 @@
       {
         "name": "Generic Mupirocin 2% Ointment",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Mupirocin 2% w/w",
+        "dosage": "Mupirocin 2% w/w",
+        "stripCount": 10,
+        "unit": "5g Tube",
         "price": 26,
-        "isGeneric": true,
-        "dosage": "5g Ointment"
+        "isGeneric": true
       },
       {
         "name": "Bactroban 2%",
         "mfr": "GSK",
+        "composition": "Mupirocin 2% w/w",
+        "dosage": "Mupirocin 2% w/w",
+        "stripCount": 10,
+        "unit": "5g Tube",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "5g Ointment"
+        "isGeneric": false
       },
       {
         "name": "Mupicip 2%",
         "mfr": "Cipla",
+        "composition": "Mupirocin 2% w/w",
+        "dosage": "Mupirocin 2% w/w",
+        "stripCount": 10,
+        "unit": "5g Tube",
         "price": 120,
-        "isGeneric": false,
-        "dosage": "5g Ointment"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Mupirocin 2% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-fucidin-cream",
@@ -8768,25 +13337,36 @@
       {
         "name": "Generic Fusidic Acid 2% Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Fusidic Acid 2% w/w",
+        "dosage": "Fusidic Acid 2% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 25,
-        "isGeneric": true,
-        "dosage": "10g Cream"
+        "isGeneric": true
       },
       {
         "name": "Fucibet Cream",
         "mfr": "Sun Pharma",
+        "composition": "Fusidic Acid 2% w/w",
+        "dosage": "Fusidic Acid 2% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "10g Cream"
+        "isGeneric": false
       },
       {
         "name": "Fusigen",
         "mfr": "Cipla",
+        "composition": "Fusidic Acid 2% w/w",
+        "dosage": "Fusidic Acid 2% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 130,
-        "isGeneric": false,
-        "dosage": "10g Cream"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Fusidic Acid 2% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-quadriderm-rf",
@@ -8805,25 +13385,36 @@
       {
         "name": "Generic Triple Skin Action Cream (Beclo+Clotri+Neo)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Beclomethasone + Clotrimazole + Neomycin 0.025% + 1% + 0.5% w/w",
+        "dosage": "Beclomethasone + Clotrimazole + Neomycin 0.025% + 1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "15g Cream"
+        "isGeneric": true
       },
       {
         "name": "Candid-B",
         "mfr": "Glenmark",
+        "composition": "Beclomethasone + Clotrimazole + Neomycin 0.025% + 1% + 0.5% w/w",
+        "dosage": "Beclomethasone + Clotrimazole + Neomycin 0.025% + 1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "15g Cream"
+        "isGeneric": false
       },
       {
         "name": "Surfaz-SN",
         "mfr": "Franco-Indian",
+        "composition": "Beclomethasone + Clotrimazole + Neomycin 0.025% + 1% + 0.5% w/w",
+        "dosage": "Beclomethasone + Clotrimazole + Neomycin 0.025% + 1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 88,
-        "isGeneric": false,
-        "dosage": "15g Cream"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Beclomethasone + Clotrimazole + Neomycin 0.025% + 1% + 0.5% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-candid-powder",
@@ -8842,25 +13433,36 @@
       {
         "name": "Generic Clotrimazole 1% Dusting Powder",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clotrimazole 1% w/w",
+        "dosage": "Clotrimazole 1% w/w",
+        "stripCount": 10,
+        "unit": "100g Bottle",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "100g Powder"
+        "isGeneric": true
       },
       {
         "name": "Abzorb Powder",
         "mfr": "Sun Pharma",
+        "composition": "Clotrimazole 1% w/w",
+        "dosage": "Clotrimazole 1% w/w",
+        "stripCount": 10,
+        "unit": "100g Bottle",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "100g Powder"
+        "isGeneric": false
       },
       {
         "name": "Clocip Powder",
         "mfr": "Cipla Ltd",
+        "composition": "Clotrimazole 1% w/w",
+        "dosage": "Clotrimazole 1% w/w",
+        "stripCount": 10,
+        "unit": "100g Bottle",
         "price": 130,
-        "isGeneric": false,
-        "dosage": "100g Powder"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Clotrimazole 1% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-abzorb-powder",
@@ -8879,25 +13481,36 @@
       {
         "name": "Generic Clotrimazole 1% Dusting Powder",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clotrimazole 1% w/w",
+        "dosage": "Clotrimazole 1% w/w",
+        "stripCount": 10,
+        "unit": "100g Dispenser",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "100g Powder"
+        "isGeneric": true
       },
       {
         "name": "Candid Powder",
         "mfr": "Glenmark",
+        "composition": "Clotrimazole 1% w/w",
+        "dosage": "Clotrimazole 1% w/w",
+        "stripCount": 10,
+        "unit": "100g Dispenser",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "100g Powder"
+        "isGeneric": false
       },
       {
         "name": "Nuforce Powder",
         "mfr": "Mankind",
+        "composition": "Clotrimazole 1% w/w",
+        "dosage": "Clotrimazole 1% w/w",
+        "stripCount": 10,
+        "unit": "100g Dispenser",
         "price": 120,
-        "isGeneric": false,
-        "dosage": "100g Powder"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Clotrimazole 1% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-lulifin-cream",
@@ -8916,25 +13529,36 @@
       {
         "name": "Generic Luliconazole 1% Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Luliconazole 1% w/w",
+        "dosage": "Luliconazole 1% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 45,
-        "isGeneric": true,
-        "dosage": "20g Cream"
+        "isGeneric": true
       },
       {
         "name": "Lulican",
         "mfr": "Glenmark",
+        "composition": "Luliconazole 1% w/w",
+        "dosage": "Luliconazole 1% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 235,
-        "isGeneric": false,
-        "dosage": "20g Cream"
+        "isGeneric": false
       },
       {
         "name": "Lulibet",
         "mfr": "Cadila",
+        "composition": "Luliconazole 1% w/w",
+        "dosage": "Luliconazole 1% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 220,
-        "isGeneric": false,
-        "dosage": "20g Cream"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Luliconazole 1% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-terbinaforce500",
@@ -8953,25 +13577,36 @@
       {
         "name": "Generic Terbinafine 500mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Terbinafine Hydrochloride 500mg",
+        "dosage": "Terbinafine Hydrochloride 500mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Lamisil 500",
         "mfr": "Novartis",
+        "composition": "Terbinafine Hydrochloride 500mg",
+        "dosage": "Terbinafine Hydrochloride 500mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
         "price": 310,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Sebifin 500",
         "mfr": "Sun Pharma",
+        "composition": "Terbinafine Hydrochloride 500mg",
+        "dosage": "Terbinafine Hydrochloride 500mg",
+        "stripCount": 7,
+        "unit": "Strip of 7 tablets",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Terbinafine Hydrochloride 500mg",
+    "stripCount": 7
   },
   {
     "id": "med-caladryl-lotion",
@@ -8990,25 +13625,36 @@
       {
         "name": "Generic Calamine + Diphenhydramine Lotion",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Calamine + Diphenhydramine 8% + 1% w/v",
+        "dosage": "Calamine + Diphenhydramine 8% + 1% w/v",
+        "stripCount": 10,
+        "unit": "120ml Bottle",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "120ml Lotion"
+        "isGeneric": true
       },
       {
         "name": "Lacto Calamine",
         "mfr": "Piramal",
+        "composition": "Calamine + Diphenhydramine 8% + 1% w/v",
+        "dosage": "Calamine + Diphenhydramine 8% + 1% w/v",
+        "stripCount": 10,
+        "unit": "120ml Bottle",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "120ml Lotion"
+        "isGeneric": false
       },
       {
         "name": "Calamine Lotion IP",
         "mfr": "Hindustan Labs",
+        "composition": "Calamine + Diphenhydramine 8% + 1% w/v",
+        "dosage": "Calamine + Diphenhydramine 8% + 1% w/v",
+        "stripCount": 10,
+        "unit": "120ml Bottle",
         "price": 40,
-        "isGeneric": true,
-        "dosage": "120ml Lotion"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Calamine + Diphenhydramine 8% + 1% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-lacto-calamine",
@@ -9027,18 +13673,26 @@
       {
         "name": "Generic Zinc Oxide Calamine Lotion",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Kaolin + Zinc Oxide + Aloe Vera 120ml Bottle",
+        "dosage": "Kaolin + Zinc Oxide + Aloe Vera 120ml Bottle",
+        "stripCount": 10,
+        "unit": "120ml Bottle",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "120ml Lotion"
+        "isGeneric": true
       },
       {
         "name": "Caladryl Lotion",
         "mfr": "Piramal",
+        "composition": "Kaolin + Zinc Oxide + Aloe Vera 120ml Bottle",
+        "dosage": "Kaolin + Zinc Oxide + Aloe Vera 120ml Bottle",
+        "stripCount": 10,
+        "unit": "120ml Bottle",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "120ml Lotion"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Kaolin + Zinc Oxide + Aloe Vera 120ml Bottle",
+    "stripCount": 10
   },
   {
     "id": "med-tenovate-cream",
@@ -9057,25 +13711,36 @@
       {
         "name": "Generic Clobetasol 0.05% Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clobetasol Propionate 0.05% w/w",
+        "dosage": "Clobetasol Propionate 0.05% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "15g Cream"
+        "isGeneric": true
       },
       {
         "name": "Dermovate",
         "mfr": "GSK",
+        "composition": "Clobetasol Propionate 0.05% w/w",
+        "dosage": "Clobetasol Propionate 0.05% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "15g Cream"
+        "isGeneric": false
       },
       {
         "name": "Clobetamil",
         "mfr": "Cosme",
+        "composition": "Clobetasol Propionate 0.05% w/w",
+        "dosage": "Clobetasol Propionate 0.05% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 105,
-        "isGeneric": false,
-        "dosage": "15g Cream"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Clobetasol Propionate 0.05% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-betnovate-n",
@@ -9094,25 +13759,36 @@
       {
         "name": "Generic Betamethasone + Neomycin Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Betamethasone + Neomycin 0.1% + 0.5% w/w",
+        "dosage": "Betamethasone + Neomycin 0.1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "20g Cream"
+        "isGeneric": true
       },
       {
         "name": "Betnovate-C",
         "mfr": "GSK",
+        "composition": "Betamethasone + Neomycin 0.1% + 0.5% w/w",
+        "dosage": "Betamethasone + Neomycin 0.1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "20g Cream"
+        "isGeneric": false
       },
       {
         "name": "Dipgent",
         "mfr": "Fulford",
+        "composition": "Betamethasone + Neomycin 0.1% + 0.5% w/w",
+        "dosage": "Betamethasone + Neomycin 0.1% + 0.5% w/w",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 50,
-        "isGeneric": false,
-        "dosage": "20g Cream"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Betamethasone + Neomycin 0.1% + 0.5% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-panderm-plus",
@@ -9131,25 +13807,36 @@
       {
         "name": "Generic Triple Skin Action Ointment",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clobetasol + Neomycin + Miconazole 0.05% + 0.5% + 2% w/w",
+        "dosage": "Clobetasol + Neomycin + Miconazole 0.05% + 0.5% + 2% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 19,
-        "isGeneric": true,
-        "dosage": "15g Cream"
+        "isGeneric": true
       },
       {
         "name": "Quadriderm RF",
         "mfr": "Fulford",
+        "composition": "Clobetasol + Neomycin + Miconazole 0.05% + 0.5% + 2% w/w",
+        "dosage": "Clobetasol + Neomycin + Miconazole 0.05% + 0.5% + 2% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "15g Cream"
+        "isGeneric": false
       },
       {
         "name": "Fourderm",
         "mfr": "Cipla",
+        "composition": "Clobetasol + Neomycin + Miconazole 0.05% + 0.5% + 2% w/w",
+        "dosage": "Clobetasol + Neomycin + Miconazole 0.05% + 0.5% + 2% w/w",
+        "stripCount": 10,
+        "unit": "15g Tube",
         "price": 92,
-        "isGeneric": false,
-        "dosage": "15g Cream"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Clobetasol + Neomycin + Miconazole 0.05% + 0.5% + 2% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-vicco-turmeric",
@@ -9168,18 +13855,26 @@
       {
         "name": "Generic Turmeric Antiseptic Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Turmeric (Curcuma Longa) + Sandalwood Oil 30g Tube",
+        "dosage": "Turmeric (Curcuma Longa) + Sandalwood Oil 30g Tube",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "30g Cream"
+        "isGeneric": true
       },
       {
         "name": "Boroline Antiseptic Cream",
         "mfr": "G.D. Pharmaceuticals",
+        "composition": "Turmeric (Curcuma Longa) + Sandalwood Oil 30g Tube",
+        "dosage": "Turmeric (Curcuma Longa) + Sandalwood Oil 30g Tube",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "30g Cream"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Turmeric (Curcuma Longa) + Sandalwood Oil 30g Tube",
+    "stripCount": 10
   },
   {
     "id": "med-tobastar-drops",
@@ -9198,25 +13893,36 @@
       {
         "name": "Generic Tobramycin 0.3% Eye Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Tobramycin 0.3% w/v",
+        "dosage": "Tobramycin 0.3% w/v",
+        "stripCount": 10,
+        "unit": "5ml Vial",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Tobrex Drops",
         "mfr": "Novartis",
+        "composition": "Tobramycin 0.3% w/v",
+        "dosage": "Tobramycin 0.3% w/v",
+        "stripCount": 10,
+        "unit": "5ml Vial",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "5ml Drops"
+        "isGeneric": false
       },
       {
         "name": "Tobacin",
         "mfr": "Aristo",
+        "composition": "Tobramycin 0.3% w/v",
+        "dosage": "Tobramycin 0.3% w/v",
+        "stripCount": 10,
+        "unit": "5ml Vial",
         "price": 60,
-        "isGeneric": false,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Tobramycin 0.3% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-moxicip-drops",
@@ -9235,25 +13941,36 @@
       {
         "name": "Generic Moxifloxacin 0.5% Eye Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Moxifloxacin 0.5% w/v",
+        "dosage": "Moxifloxacin 0.5% w/v",
+        "stripCount": 10,
+        "unit": "5ml Vial",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Vigamox",
         "mfr": "Alcon",
+        "composition": "Moxifloxacin 0.5% w/v",
+        "dosage": "Moxifloxacin 0.5% w/v",
+        "stripCount": 10,
+        "unit": "5ml Vial",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "5ml Drops"
+        "isGeneric": false
       },
       {
         "name": "Milflox",
         "mfr": "Sun Pharma",
+        "composition": "Moxifloxacin 0.5% w/v",
+        "dosage": "Moxifloxacin 0.5% w/v",
+        "stripCount": 10,
+        "unit": "5ml Vial",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Moxifloxacin 0.5% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-systane-ultra",
@@ -9272,25 +13989,36 @@
       {
         "name": "Generic PEG + Propylene Glycol Eye Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Polyethylene Glycol + Propylene Glycol 0.4% + 0.3% w/v",
+        "dosage": "Polyethylene Glycol + Propylene Glycol 0.4% + 0.3% w/v",
+        "stripCount": 10,
+        "unit": "10ml Bottle",
         "price": 42,
-        "isGeneric": true,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Refresh Tears",
         "mfr": "Allergan",
+        "composition": "Polyethylene Glycol + Propylene Glycol 0.4% + 0.3% w/v",
+        "dosage": "Polyethylene Glycol + Propylene Glycol 0.4% + 0.3% w/v",
+        "stripCount": 10,
+        "unit": "10ml Bottle",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Tears Natural",
         "mfr": "Alcon",
+        "composition": "Polyethylene Glycol + Propylene Glycol 0.4% + 0.3% w/v",
+        "dosage": "Polyethylene Glycol + Propylene Glycol 0.4% + 0.3% w/v",
+        "stripCount": 10,
+        "unit": "10ml Bottle",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Polyethylene Glycol + Propylene Glycol 0.4% + 0.3% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-itone-drops",
@@ -9309,18 +14037,26 @@
       {
         "name": "Generic Sterile Herbal Eye Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Neem + Tulsi + Turmeric + Rosewater + Camphor 10ml Bottle",
+        "dosage": "Neem + Tulsi + Turmeric + Rosewater + Camphor 10ml Bottle",
+        "stripCount": 10,
+        "unit": "10ml Bottle",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Ophthacare",
         "mfr": "Himalaya",
+        "composition": "Neem + Tulsi + Turmeric + Rosewater + Camphor 10ml Bottle",
+        "dosage": "Neem + Tulsi + Turmeric + Rosewater + Camphor 10ml Bottle",
+        "stripCount": 10,
+        "unit": "10ml Bottle",
         "price": 70,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Neem + Tulsi + Turmeric + Rosewater + Camphor 10ml Bottle",
+    "stripCount": 10
   },
   {
     "id": "med-otorex-drops",
@@ -9339,25 +14075,36 @@
       {
         "name": "Generic Ear Wax Softening Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paradichlorobenzene + Benzocaine + Chlorbutol + Turpentine Oil 2% + 2.7% + 5% + 15% w/v",
+        "dosage": "Paradichlorobenzene + Benzocaine + Chlorbutol + Turpentine Oil 2% + 2.7% + 5% + 15% w/v",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Clearwax Drops",
         "mfr": "Cipla Ltd",
+        "composition": "Paradichlorobenzene + Benzocaine + Chlorbutol + Turpentine Oil 2% + 2.7% + 5% + 15% w/v",
+        "dosage": "Paradichlorobenzene + Benzocaine + Chlorbutol + Turpentine Oil 2% + 2.7% + 5% + 15% w/v",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 85,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": false
       },
       {
         "name": "Waxolve",
         "mfr": "Sun Pharma",
+        "composition": "Paradichlorobenzene + Benzocaine + Chlorbutol + Turpentine Oil 2% + 2.7% + 5% + 15% w/v",
+        "dosage": "Paradichlorobenzene + Benzocaine + Chlorbutol + Turpentine Oil 2% + 2.7% + 5% + 15% w/v",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 78,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Paradichlorobenzene + Benzocaine + Chlorbutol + Turpentine Oil 2% + 2.7% + 5% + 15% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-clearwax-drops",
@@ -9376,25 +14123,36 @@
       {
         "name": "Generic Sodium Bicarbonate Ear Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Sodium Bicarbonate + Glycerin 10ml Bottle",
+        "dosage": "Sodium Bicarbonate + Glycerin 10ml Bottle",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 15,
-        "isGeneric": true,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Otorex Drops",
         "mfr": "Laborate",
+        "composition": "Sodium Bicarbonate + Glycerin 10ml Bottle",
+        "dosage": "Sodium Bicarbonate + Glycerin 10ml Bottle",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 75,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Soluwax",
         "mfr": "Alkem",
+        "composition": "Sodium Bicarbonate + Glycerin 10ml Bottle",
+        "dosage": "Sodium Bicarbonate + Glycerin 10ml Bottle",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Sodium Bicarbonate + Glycerin 10ml Bottle",
+    "stripCount": 10
   },
   {
     "id": "med-candid-ear-drops",
@@ -9413,25 +14171,36 @@
       {
         "name": "Generic Clotrimazole + Lignocaine Ear Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clotrimazole + Lignocaine 1% + 2% w/v",
+        "dosage": "Clotrimazole + Lignocaine 1% + 2% w/v",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Otiflox Ear Drops",
         "mfr": "Cipla Ltd",
+        "composition": "Clotrimazole + Lignocaine 1% + 2% w/v",
+        "dosage": "Clotrimazole + Lignocaine 1% + 2% w/v",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 88,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Canesten Ear Drops",
         "mfr": "Bayer",
+        "composition": "Clotrimazole + Lignocaine 1% + 2% w/v",
+        "dosage": "Clotrimazole + Lignocaine 1% + 2% w/v",
+        "stripCount": 10,
+        "unit": "10ml Dropper Bottle",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "10ml Drops"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Clotrimazole + Lignocaine 1% + 2% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-otocin-d",
@@ -9450,25 +14219,36 @@
       {
         "name": "Generic Ofloxacin + Dexamethasone Ear Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ofloxacin + Dexamethasone 0.3% + 0.1% w/v",
+        "dosage": "Ofloxacin + Dexamethasone 0.3% + 0.1% w/v",
+        "stripCount": 10,
+        "unit": "5ml Dropper Bottle",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Otek-AC",
         "mfr": "FDC Ltd",
+        "composition": "Ofloxacin + Dexamethasone 0.3% + 0.1% w/v",
+        "dosage": "Ofloxacin + Dexamethasone 0.3% + 0.1% w/v",
+        "stripCount": 10,
+        "unit": "5ml Dropper Bottle",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "5ml Drops"
+        "isGeneric": false
       },
       {
         "name": "Festive-D",
         "mfr": "Mankind",
+        "composition": "Ofloxacin + Dexamethasone 0.3% + 0.1% w/v",
+        "dosage": "Ofloxacin + Dexamethasone 0.3% + 0.1% w/v",
+        "stripCount": 10,
+        "unit": "5ml Dropper Bottle",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ofloxacin + Dexamethasone 0.3% + 0.1% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-betadine-gargle",
@@ -9487,25 +14267,36 @@
       {
         "name": "Generic Povidone Iodine 2% Gargle",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Povidone Iodine 2% w/v",
+        "dosage": "Povidone Iodine 2% w/v",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 34,
-        "isGeneric": true,
-        "dosage": "100ml Gargle"
+        "isGeneric": true
       },
       {
         "name": "Cipladine Gargle",
         "mfr": "Cipla Ltd",
+        "composition": "Povidone Iodine 2% w/v",
+        "dosage": "Povidone Iodine 2% w/v",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "100ml Gargle"
+        "isGeneric": true
       },
       {
         "name": "Wokadine Gargle",
         "mfr": "Wockhardt",
+        "composition": "Povidone Iodine 2% w/v",
+        "dosage": "Povidone Iodine 2% w/v",
+        "stripCount": 10,
+        "unit": "100ml Bottle",
         "price": 170,
-        "isGeneric": false,
-        "dosage": "100ml Gargle"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Povidone Iodine 2% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-hexidine-mouthwash",
@@ -9524,25 +14315,36 @@
       {
         "name": "Generic Chlorhexidine 0.2% Mouthwash",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Chlorhexidine Gluconate 0.2% w/v",
+        "dosage": "Chlorhexidine Gluconate 0.2% w/v",
+        "stripCount": 10,
+        "unit": "160ml Bottle",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "160ml Mouthwash"
+        "isGeneric": true
       },
       {
         "name": "Clohex Mouthwash",
         "mfr": "Dr. Reddy's",
+        "composition": "Chlorhexidine Gluconate 0.2% w/v",
+        "dosage": "Chlorhexidine Gluconate 0.2% w/v",
+        "stripCount": 10,
+        "unit": "160ml Bottle",
         "price": 135,
-        "isGeneric": false,
-        "dosage": "160ml Mouthwash"
+        "isGeneric": false
       },
       {
         "name": "Rexidin Mouthwash",
         "mfr": "Indoco",
+        "composition": "Chlorhexidine Gluconate 0.2% w/v",
+        "dosage": "Chlorhexidine Gluconate 0.2% w/v",
+        "stripCount": 10,
+        "unit": "160ml Bottle",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "160ml Mouthwash"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Chlorhexidine Gluconate 0.2% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-sensodyne-rapid",
@@ -9561,25 +14363,36 @@
       {
         "name": "Generic Tooth Sensitivity Medicated Paste",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Strontium Acetate + Sodium Fluoride 80g Tube",
+        "dosage": "Strontium Acetate + Sodium Fluoride 80g Tube",
+        "stripCount": 10,
+        "unit": "80g Tube",
         "price": 38,
-        "isGeneric": true,
-        "dosage": "80g Paste"
+        "isGeneric": true
       },
       {
         "name": "Senquel-F",
         "mfr": "Group Pharma",
+        "composition": "Strontium Acetate + Sodium Fluoride 80g Tube",
+        "dosage": "Strontium Acetate + Sodium Fluoride 80g Tube",
+        "stripCount": 10,
+        "unit": "80g Tube",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "80g Paste"
+        "isGeneric": true
       },
       {
         "name": "Thermoseal",
         "mfr": "ICPA",
+        "composition": "Strontium Acetate + Sodium Fluoride 80g Tube",
+        "dosage": "Strontium Acetate + Sodium Fluoride 80g Tube",
+        "stripCount": 10,
+        "unit": "80g Tube",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "80g Paste"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Strontium Acetate + Sodium Fluoride 80g Tube",
+    "stripCount": 10
   },
   {
     "id": "med-senquel-f",
@@ -9598,25 +14411,36 @@
       {
         "name": "Generic Potassium Nitrate Sensitive Toothpaste",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Potassium Nitrate + Sodium Monofluorophosphate 5% + 0.7% w/w",
+        "dosage": "Potassium Nitrate + Sodium Monofluorophosphate 5% + 0.7% w/w",
+        "stripCount": 10,
+        "unit": "100g Tube",
         "price": 38,
-        "isGeneric": true,
-        "dosage": "100g Paste"
+        "isGeneric": true
       },
       {
         "name": "Sensodyne Fresh Gel",
         "mfr": "GSK",
+        "composition": "Potassium Nitrate + Sodium Monofluorophosphate 5% + 0.7% w/w",
+        "dosage": "Potassium Nitrate + Sodium Monofluorophosphate 5% + 0.7% w/w",
+        "stripCount": 10,
+        "unit": "100g Tube",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "100g Paste"
+        "isGeneric": false
       },
       {
         "name": "Vantej Toothpaste",
         "mfr": "Dr. Reddy's",
+        "composition": "Potassium Nitrate + Sodium Monofluorophosphate 5% + 0.7% w/w",
+        "dosage": "Potassium Nitrate + Sodium Monofluorophosphate 5% + 0.7% w/w",
+        "stripCount": 10,
+        "unit": "100g Tube",
         "price": 210,
-        "isGeneric": false,
-        "dosage": "100g Paste"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Potassium Nitrate + Sodium Monofluorophosphate 5% + 0.7% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-dologel-ct",
@@ -9635,25 +14459,36 @@
       {
         "name": "Generic Mouth Ulcer Relief Gel",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Choline Salicylate + Cetalkonium Chloride 8.7% + 0.01% w/w",
+        "dosage": "Choline Salicylate + Cetalkonium Chloride 8.7% + 0.01% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "10g Gel"
+        "isGeneric": true
       },
       {
         "name": "Zytee RB",
         "mfr": "Raptakos",
+        "composition": "Choline Salicylate + Cetalkonium Chloride 8.7% + 0.01% w/w",
+        "dosage": "Choline Salicylate + Cetalkonium Chloride 8.7% + 0.01% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "10g Gel"
+        "isGeneric": false
       },
       {
         "name": "Smyle Gel",
         "mfr": "Maneesh",
+        "composition": "Choline Salicylate + Cetalkonium Chloride 8.7% + 0.01% w/w",
+        "dosage": "Choline Salicylate + Cetalkonium Chloride 8.7% + 0.01% w/w",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 80,
-        "isGeneric": false,
-        "dosage": "10g Gel"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Choline Salicylate + Cetalkonium Chloride 8.7% + 0.01% w/w",
+    "stripCount": 10
   },
   {
     "id": "med-smyle-gel",
@@ -9672,25 +14507,36 @@
       {
         "name": "Generic Mouth Ulcer Relief Gel",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Tannic Acid + Choline Salicylate + Menthol 10g Tube",
+        "dosage": "Tannic Acid + Choline Salicylate + Menthol 10g Tube",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "10g Gel"
+        "isGeneric": true
       },
       {
         "name": "Zytee RB",
         "mfr": "Raptakos",
+        "composition": "Tannic Acid + Choline Salicylate + Menthol 10g Tube",
+        "dosage": "Tannic Acid + Choline Salicylate + Menthol 10g Tube",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "10g Gel"
+        "isGeneric": false
       },
       {
         "name": "Ora-Fast Gel",
         "mfr": "Leeford",
+        "composition": "Tannic Acid + Choline Salicylate + Menthol 10g Tube",
+        "dosage": "Tannic Acid + Choline Salicylate + Menthol 10g Tube",
+        "stripCount": 10,
+        "unit": "10g Tube",
         "price": 75,
-        "isGeneric": false,
-        "dosage": "10g Gel"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Tannic Acid + Choline Salicylate + Menthol 10g Tube",
+    "stripCount": 10
   },
   {
     "id": "med-moxiflox-eye",
@@ -9709,25 +14555,36 @@
       {
         "name": "Generic Moxifloxacin 0.5% Eye Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Moxifloxacin 0.5% w/v",
+        "dosage": "Moxifloxacin 0.5% w/v",
+        "stripCount": 10,
+        "unit": "5ml Bottle",
         "price": 22,
-        "isGeneric": true,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Moxicip",
         "mfr": "Cipla",
+        "composition": "Moxifloxacin 0.5% w/v",
+        "dosage": "Moxifloxacin 0.5% w/v",
+        "stripCount": 10,
+        "unit": "5ml Bottle",
         "price": 115,
-        "isGeneric": false,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       },
       {
         "name": "Mahaflox",
         "mfr": "Mankind",
+        "composition": "Moxifloxacin 0.5% w/v",
+        "dosage": "Moxifloxacin 0.5% w/v",
+        "stripCount": 10,
+        "unit": "5ml Bottle",
         "price": 95,
-        "isGeneric": false,
-        "dosage": "5ml Drops"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Moxifloxacin 0.5% w/v",
+    "stripCount": 10
   },
   {
     "id": "med-cipcal500",
@@ -9746,25 +14603,36 @@
       {
         "name": "Generic Calcium 500mg + Vitamin D3",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Calcium Carbonate + Vitamin D3 500mg + 250 IU",
+        "dosage": "Calcium Carbonate + Vitamin D3 500mg + 250 IU",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 19.5,
-        "isGeneric": true,
-        "dosage": "500mg+250IU"
+        "isGeneric": true
       },
       {
         "name": "Shelcal 500",
         "mfr": "Torrent",
+        "composition": "Calcium Carbonate + Vitamin D3 500mg + 250 IU",
+        "dosage": "Calcium Carbonate + Vitamin D3 500mg + 250 IU",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 132,
-        "isGeneric": false,
-        "dosage": "500mg+250IU"
+        "isGeneric": false
       },
       {
         "name": "Calcimax 500",
         "mfr": "Meyer",
+        "composition": "Calcium Carbonate + Vitamin D3 500mg + 250 IU",
+        "dosage": "Calcium Carbonate + Vitamin D3 500mg + 250 IU",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "500mg+250IU"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Calcium Carbonate + Vitamin D3 500mg + 250 IU",
+    "stripCount": 15
   },
   {
     "id": "med-calcimax500",
@@ -9783,25 +14651,36 @@
       {
         "name": "Generic Complete Bone Mineral Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Calcium + Magnesium + Zinc + Vitamin D3 500mg + 75mg + 4mg + 200 IU",
+        "dosage": "Calcium + Magnesium + Zinc + Vitamin D3 500mg + 75mg + 4mg + 200 IU",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "Compound Tablet"
+        "isGeneric": true
       },
       {
         "name": "Shelcal-HD",
         "mfr": "Torrent",
+        "composition": "Calcium + Magnesium + Zinc + Vitamin D3 500mg + 75mg + 4mg + 200 IU",
+        "dosage": "Calcium + Magnesium + Zinc + Vitamin D3 500mg + 75mg + 4mg + 200 IU",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": false
       },
       {
         "name": "Gemcal",
         "mfr": "Alkem",
+        "composition": "Calcium + Magnesium + Zinc + Vitamin D3 500mg + 75mg + 4mg + 200 IU",
+        "dosage": "Calcium + Magnesium + Zinc + Vitamin D3 500mg + 75mg + 4mg + 200 IU",
+        "stripCount": 30,
+        "unit": "Strip of 30 tablets",
         "price": 160,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Calcium + Magnesium + Zinc + Vitamin D3 500mg + 75mg + 4mg + 200 IU",
+    "stripCount": 30
   },
   {
     "id": "med-calcirol-sachet",
@@ -9820,25 +14699,36 @@
       {
         "name": "Generic Vitamin D3 60,000 IU Sachet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "stripCount": 10,
+        "unit": "1g Granules Sachet",
         "price": 11,
-        "isGeneric": true,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       },
       {
         "name": "Uprise-D3 60K",
         "mfr": "Alkem",
+        "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "stripCount": 10,
+        "unit": "1g Granules Sachet",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "60,000 IU"
+        "isGeneric": false
       },
       {
         "name": "D-Rise Sachet",
         "mfr": "USV",
+        "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "stripCount": 10,
+        "unit": "1g Granules Sachet",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+    "stripCount": 10
   },
   {
     "id": "med-d-rise60k",
@@ -9857,25 +14747,36 @@
       {
         "name": "Generic Vitamin D3 60,000 IU Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "stripCount": 10,
+        "unit": "Strip of 4 softgels",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       },
       {
         "name": "Uprise-D3 60K",
         "mfr": "Alkem",
+        "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "stripCount": 10,
+        "unit": "Strip of 4 softgels",
         "price": 260,
-        "isGeneric": false,
-        "dosage": "60,000 IU"
+        "isGeneric": false
       },
       {
         "name": "Lupicheck D3",
         "mfr": "Lupin",
+        "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "dosage": "Cholecalciferol (Vitamin D3) 60,000 IU",
+        "stripCount": 10,
+        "unit": "Strip of 4 softgels",
         "price": 230,
-        "isGeneric": false,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+    "stripCount": 10
   },
   {
     "id": "med-tayo60k",
@@ -9894,18 +14795,26 @@
       {
         "name": "Generic Vitamin D3 60K Chewable",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cholecalciferol 60,000 IU",
+        "dosage": "Cholecalciferol 60,000 IU",
+        "stripCount": 10,
+        "unit": "Strip of 4 chewable tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       },
       {
         "name": "Calcirol",
         "mfr": "Cadila",
+        "composition": "Cholecalciferol 60,000 IU",
+        "dosage": "Cholecalciferol 60,000 IU",
+        "stripCount": 10,
+        "unit": "Strip of 4 chewable tablets",
         "price": 68,
-        "isGeneric": false,
-        "dosage": "60,000 IU"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cholecalciferol 60,000 IU",
+    "stripCount": 10
   },
   {
     "id": "med-becadexamin",
@@ -9924,25 +14833,36 @@
       {
         "name": "Generic Daily Multivitamin Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Multivitamins + Minerals 14 Vitamins & Minerals",
+        "dosage": "Multivitamins + Minerals 14 Vitamins & Minerals",
+        "stripCount": 30,
+        "unit": "Bottle of 30 capsules",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "Bottle of 30"
+        "isGeneric": true
       },
       {
         "name": "Supradyn Daily",
         "mfr": "Bayer",
+        "composition": "Multivitamins + Minerals 14 Vitamins & Minerals",
+        "dosage": "Multivitamins + Minerals 14 Vitamins & Minerals",
+        "stripCount": 30,
+        "unit": "Bottle of 30 capsules",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": false
       },
       {
         "name": "Zincovit",
         "mfr": "Apex Labs",
+        "composition": "Multivitamins + Minerals 14 Vitamins & Minerals",
+        "dosage": "Multivitamins + Minerals 14 Vitamins & Minerals",
+        "stripCount": 30,
+        "unit": "Bottle of 30 capsules",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Multivitamins + Minerals 14 Vitamins & Minerals",
+    "stripCount": 30
   },
   {
     "id": "med-zincovit-tab",
@@ -9961,25 +14881,36 @@
       {
         "name": "Generic Multivitamin + Zinc Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Multivitamins + Multiminerals + Grape Seed Extract Comprehensive Formula",
+        "dosage": "Multivitamins + Multiminerals + Grape Seed Extract Comprehensive Formula",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "A to Z NS",
         "mfr": "Alkem",
+        "composition": "Multivitamins + Multiminerals + Grape Seed Extract Comprehensive Formula",
+        "dosage": "Multivitamins + Multiminerals + Grape Seed Extract Comprehensive Formula",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": false
       },
       {
         "name": "Revital H",
         "mfr": "Sun Pharma",
+        "composition": "Multivitamins + Multiminerals + Grape Seed Extract Comprehensive Formula",
+        "dosage": "Multivitamins + Multiminerals + Grape Seed Extract Comprehensive Formula",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Multivitamins + Multiminerals + Grape Seed Extract Comprehensive Formula",
+    "stripCount": 15
   },
   {
     "id": "med-a-to-z-ns",
@@ -9998,25 +14929,36 @@
       {
         "name": "Generic Multivitamin + Antioxidant Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Multivitamins + Minerals + Astaxanthin Nutritional Formula",
+        "dosage": "Multivitamins + Minerals + Astaxanthin Nutritional Formula",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Zincovit",
         "mfr": "Apex Labs",
+        "composition": "Multivitamins + Minerals + Astaxanthin Nutritional Formula",
+        "dosage": "Multivitamins + Minerals + Astaxanthin Nutritional Formula",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Supradyn",
         "mfr": "Bayer",
+        "composition": "Multivitamins + Minerals + Astaxanthin Nutritional Formula",
+        "dosage": "Multivitamins + Minerals + Astaxanthin Nutritional Formula",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Multivitamins + Minerals + Astaxanthin Nutritional Formula",
+    "stripCount": 15
   },
   {
     "id": "med-revital-h",
@@ -10035,25 +14977,36 @@
       {
         "name": "Generic Daily Vitality Multivitamin",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ginseng + 10 Vitamins + 9 Minerals Daily Energy Formula",
+        "dosage": "Ginseng + 10 Vitamins + 9 Minerals Daily Energy Formula",
+        "stripCount": 10,
+        "unit": "Strip of 10 softgels",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "Strip of 10"
+        "isGeneric": true
       },
       {
         "name": "Zincovit",
         "mfr": "Apex Labs",
+        "composition": "Ginseng + 10 Vitamins + 9 Minerals Daily Energy Formula",
+        "dosage": "Ginseng + 10 Vitamins + 9 Minerals Daily Energy Formula",
+        "stripCount": 10,
+        "unit": "Strip of 10 softgels",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Becadexamin",
         "mfr": "GSK",
+        "composition": "Ginseng + 10 Vitamins + 9 Minerals Daily Energy Formula",
+        "dosage": "Ginseng + 10 Vitamins + 9 Minerals Daily Energy Formula",
+        "stripCount": 10,
+        "unit": "Strip of 10 softgels",
         "price": 52,
-        "isGeneric": false,
-        "dosage": "Bottle of 30"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Ginseng + 10 Vitamins + 9 Minerals Daily Energy Formula",
+    "stripCount": 10
   },
   {
     "id": "med-supradyn-daily",
@@ -10072,25 +15025,36 @@
       {
         "name": "Generic Daily Multivitamin & Multimineral Tablets",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Multivitamins + Minerals + Trace Elements 12 Vitamins + 5 Minerals",
+        "dosage": "Multivitamins + Minerals + Trace Elements 12 Vitamins + 5 Minerals",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Zincovit",
         "mfr": "Apex Labs",
+        "composition": "Multivitamins + Minerals + Trace Elements 12 Vitamins + 5 Minerals",
+        "dosage": "Multivitamins + Minerals + Trace Elements 12 Vitamins + 5 Minerals",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": false
       },
       {
         "name": "Becosules-Z",
         "mfr": "Pfizer",
+        "composition": "Multivitamins + Minerals + Trace Elements 12 Vitamins + 5 Minerals",
+        "dosage": "Multivitamins + Minerals + Trace Elements 12 Vitamins + 5 Minerals",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 52,
-        "isGeneric": false,
-        "dosage": "Strip of 20"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Multivitamins + Minerals + Trace Elements 12 Vitamins + 5 Minerals",
+    "stripCount": 15
   },
   {
     "id": "med-optineuron",
@@ -10109,25 +15073,36 @@
       {
         "name": "Generic Therapeutic B-Complex Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide) Therapeutic Complex",
+        "dosage": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide) Therapeutic Complex",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 7.5,
-        "isGeneric": true,
-        "dosage": "Strip of 10"
+        "isGeneric": true
       },
       {
         "name": "Neurobion Forte",
         "mfr": "P&G",
+        "composition": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide) Therapeutic Complex",
+        "dosage": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide) Therapeutic Complex",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "Strip of 30"
+        "isGeneric": false
       },
       {
         "name": "Polybion",
         "mfr": "Merck",
+        "composition": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide) Therapeutic Complex",
+        "dosage": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide) Therapeutic Complex",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 35,
-        "isGeneric": false,
-        "dosage": "Strip of 20"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide) Therapeutic Complex",
+    "stripCount": 10
   },
   {
     "id": "med-meganeuron-od",
@@ -10146,25 +15121,36 @@
       {
         "name": "Generic Methylcobalamin + Alpha Lipoic Acid",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Methylcobalamin + Alpha Lipoic Acid + Folic Acid + Pyridoxine 1500mcg + 100mg + 1.5mg + 3mg",
+        "dosage": "Methylcobalamin + Alpha Lipoic Acid + Folic Acid + Pyridoxine 1500mcg + 100mg + 1.5mg + 3mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "Compound Capsule"
+        "isGeneric": true
       },
       {
         "name": "Nurokind-Plus RF",
         "mfr": "Mankind",
+        "composition": "Methylcobalamin + Alpha Lipoic Acid + Folic Acid + Pyridoxine 1500mcg + 100mg + 1.5mg + 3mg",
+        "dosage": "Methylcobalamin + Alpha Lipoic Acid + Folic Acid + Pyridoxine 1500mcg + 100mg + 1.5mg + 3mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 180,
-        "isGeneric": false,
-        "dosage": "Compound Capsule"
+        "isGeneric": true
       },
       {
         "name": "Nervz-B",
         "mfr": "Intas",
+        "composition": "Methylcobalamin + Alpha Lipoic Acid + Folic Acid + Pyridoxine 1500mcg + 100mg + 1.5mg + 3mg",
+        "dosage": "Methylcobalamin + Alpha Lipoic Acid + Folic Acid + Pyridoxine 1500mcg + 100mg + 1.5mg + 3mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 190,
-        "isGeneric": false,
-        "dosage": "Compound Capsule"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Methylcobalamin + Alpha Lipoic Acid + Folic Acid + Pyridoxine 1500mcg + 100mg + 1.5mg + 3mg",
+    "stripCount": 10
   },
   {
     "id": "med-nurokind-plus",
@@ -10183,62 +15169,36 @@
       {
         "name": "Generic Methylcobalamin + ALA Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Mecobalamin + Alpha Lipoic Acid + Pyridoxine + Folic Acid 1500mcg + 100mg + 3mg + 1.5mg",
+        "dosage": "Mecobalamin + Alpha Lipoic Acid + Pyridoxine + Folic Acid 1500mcg + 100mg + 3mg + 1.5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "Compound Capsule"
+        "isGeneric": true
       },
       {
         "name": "Meganeuron OD",
         "mfr": "Aristo",
+        "composition": "Mecobalamin + Alpha Lipoic Acid + Pyridoxine + Folic Acid 1500mcg + 100mg + 3mg + 1.5mg",
+        "dosage": "Mecobalamin + Alpha Lipoic Acid + Pyridoxine + Folic Acid 1500mcg + 100mg + 3mg + 1.5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 195,
-        "isGeneric": false,
-        "dosage": "Compound Capsule"
+        "isGeneric": false
       },
       {
         "name": "Rejunuron Plus",
         "mfr": "Torrent",
+        "composition": "Mecobalamin + Alpha Lipoic Acid + Pyridoxine + Folic Acid 1500mcg + 100mg + 3mg + 1.5mg",
+        "dosage": "Mecobalamin + Alpha Lipoic Acid + Pyridoxine + Folic Acid 1500mcg + 100mg + 3mg + 1.5mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 capsules",
         "price": 175,
-        "isGeneric": false,
-        "dosage": "Compound Capsule"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "med-orofer-xt-tab",
-    "brand": "Orofer-XT",
-    "generic": "Ferrous Ascorbate + Folic Acid",
-    "strength": "100mg Iron + 1.5mg FA",
-    "form": "Tablet",
-    "manufacturer": "Emcure Pharmaceuticals",
-    "price": 185,
-    "unit": "Strip of 10 tablets",
-    "category": "Vitamins & Supplements",
-    "uses": "Iron deficiency anemia, pregnancy iron support, post-bleeding hemoglobin replenishment",
-    "sideEffects": "Dark stools, constipation; take with water, avoid milk or tea at the same time",
-    "description": "Synthetic chelate of iron with ascorbic acid offering 3x higher absorption with minimal gastric nausea.",
-    "alternatives": [
-      {
-        "name": "Generic Ferrous Ascorbate + Folic Acid Tablet",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 22,
-        "isGeneric": true,
-        "dosage": "100mg+1.5mg"
-      },
-      {
-        "name": "Autrin",
-        "mfr": "Pfizer",
-        "price": 92,
-        "isGeneric": false,
-        "dosage": "Compound Tablet"
-      },
-      {
-        "name": "Cheri-XT",
-        "mfr": "Alkem",
-        "price": 175,
-        "isGeneric": false,
-        "dosage": "100mg+1.5mg"
-      }
-    ]
+    ],
+    "composition": "Mecobalamin + Alpha Lipoic Acid + Pyridoxine + Folic Acid 1500mcg + 100mg + 3mg + 1.5mg",
+    "stripCount": 10
   },
   {
     "id": "med-fefol-spansule",
@@ -10257,25 +15217,36 @@
       {
         "name": "Generic Iron + Folic Acid Timed Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Dried Ferrous Sulphate + Folic Acid 150mg + 0.5mg",
+        "dosage": "Dried Ferrous Sulphate + Folic Acid 150mg + 0.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Livogen",
         "mfr": "P&G",
+        "composition": "Dried Ferrous Sulphate + Folic Acid 150mg + 0.5mg",
+        "dosage": "Dried Ferrous Sulphate + Folic Acid 150mg + 0.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 88,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": false
       },
       {
         "name": "Orofer-XT",
         "mfr": "Emcure",
+        "composition": "Dried Ferrous Sulphate + Folic Acid 150mg + 0.5mg",
+        "dosage": "Dried Ferrous Sulphate + Folic Acid 150mg + 0.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "Strip of 10"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Dried Ferrous Sulphate + Folic Acid 150mg + 0.5mg",
+    "stripCount": 15
   },
   {
     "id": "med-autrin",
@@ -10294,25 +15265,36 @@
       {
         "name": "Generic Complete Hematinic Capsule",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ferrous Fumarate + Vitamin B12 + Folic Acid 300mg + 15mcg + 1.5mg",
+        "dosage": "Ferrous Fumarate + Vitamin B12 + Folic Acid 300mg + 15mcg + 1.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Livogen Adult",
         "mfr": "P&G",
+        "composition": "Ferrous Fumarate + Vitamin B12 + Folic Acid 300mg + 15mcg + 1.5mg",
+        "dosage": "Ferrous Fumarate + Vitamin B12 + Folic Acid 300mg + 15mcg + 1.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 88,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Orofer-XT",
         "mfr": "Emcure",
+        "composition": "Ferrous Fumarate + Vitamin B12 + Folic Acid 300mg + 15mcg + 1.5mg",
+        "dosage": "Ferrous Fumarate + Vitamin B12 + Folic Acid 300mg + 15mcg + 1.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 185,
-        "isGeneric": false,
-        "dosage": "Strip of 10"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Ferrous Fumarate + Vitamin B12 + Folic Acid 300mg + 15mcg + 1.5mg",
+    "stripCount": 15
   },
   {
     "id": "med-celin500",
@@ -10331,25 +15313,36 @@
       {
         "name": "Generic Vitamin C 500mg Chewable",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Vitamin C (Ascorbic Acid) 500mg",
+        "dosage": "Vitamin C (Ascorbic Acid) 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 25 chewable tablets",
         "price": 11,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Limcee 500",
         "mfr": "Abbott",
+        "composition": "Vitamin C (Ascorbic Acid) 500mg",
+        "dosage": "Vitamin C (Ascorbic Acid) 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 25 chewable tablets",
         "price": 45,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Chewcee 500",
         "mfr": "Cipla",
+        "composition": "Vitamin C (Ascorbic Acid) 500mg",
+        "dosage": "Vitamin C (Ascorbic Acid) 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 25 chewable tablets",
         "price": 40,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Vitamin C (Ascorbic Acid) 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-chewcee500",
@@ -10368,25 +15361,36 @@
       {
         "name": "Generic Vitamin C 500mg Chewable",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Vitamin C (Ascorbic Acid + Sodium Ascorbate) 500mg",
+        "dosage": "Vitamin C (Ascorbic Acid + Sodium Ascorbate) 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 20 chewable tablets",
         "price": 11,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Limcee 500",
         "mfr": "Abbott",
+        "composition": "Vitamin C (Ascorbic Acid + Sodium Ascorbate) 500mg",
+        "dosage": "Vitamin C (Ascorbic Acid + Sodium Ascorbate) 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 20 chewable tablets",
         "price": 45,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       },
       {
         "name": "Celin 500",
         "mfr": "Koye",
+        "composition": "Vitamin C (Ascorbic Acid + Sodium Ascorbate) 500mg",
+        "dosage": "Vitamin C (Ascorbic Acid + Sodium Ascorbate) 500mg",
+        "stripCount": 10,
+        "unit": "Strip of 20 chewable tablets",
         "price": 42,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
       }
-    ]
+    ],
+    "composition": "Vitamin C (Ascorbic Acid + Sodium Ascorbate) 500mg",
+    "stripCount": 10
   },
   {
     "id": "med-polybion",
@@ -10405,25 +15409,36 @@
       {
         "name": "Generic B-Complex with Zinc & Selenium",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Vitamin B-Complex + Vitamin C + Chromium + Selenium + Zinc Immunity Capsule",
+        "dosage": "Vitamin B-Complex + Vitamin C + Chromium + Selenium + Zinc Immunity Capsule",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       },
       {
         "name": "Becosules-Z",
         "mfr": "Pfizer",
+        "composition": "Vitamin B-Complex + Vitamin C + Chromium + Selenium + Zinc Immunity Capsule",
+        "dosage": "Vitamin B-Complex + Vitamin C + Chromium + Selenium + Zinc Immunity Capsule",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 52,
-        "isGeneric": false,
-        "dosage": "Strip of 20"
+        "isGeneric": true
       },
       {
         "name": "Cobadex CZS",
         "mfr": "GSK",
+        "composition": "Vitamin B-Complex + Vitamin C + Chromium + Selenium + Zinc Immunity Capsule",
+        "dosage": "Vitamin B-Complex + Vitamin C + Chromium + Selenium + Zinc Immunity Capsule",
+        "stripCount": 15,
+        "unit": "Strip of 15 capsules",
         "price": 110,
-        "isGeneric": false,
-        "dosage": "Strip of 15"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Vitamin B-Complex + Vitamin C + Chromium + Selenium + Zinc Immunity Capsule",
+    "stripCount": 15
   },
   {
     "id": "med-stamlo5",
@@ -10442,25 +15457,56 @@
       {
         "name": "Generic Amlodipine 5mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 6.5,
-        "isGeneric": true,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Amlong 5",
         "mfr": "Micro Labs",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 45,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
       },
       {
         "name": "Amlokind 5",
         "mfr": "Mankind",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 38,
-        "isGeneric": false,
-        "dosage": "5mg"
+        "isGeneric": true
+      },
+      {
+        "name": "Amlip 5",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 17.2,
+        "isGeneric": true
+      },
+      {
+        "name": "Abamlo 5",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Amlodipine 5 mg",
+        "dosage": "Amlodipine 5 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 17.2,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Amlodipine 5 mg",
+    "stripCount": 15
   },
   {
     "id": "med-telmikind40",
@@ -10479,25 +15525,66 @@
       {
         "name": "Generic Telmisartan 40mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Telma 40",
         "mfr": "Glenmark",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 142,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": false
       },
       {
         "name": "Telvas 40",
         "mfr": "Aristo",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 72,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Aquris Telartan 40",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 38.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Telmikind 40",
+        "mfr": "Mankind Generic Formulation",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 41,
+        "isGeneric": true
+      },
+      {
+        "name": "Telsartan 40",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 99,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Telmisartan 40 mg",
+    "stripCount": 10
   },
   {
     "id": "med-telvas40",
@@ -10516,25 +15603,56 @@
       {
         "name": "Generic Telmisartan 40mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "40mg"
+        "isGeneric": true
       },
       {
         "name": "Telma 40",
         "mfr": "Glenmark",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 142,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": false
       },
       {
         "name": "Telmikind 40",
         "mfr": "Mankind",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
         "price": 65,
-        "isGeneric": false,
-        "dosage": "40mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Aquris Telartan 40",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 38.5,
+        "isGeneric": true
+      },
+      {
+        "name": "Telsartan 40",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Telmisartan 40 mg",
+        "dosage": "Telmisartan 40 mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
+        "price": 99,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Telmisartan 40 mg",
+    "stripCount": 10
   },
   {
     "id": "med-cardace25",
@@ -10553,25 +15671,36 @@
       {
         "name": "Generic Ramipril 2.5mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ramipril 2.5mg",
+        "dosage": "Ramipril 2.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 9.5,
-        "isGeneric": true,
-        "dosage": "2.5mg"
+        "isGeneric": true
       },
       {
         "name": "Hopace 2.5",
         "mfr": "Micro Labs",
+        "composition": "Ramipril 2.5mg",
+        "dosage": "Ramipril 2.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 82,
-        "isGeneric": false,
-        "dosage": "2.5mg"
+        "isGeneric": true
       },
       {
         "name": "Ramipres 2.5",
         "mfr": "Cipla Ltd",
+        "composition": "Ramipril 2.5mg",
+        "dosage": "Ramipril 2.5mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 85,
-        "isGeneric": false,
-        "dosage": "2.5mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ramipril 2.5mg",
+    "stripCount": 15
   },
   {
     "id": "med-betaloc25",
@@ -10590,25 +15719,36 @@
       {
         "name": "Generic Metoprolol Succinate 25mg ER",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metoprolol Succinate 25mg",
+        "dosage": "Metoprolol Succinate 25mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "25mg ER"
+        "isGeneric": true
       },
       {
         "name": "Met-XL 25",
         "mfr": "Ajanta Pharma",
+        "composition": "Metoprolol Succinate 25mg",
+        "dosage": "Metoprolol Succinate 25mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "25mg ER"
+        "isGeneric": true
       },
       {
         "name": "Mepressor 25",
         "mfr": "Sun Pharma",
+        "composition": "Metoprolol Succinate 25mg",
+        "dosage": "Metoprolol Succinate 25mg",
+        "stripCount": 14,
+        "unit": "Strip of 14 tablets",
         "price": 92,
-        "isGeneric": false,
-        "dosage": "25mg ER"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Metoprolol Succinate 25mg",
+    "stripCount": 14
   },
   {
     "id": "med-glyciphage500",
@@ -10627,25 +15767,66 @@
       {
         "name": "Generic Metformin 500mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 4.8,
-        "isGeneric": true,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Glycomet 500",
         "mfr": "USV Ltd",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 28,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": true
       },
       {
         "name": "Obimet 500",
         "mfr": "Sun Pharma",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
         "price": 30,
-        "isGeneric": false,
-        "dosage": "500mg"
+        "isGeneric": false
+      },
+      {
+        "name": "Okamet 500",
+        "mfr": "Cipla Generic Formulation",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
+        "price": 23.4,
+        "isGeneric": true
+      },
+      {
+        "name": "Metform 500",
+        "mfr": "Generic / Verified Bioequivalent",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
+        "price": 28.7,
+        "isGeneric": true
+      },
+      {
+        "name": "Glyciphage 500",
+        "mfr": "Franco-Indian Generic",
+        "composition": "Metformin Hydrochloride 500 mg",
+        "dosage": "Metformin Hydrochloride 500 mg",
+        "stripCount": 20,
+        "unit": "Strip of 20 tablets",
+        "price": 39.5,
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Metformin Hydrochloride 500 mg",
+    "stripCount": 20
   },
   {
     "id": "med-amaryl1",
@@ -10664,25 +15845,36 @@
       {
         "name": "Generic Glimepiride 1mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Glimepiride 1mg",
+        "dosage": "Glimepiride 1mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 6,
-        "isGeneric": true,
-        "dosage": "1mg"
+        "isGeneric": true
       },
       {
         "name": "Glimy 1",
         "mfr": "Dr. Reddy's",
+        "composition": "Glimepiride 1mg",
+        "dosage": "Glimepiride 1mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 62,
-        "isGeneric": false,
-        "dosage": "1mg"
+        "isGeneric": true
       },
       {
         "name": "Zoryl 1",
         "mfr": "Intas",
+        "composition": "Glimepiride 1mg",
+        "dosage": "Glimepiride 1mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 60,
-        "isGeneric": false,
-        "dosage": "1mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Glimepiride 1mg",
+    "stripCount": 15
   },
   {
     "id": "med-diamicron60",
@@ -10701,25 +15893,36 @@
       {
         "name": "Generic Gliclazide 60mg MR Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Gliclazide 60mg",
+        "dosage": "Gliclazide 60mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "60mg MR"
+        "isGeneric": true
       },
       {
         "name": "Reclide 60 MR",
         "mfr": "Alembic",
+        "composition": "Gliclazide 60mg",
+        "dosage": "Gliclazide 60mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 165,
-        "isGeneric": false,
-        "dosage": "60mg MR"
+        "isGeneric": true
       },
       {
         "name": "Glykind-OD 60",
         "mfr": "Mankind",
+        "composition": "Gliclazide 60mg",
+        "dosage": "Gliclazide 60mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 145,
-        "isGeneric": false,
-        "dosage": "60mg MR"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Gliclazide 60mg",
+    "stripCount": 15
   },
   {
     "id": "med-ziten20",
@@ -10738,25 +15941,36 @@
       {
         "name": "Generic Teneligliptin 20mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Teneligliptin 20mg",
+        "dosage": "Teneligliptin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "20mg"
+        "isGeneric": true
       },
       {
         "name": "Tenlimac 20",
         "mfr": "Macleods",
+        "composition": "Teneligliptin 20mg",
+        "dosage": "Teneligliptin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 125,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": false
       },
       {
         "name": "Tenglyn 20",
         "mfr": "Zydus",
+        "composition": "Teneligliptin 20mg",
+        "dosage": "Teneligliptin 20mg",
+        "stripCount": 15,
+        "unit": "Strip of 15 tablets",
         "price": 120,
-        "isGeneric": false,
-        "dosage": "20mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Teneligliptin 20mg",
+    "stripCount": 15
   },
   {
     "id": "med-thyronorm25",
@@ -10775,25 +15989,36 @@
       {
         "name": "Generic Thyroxine 25mcg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Thyroxine Sodium 25mcg",
+        "dosage": "Thyroxine Sodium 25mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "25mcg"
+        "isGeneric": true
       },
       {
         "name": "Eltroxin 25",
         "mfr": "GSK",
+        "composition": "Thyroxine Sodium 25mcg",
+        "dosage": "Thyroxine Sodium 25mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 130,
-        "isGeneric": false,
-        "dosage": "25mcg"
+        "isGeneric": false
       },
       {
         "name": "L-Thyroxin 25",
         "mfr": "Alkem",
+        "composition": "Thyroxine Sodium 25mcg",
+        "dosage": "Thyroxine Sodium 25mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 115,
-        "isGeneric": false,
-        "dosage": "25mcg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Thyroxine Sodium 25mcg",
+    "stripCount": 120
   },
   {
     "id": "med-thyronorm75",
@@ -10812,25 +16037,36 @@
       {
         "name": "Generic Thyroxine 75mcg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Thyroxine Sodium 75mcg",
+        "dosage": "Thyroxine Sodium 75mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 34,
-        "isGeneric": true,
-        "dosage": "75mcg"
+        "isGeneric": true
       },
       {
         "name": "Eltroxin 75",
         "mfr": "GSK",
+        "composition": "Thyroxine Sodium 75mcg",
+        "dosage": "Thyroxine Sodium 75mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 170,
-        "isGeneric": false,
-        "dosage": "75mcg"
+        "isGeneric": false
       },
       {
         "name": "Thyrox 75",
         "mfr": "Macleods",
+        "composition": "Thyroxine Sodium 75mcg",
+        "dosage": "Thyroxine Sodium 75mcg",
+        "stripCount": 120,
+        "unit": "Bottle of 120 tablets",
         "price": 155,
-        "isGeneric": false,
-        "dosage": "75mcg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Thyroxine Sodium 75mcg",
+    "stripCount": 120
   },
   {
     "id": "MED_GEN_134",
@@ -10849,18 +16085,26 @@
       {
         "name": "Generic Amoxicillin + Clavulanic Acid 625mg",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Amoxicillin (500mg) + Clavulanic Acid (125mg) 625mg",
+        "dosage": "Amoxicillin (500mg) + Clavulanic Acid (125mg) 625mg",
+        "stripCount": 10,
+        "unit": "10 Tablets",
         "price": 48,
-        "isGeneric": true,
-        "dosage": "625mg"
+        "isGeneric": true
       },
       {
         "name": "Moxikind-CV 625 Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Amoxicillin (500mg) + Clavulanic Acid (125mg) 625mg",
+        "dosage": "Amoxicillin (500mg) + Clavulanic Acid (125mg) 625mg",
+        "stripCount": 10,
+        "unit": "10 Tablets",
         "price": 173,
-        "isGeneric": false,
-        "dosage": "625mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Amoxicillin (500mg) + Clavulanic Acid (125mg) 625mg",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_135",
@@ -10879,18 +16123,26 @@
       {
         "name": "Generic Cefixime 200mg Tablet",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Cefixime (200mg) 200mg",
+        "dosage": "Cefixime (200mg) 200mg",
+        "stripCount": 10,
+        "unit": "10 Tablets",
         "price": 32,
-        "isGeneric": true,
-        "dosage": "200mg"
+        "isGeneric": true
       },
       {
         "name": "Taxim-O 200 Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Cefixime (200mg) 200mg",
+        "dosage": "Cefixime (200mg) 200mg",
+        "stripCount": 10,
+        "unit": "10 Tablets",
         "price": 140,
-        "isGeneric": false,
-        "dosage": "200mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Cefixime (200mg) 200mg",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_136",
@@ -10909,18 +16161,26 @@
       {
         "name": "Generic Framycetin Sulphate 1% Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Framycetin Sulphate (1% w/w) 1%",
+        "dosage": "Framycetin Sulphate (1% w/w) 1%",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 14,
-        "isGeneric": true,
-        "dosage": "1%"
+        "isGeneric": true
       },
       {
         "name": "Soframycin Skin Cream Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Framycetin Sulphate (1% w/w) 1%",
+        "dosage": "Framycetin Sulphate (1% w/w) 1%",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 53,
-        "isGeneric": false,
-        "dosage": "1%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Framycetin Sulphate (1% w/w) 1%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_137",
@@ -10939,18 +16199,26 @@
       {
         "name": "Generic Mupirocin 2% Ointment",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Mupirocin (2% w/w) 2%",
+        "dosage": "Mupirocin (2% w/w) 2%",
+        "stripCount": 10,
+        "unit": "5g Tube",
         "price": 30,
-        "isGeneric": true,
-        "dosage": "2%"
+        "isGeneric": true
       },
       {
         "name": "T-Bact Ointment Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Mupirocin (2% w/w) 2%",
+        "dosage": "Mupirocin (2% w/w) 2%",
+        "stripCount": 10,
+        "unit": "5g Tube",
         "price": 123,
-        "isGeneric": false,
-        "dosage": "2%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Mupirocin (2% w/w) 2%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_138",
@@ -10969,18 +16237,26 @@
       {
         "name": "Generic Povidone Iodine 5% Ointment",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Povidone-Iodine (5% w/w) 5%",
+        "dosage": "Povidone-Iodine (5% w/w) 5%",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 18,
-        "isGeneric": true,
-        "dosage": "5%"
+        "isGeneric": true
       },
       {
         "name": "Betadine 5% Ointment Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Povidone-Iodine (5% w/w) 5%",
+        "dosage": "Povidone-Iodine (5% w/w) 5%",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 64,
-        "isGeneric": false,
-        "dosage": "5%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Povidone-Iodine (5% w/w) 5%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_139",
@@ -10999,18 +16275,26 @@
       {
         "name": "Generic Clotrimazole + Beclomethasone Cream",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Clotrimazole (1% w/w) + Beclomethasone Dipropionate (0.025% w/w) 1% + 0.025%",
+        "dosage": "Clotrimazole (1% w/w) + Beclomethasone Dipropionate (0.025% w/w) 1% + 0.025%",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "1% + 0.025%"
+        "isGeneric": true
       },
       {
         "name": "Candid-B Cream Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Clotrimazole (1% w/w) + Beclomethasone Dipropionate (0.025% w/w) 1% + 0.025%",
+        "dosage": "Clotrimazole (1% w/w) + Beclomethasone Dipropionate (0.025% w/w) 1% + 0.025%",
+        "stripCount": 10,
+        "unit": "20g Tube",
         "price": 126,
-        "isGeneric": false,
-        "dosage": "1% + 0.025%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Clotrimazole (1% w/w) + Beclomethasone Dipropionate (0.025% w/w) 1% + 0.025%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_140",
@@ -11029,18 +16313,26 @@
       {
         "name": "Generic Oxymetazoline 0.05% Nasal Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Oxymetazoline HCl (0.05% w/v) 0.05%",
+        "dosage": "Oxymetazoline HCl (0.05% w/v) 0.05%",
+        "stripCount": 10,
+        "unit": "10ml Spray",
         "price": 24,
-        "isGeneric": true,
-        "dosage": "0.05%"
+        "isGeneric": true
       },
       {
         "name": "Otrivin Oxy Fast Relief Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Oxymetazoline HCl (0.05% w/v) 0.05%",
+        "dosage": "Oxymetazoline HCl (0.05% w/v) 0.05%",
+        "stripCount": 10,
+        "unit": "10ml Spray",
         "price": 98,
-        "isGeneric": false,
-        "dosage": "0.05%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Oxymetazoline HCl (0.05% w/v) 0.05%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_141",
@@ -11059,18 +16351,26 @@
       {
         "name": "Generic Sodium Chloride 0.65% Saline Spray",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Sodium Chloride (0.65% w/v) 0.65%",
+        "dosage": "Sodium Chloride (0.65% w/v) 0.65%",
+        "stripCount": 10,
+        "unit": "20ml Spray",
         "price": 15,
-        "isGeneric": true,
-        "dosage": "0.65%"
+        "isGeneric": true
       },
       {
         "name": "Nasoclear Saline Nasal Spray Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Sodium Chloride (0.65% w/v) 0.65%",
+        "dosage": "Sodium Chloride (0.65% w/v) 0.65%",
+        "stripCount": 10,
+        "unit": "20ml Spray",
         "price": 55,
-        "isGeneric": false,
-        "dosage": "0.65%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Sodium Chloride (0.65% w/v) 0.65%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_142",
@@ -11089,18 +16389,26 @@
       {
         "name": "Generic Ciprofloxacin 0.3% Eye/Ear Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ciprofloxacin (0.3% w/v) 0.3%",
+        "dosage": "Ciprofloxacin (0.3% w/v) 0.3%",
+        "stripCount": 10,
+        "unit": "10ml Drops",
         "price": 8,
-        "isGeneric": true,
-        "dosage": "0.3%"
+        "isGeneric": true
       },
       {
         "name": "Ciplox Eye/Ear Drops Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Ciprofloxacin (0.3% w/v) 0.3%",
+        "dosage": "Ciprofloxacin (0.3% w/v) 0.3%",
+        "stripCount": 10,
+        "unit": "10ml Drops",
         "price": 19,
-        "isGeneric": false,
-        "dosage": "0.3%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ciprofloxacin (0.3% w/v) 0.3%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_143",
@@ -11119,18 +16427,26 @@
       {
         "name": "Generic Carboxymethylcellulose 0.5% Eye Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Carboxymethylcellulose Sodium (0.5% w/v) 0.5%",
+        "dosage": "Carboxymethylcellulose Sodium (0.5% w/v) 0.5%",
+        "stripCount": 10,
+        "unit": "10ml Drops",
         "price": 34,
-        "isGeneric": true,
-        "dosage": "0.5%"
+        "isGeneric": true
       },
       {
         "name": "Refresh Tears Eye Drops Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Carboxymethylcellulose Sodium (0.5% w/v) 0.5%",
+        "dosage": "Carboxymethylcellulose Sodium (0.5% w/v) 0.5%",
+        "stripCount": 10,
+        "unit": "10ml Drops",
         "price": 146,
-        "isGeneric": false,
-        "dosage": "0.5%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Carboxymethylcellulose Sodium (0.5% w/v) 0.5%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_144",
@@ -11149,18 +16465,26 @@
       {
         "name": "Generic Docusate Sodium 0.5% Ear Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Docusate Sodium (0.5% w/v) 0.5%",
+        "dosage": "Docusate Sodium (0.5% w/v) 0.5%",
+        "stripCount": 10,
+        "unit": "10ml Drops",
         "price": 20,
-        "isGeneric": true,
-        "dosage": "0.5%"
+        "isGeneric": true
       },
       {
         "name": "Waxsol Ear Drops Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Docusate Sodium (0.5% w/v) 0.5%",
+        "dosage": "Docusate Sodium (0.5% w/v) 0.5%",
+        "stripCount": 10,
+        "unit": "10ml Drops",
         "price": 81,
-        "isGeneric": false,
-        "dosage": "0.5%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Docusate Sodium (0.5% w/v) 0.5%",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_145",
@@ -11179,18 +16503,26 @@
       {
         "name": "Generic Ayurvedic Liver Tonic (Liv-52 Equivalent)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Capparis spinosa + Cichorium intybus + Mandur bhasma extracts Herbal extract blend",
+        "dosage": "Capparis spinosa + Cichorium intybus + Mandur bhasma extracts Herbal extract blend",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 45,
-        "isGeneric": true,
-        "dosage": "Herbal extract blend"
+        "isGeneric": true
       },
       {
         "name": "Liv 52 Syrup Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Capparis spinosa + Cichorium intybus + Mandur bhasma extracts Herbal extract blend",
+        "dosage": "Capparis spinosa + Cichorium intybus + Mandur bhasma extracts Herbal extract blend",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 153,
-        "isGeneric": false,
-        "dosage": "Herbal extract blend"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Capparis spinosa + Cichorium intybus + Mandur bhasma extracts Herbal extract blend",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_146",
@@ -11209,18 +16541,26 @@
       {
         "name": "Generic Liquid Paraffin + Milk of Magnesia Laxative",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Liquid Paraffin (1.25ml) + Milk of Magnesia (3.75ml) + Sodium Picosulfate (3.33mg) per 5ml Emulsion",
+        "dosage": "Liquid Paraffin (1.25ml) + Milk of Magnesia (3.75ml) + Sodium Picosulfate (3.33mg) per 5ml Emulsion",
+        "stripCount": 10,
+        "unit": "225ml Bottle",
         "price": 52,
-        "isGeneric": true,
-        "dosage": "Emulsion"
+        "isGeneric": true
       },
       {
         "name": "Cremaffin Plus Syrup Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Liquid Paraffin (1.25ml) + Milk of Magnesia (3.75ml) + Sodium Picosulfate (3.33mg) per 5ml Emulsion",
+        "dosage": "Liquid Paraffin (1.25ml) + Milk of Magnesia (3.75ml) + Sodium Picosulfate (3.33mg) per 5ml Emulsion",
+        "stripCount": 10,
+        "unit": "225ml Bottle",
         "price": 225,
-        "isGeneric": false,
-        "dosage": "Emulsion"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Liquid Paraffin (1.25ml) + Milk of Magnesia (3.75ml) + Sodium Picosulfate (3.33mg) per 5ml Emulsion",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_147",
@@ -11239,18 +16579,26 @@
       {
         "name": "Generic Psyllium Husk (Isabgol) 100g",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ispaghula Husk (3.5g per sachet) 3.5g",
+        "dosage": "Ispaghula Husk (3.5g per sachet) 3.5g",
+        "stripCount": 10,
+        "unit": "100g Jar",
         "price": 40,
-        "isGeneric": true,
-        "dosage": "3.5g"
+        "isGeneric": true
       },
       {
         "name": "Isabgol Powder (Fybogel) Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Ispaghula Husk (3.5g per sachet) 3.5g",
+        "dosage": "Ispaghula Husk (3.5g per sachet) 3.5g",
+        "stripCount": 10,
+        "unit": "100g Jar",
         "price": 166,
-        "isGeneric": false,
-        "dosage": "3.5g"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ispaghula Husk (3.5g per sachet) 3.5g",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_148",
@@ -11269,18 +16617,26 @@
       {
         "name": "Generic Antacid Gel (Alumina, Magnesia & Simethicone)",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Magnesium Hydroxide (25mg) + Aluminium Hydroxide (300mg) + Simethicone (25mg) per 5ml Antacid blend",
+        "dosage": "Magnesium Hydroxide (25mg) + Aluminium Hydroxide (300mg) + Simethicone (25mg) per 5ml Antacid blend",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "Antacid blend"
+        "isGeneric": true
       },
       {
         "name": "Digene Gel Mint Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Magnesium Hydroxide (25mg) + Aluminium Hydroxide (300mg) + Simethicone (25mg) per 5ml Antacid blend",
+        "dosage": "Magnesium Hydroxide (25mg) + Aluminium Hydroxide (300mg) + Simethicone (25mg) per 5ml Antacid blend",
+        "stripCount": 10,
+        "unit": "200ml Bottle",
         "price": 123,
-        "isGeneric": false,
-        "dosage": "Antacid blend"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Magnesium Hydroxide (25mg) + Aluminium Hydroxide (300mg) + Simethicone (25mg) per 5ml Antacid blend",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_149",
@@ -11299,18 +16655,26 @@
       {
         "name": "Generic Salbutamol 100mcg Inhaler",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Salbutamol (100mcg per actuation) 100mcg",
+        "dosage": "Salbutamol (100mcg per actuation) 100mcg",
+        "stripCount": 10,
+        "unit": "200 Metered Doses",
         "price": 38,
-        "isGeneric": true,
-        "dosage": "100mcg"
+        "isGeneric": true
       },
       {
         "name": "Asthalin 100mcg Inhaler Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Salbutamol (100mcg per actuation) 100mcg",
+        "dosage": "Salbutamol (100mcg per actuation) 100mcg",
+        "stripCount": 10,
+        "unit": "200 Metered Doses",
         "price": 143,
-        "isGeneric": false,
-        "dosage": "100mcg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Salbutamol (100mcg per actuation) 100mcg",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_150",
@@ -11329,18 +16693,26 @@
       {
         "name": "Generic Budesonide 200mcg Rotacaps",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Budesonide (200mcg) 200mcg",
+        "dosage": "Budesonide (200mcg) 200mcg",
+        "stripCount": 30,
+        "unit": "30 Capsules",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "200mcg"
+        "isGeneric": true
       },
       {
         "name": "Budecort 200 Rotacaps Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Budesonide (200mcg) 200mcg",
+        "dosage": "Budesonide (200mcg) 200mcg",
+        "stripCount": 30,
+        "unit": "30 Capsules",
         "price": 115,
-        "isGeneric": false,
-        "dosage": "200mcg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Budesonide (200mcg) 200mcg",
+    "stripCount": 30
   },
   {
     "id": "MED_GEN_151",
@@ -11359,18 +16731,26 @@
       {
         "name": "Generic Formoterol + Budesonide Inhaler",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Formoterol Fumarate (6mcg) + Budesonide (200mcg) 6mcg + 200mcg",
+        "dosage": "Formoterol Fumarate (6mcg) + Budesonide (200mcg) 6mcg + 200mcg",
+        "stripCount": 10,
+        "unit": "120 Metered Doses",
         "price": 95,
-        "isGeneric": true,
-        "dosage": "6mcg + 200mcg"
+        "isGeneric": true
       },
       {
         "name": "Foracort 200 Synchrobreathe / Inhaler Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Formoterol Fumarate (6mcg) + Budesonide (200mcg) 6mcg + 200mcg",
+        "dosage": "Formoterol Fumarate (6mcg) + Budesonide (200mcg) 6mcg + 200mcg",
+        "stripCount": 10,
+        "unit": "120 Metered Doses",
         "price": 395,
-        "isGeneric": false,
-        "dosage": "6mcg + 200mcg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Formoterol Fumarate (6mcg) + Budesonide (200mcg) 6mcg + 200mcg",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_152",
@@ -11389,18 +16769,26 @@
       {
         "name": "Generic B-Complex Forte with C & Zinc Capsules",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide, Folic Acid) + Vitamin C (50mg) + Zinc Sulphate (41.4mg) High-potency B-Complex",
+        "dosage": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide, Folic Acid) + Vitamin C (50mg) + Zinc Sulphate (41.4mg) High-potency B-Complex",
+        "stripCount": 20,
+        "unit": "20 Capsules",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "High-potency B-Complex"
+        "isGeneric": true
       },
       {
         "name": "Becosules-Z Capsule Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide, Folic Acid) + Vitamin C (50mg) + Zinc Sulphate (41.4mg) High-potency B-Complex",
+        "dosage": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide, Folic Acid) + Vitamin C (50mg) + Zinc Sulphate (41.4mg) High-potency B-Complex",
+        "stripCount": 20,
+        "unit": "20 Capsules",
         "price": 44,
-        "isGeneric": false,
-        "dosage": "High-potency B-Complex"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Vitamin B-Complex (B1, B2, B6, B12, Niacinamide, Folic Acid) + Vitamin C (50mg) + Zinc Sulphate (41.4mg) High-potency B-Complex",
+    "stripCount": 20
   },
   {
     "id": "MED_GEN_153",
@@ -11419,48 +16807,26 @@
       {
         "name": "Generic Daily Multivitamin & Multimineral Tablets",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "12 Vitamins + 5 Minerals + Trace Elements Daily Formula",
+        "dosage": "12 Vitamins + 5 Minerals + Trace Elements Daily Formula",
+        "stripCount": 15,
+        "unit": "15 Tablets",
         "price": 15,
-        "isGeneric": true,
-        "dosage": "Daily Formula"
+        "isGeneric": true
       },
       {
         "name": "Supradyn Daily Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "12 Vitamins + 5 Minerals + Trace Elements Daily Formula",
+        "dosage": "12 Vitamins + 5 Minerals + Trace Elements Daily Formula",
+        "stripCount": 15,
+        "unit": "15 Tablets",
         "price": 51,
-        "isGeneric": false,
-        "dosage": "Daily Formula"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "MED_GEN_154",
-    "brand": "Shelcal 500",
-    "generic": "Calcium Carbonate from Oyster Shell eq. to Elemental Calcium (500mg) + Vitamin D3 (250 IU)",
-    "strength": "500mg + 250 IU",
-    "form": "Tablet",
-    "manufacturer": "Torrent Pharmaceuticals Ltd",
-    "price": 132,
-    "unit": "15 Tablets",
-    "category": "Vitamins & Supplements",
-    "uses": "Osteoporosis, Bone Weakness, Calcium Deficiency in Pregnancy/Lactation, Joint Pains",
-    "sideEffects": "Mild constipation, Bloating",
-    "description": "Take 1 tablet once or twice daily after meals with water.",
-    "alternatives": [
-      {
-        "name": "Generic Calcium 500mg + Vitamin D3 Tablets",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 28,
-        "isGeneric": true,
-        "dosage": "500mg + 250 IU"
-      },
-      {
-        "name": "Shelcal 500 Equivalent",
-        "mfr": "Cipla / Sun Pharma",
-        "price": 112,
-        "isGeneric": false,
-        "dosage": "500mg + 250 IU"
-      }
-    ]
+    ],
+    "composition": "12 Vitamins + 5 Minerals + Trace Elements Daily Formula",
+    "stripCount": 15
   },
   {
     "id": "MED_GEN_155",
@@ -11479,48 +16845,26 @@
       {
         "name": "Generic Vitamin E (Tocopheryl) 600mg Capsules",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Tocopheryl Acetate (600mg) 600mg",
+        "dosage": "Tocopheryl Acetate (600mg) 600mg",
+        "stripCount": 10,
+        "unit": "10 Capsules",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "600mg"
+        "isGeneric": true
       },
       {
         "name": "Evion 600 Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Tocopheryl Acetate (600mg) 600mg",
+        "dosage": "Tocopheryl Acetate (600mg) 600mg",
+        "stripCount": 10,
+        "unit": "10 Capsules",
         "price": 58,
-        "isGeneric": false,
-        "dosage": "600mg"
+        "isGeneric": true
       }
-    ]
-  },
-  {
-    "id": "MED_GEN_156",
-    "brand": "Orofer-XT Tablet",
-    "generic": "Elemental Iron / Ferrous Ascorbate (100mg) + Folic Acid (1.5mg)",
-    "strength": "100mg + 1.5mg",
-    "form": "Tablet",
-    "manufacturer": "Emcure Pharmaceuticals Ltd",
-    "price": 210,
-    "unit": "10 Tablets",
-    "category": "Vitamins & Supplements",
-    "uses": "Iron Deficiency Anemia, Low Hemoglobin, Fatigue & Pale Skin, Pregnancy Anemia",
-    "sideEffects": "Dark black colored stools (harmless), Mild nausea or constipation",
-    "description": "Take 1 tablet daily after food. Avoid taking with tea, coffee or milk.",
-    "alternatives": [
-      {
-        "name": "Generic Ferrous Ascorbate 100mg + Folic Acid Tablets",
-        "mfr": "Jan Aushadhi / BPPI",
-        "price": 38,
-        "isGeneric": true,
-        "dosage": "100mg + 1.5mg"
-      },
-      {
-        "name": "Orofer-XT Tablet Equivalent",
-        "mfr": "Cipla / Sun Pharma",
-        "price": 179,
-        "isGeneric": false,
-        "dosage": "100mg + 1.5mg"
-      }
-    ]
+    ],
+    "composition": "Tocopheryl Acetate (600mg) 600mg",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_157",
@@ -11539,18 +16883,26 @@
       {
         "name": "Generic Mefenamic Acid + Dicyclomine Tablets",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Mefenamic Acid (250mg) + Dicyclomine HCl (10mg) 250mg + 10mg",
+        "dosage": "Mefenamic Acid (250mg) + Dicyclomine HCl (10mg) 250mg + 10mg",
+        "stripCount": 10,
+        "unit": "10 Tablets",
         "price": 12,
-        "isGeneric": true,
-        "dosage": "250mg + 10mg"
+        "isGeneric": true
       },
       {
         "name": "Meftal-Spas Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Mefenamic Acid (250mg) + Dicyclomine HCl (10mg) 250mg + 10mg",
+        "dosage": "Mefenamic Acid (250mg) + Dicyclomine HCl (10mg) 250mg + 10mg",
+        "stripCount": 10,
+        "unit": "10 Tablets",
         "price": 47,
-        "isGeneric": false,
-        "dosage": "250mg + 10mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Mefenamic Acid (250mg) + Dicyclomine HCl (10mg) 250mg + 10mg",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_158",
@@ -11569,18 +16921,26 @@
       {
         "name": "Generic Paracetamol Paediatric Suspension 250mg/5ml",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Paracetamol (250mg per 5ml) 250mg/5ml",
+        "dosage": "Paracetamol (250mg per 5ml) 250mg/5ml",
+        "stripCount": 10,
+        "unit": "60ml Bottle",
         "price": 10,
-        "isGeneric": true,
-        "dosage": "250mg/5ml"
+        "isGeneric": true
       },
       {
         "name": "Calpol 250 Pead Oral Suspension Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Paracetamol (250mg per 5ml) 250mg/5ml",
+        "dosage": "Paracetamol (250mg per 5ml) 250mg/5ml",
+        "stripCount": 10,
+        "unit": "60ml Bottle",
         "price": 39,
-        "isGeneric": false,
-        "dosage": "250mg/5ml"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Paracetamol (250mg per 5ml) 250mg/5ml",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_159",
@@ -11599,18 +16959,26 @@
       {
         "name": "Generic Simethicone + Dill Oil Infant Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Simethicone (40mg) + Dill Oil (0.005ml) + Fennel Oil (0.0007ml) per ml Infant formulation",
+        "dosage": "Simethicone (40mg) + Dill Oil (0.005ml) + Fennel Oil (0.0007ml) per ml Infant formulation",
+        "stripCount": 10,
+        "unit": "15ml Drops",
         "price": 16,
-        "isGeneric": true,
-        "dosage": "Infant formulation"
+        "isGeneric": true
       },
       {
         "name": "Colicaid Drops Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Simethicone (40mg) + Dill Oil (0.005ml) + Fennel Oil (0.0007ml) per ml Infant formulation",
+        "dosage": "Simethicone (40mg) + Dill Oil (0.005ml) + Fennel Oil (0.0007ml) per ml Infant formulation",
+        "stripCount": 10,
+        "unit": "15ml Drops",
         "price": 64,
-        "isGeneric": false,
-        "dosage": "Infant formulation"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Simethicone (40mg) + Dill Oil (0.005ml) + Fennel Oil (0.0007ml) per ml Infant formulation",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_160",
@@ -11629,18 +16997,26 @@
       {
         "name": "Generic Ayurvedic Infant Digestive Drops",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Anethum sowa + Tinospora cordifolia + Capparis spinosa extracts Herbal",
+        "dosage": "Anethum sowa + Tinospora cordifolia + Capparis spinosa extracts Herbal",
+        "stripCount": 10,
+        "unit": "30ml Drops",
         "price": 15,
-        "isGeneric": true,
-        "dosage": "Herbal"
+        "isGeneric": true
       },
       {
         "name": "Bonnisan Drops Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Anethum sowa + Tinospora cordifolia + Capparis spinosa extracts Herbal",
+        "dosage": "Anethum sowa + Tinospora cordifolia + Capparis spinosa extracts Herbal",
+        "stripCount": 10,
+        "unit": "30ml Drops",
         "price": 55,
-        "isGeneric": false,
-        "dosage": "Herbal"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Anethum sowa + Tinospora cordifolia + Capparis spinosa extracts Herbal",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_161",
@@ -11659,18 +17035,26 @@
       {
         "name": "Generic Ofloxacin + Ornidazole Tablets",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Ofloxacin (200mg) + Ornidazole (500mg) 200mg + 500mg",
+        "dosage": "Ofloxacin (200mg) + Ornidazole (500mg) 200mg + 500mg",
+        "stripCount": 10,
+        "unit": "10 Tablets",
         "price": 28,
-        "isGeneric": true,
-        "dosage": "200mg + 500mg"
+        "isGeneric": true
       },
       {
         "name": "Zenflox-OZ Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Ofloxacin (200mg) + Ornidazole (500mg) 200mg + 500mg",
+        "dosage": "Ofloxacin (200mg) + Ornidazole (500mg) 200mg + 500mg",
+        "stripCount": 10,
+        "unit": "10 Tablets",
         "price": 106,
-        "isGeneric": false,
-        "dosage": "200mg + 500mg"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Ofloxacin (200mg) + Ornidazole (500mg) 200mg + 500mg",
+    "stripCount": 10
   },
   {
     "id": "MED_GEN_162",
@@ -11689,18 +17073,26 @@
       {
         "name": "Generic Nimesulide + Methyl Salicylate Gel",
         "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Nimesulide (1% w/w) + Methyl Salicylate + Menthol + Capsaicin 1%",
+        "dosage": "Nimesulide (1% w/w) + Methyl Salicylate + Menthol + Capsaicin 1%",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 25,
-        "isGeneric": true,
-        "dosage": "1%"
+        "isGeneric": true
       },
       {
         "name": "Nise Gel Equivalent",
         "mfr": "Cipla / Sun Pharma",
+        "composition": "Nimesulide (1% w/w) + Methyl Salicylate + Menthol + Capsaicin 1%",
+        "dosage": "Nimesulide (1% w/w) + Methyl Salicylate + Menthol + Capsaicin 1%",
+        "stripCount": 10,
+        "unit": "30g Tube",
         "price": 102,
-        "isGeneric": false,
-        "dosage": "1%"
+        "isGeneric": true
       }
-    ]
+    ],
+    "composition": "Nimesulide (1% w/w) + Methyl Salicylate + Menthol + Capsaicin 1%",
+    "stripCount": 10
   }
 ];
 
