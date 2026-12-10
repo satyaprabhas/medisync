@@ -2023,6 +2023,7 @@ Calf pain, swelling or tenderness in either leg (DVT), sudden shortness of breat
       inpatientTreatment: guidance.inpatientTreatment,
       medicationsSummary: medicationsSummary,
       extractedMeds: extractedMeds,
+      _extractedMedsInitialized: true,
       dietSummary: guidance.dietSummary,
       woundSummary: guidance.woundSummary,
       rawOcrText: text || `[MediSync Document Scanner Notice]\nFile: ${file ? file.name : 'Uploaded Document'}\nNotice: No embedded or machine-readable OCR text could be detected in this file. Use the Quick Verification Editor above to adjust patient details or add medicines manually.`,

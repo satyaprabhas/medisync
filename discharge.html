@@ -1656,7 +1656,7 @@
             <span class="tab-main-label" data-i18n="tab_medicine">Medicine Schedule</span>
             <span class="tab-sub-label">Dosing & dayparts</span>
           </div>
-          <span class="tab-badge">6 Meds</span>
+          <span class="tab-badge" id="navMedicineCountBadge">6 Meds</span>
         </button>
 
         <button class="portal-tab-btn vertical-tab-btn" data-tab="tab-diet" role="tab" aria-selected="false" id="navTabDiet">
@@ -3562,7 +3562,10 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
 
     function ensureExtractedMedsArray(caseData) {
       if (!caseData) return [];
-      if (Array.isArray(caseData.extractedMeds) && caseData.extractedMeds.length > 0) {
+      if (Array.isArray(caseData.extractedMeds) && (caseData.extractedMeds.length > 0 || caseData._extractedMedsInitialized)) {
+        if (caseData.extractedMeds.length === 0) {
+          return caseData.extractedMeds;
+        }
         // Deduplicate true duplicates while preserving varied dosages/forms or per-slot conflict entries
         const deduped = [];
         const seenMap = new Map();
@@ -5376,6 +5379,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       if (!currentDischargeCase) return;
       ensureExtractedMedsArray(currentDischargeCase);
       if (!currentDischargeCase.extractedMeds) return;
+      currentDischargeCase._extractedMedsInitialized = true;
       currentDischargeCase.extractedMeds.splice(idx, 1);
       syncExtractedMedsToSchedule(currentDischargeCase);
       saveCustomCaseToStorage(currentDischargeCase);
@@ -5668,6 +5672,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
     function syncExtractedMedsToSchedule(caseData) {
       if (!caseData) return;
       const meds = ensureExtractedMedsArray(caseData);
+      caseData._extractedMedsInitialized = true;
 
       // Rebuild dayparts preserving exact dose & explicit times, deduplicating same tablet at same repeat time (unless permitted by user),
       // and staggering two different tablets at the same time by +5 minutes.
@@ -6140,10 +6145,26 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       if (dField) dField.textContent = caseData.admissionDate + " → " + caseData.dischargeDate + " (" + caseData.stayDays + ")";
       if (diagField) diagField.textContent = caseData.diagnosis;
 
-      // Quick Jump Buttons
+      // Quick Jump Buttons & Sidebar Medicine Count Badge
+      const uniqueMedList = ensureExtractedMedsArray(caseData);
+      const medCount = uniqueMedList.length;
+      const setDynamicBadgeText = (el, nextText) => {
+        if (!el) return;
+        el.textContent = nextText;
+        if (el.firstChild && el.firstChild.__carenest_orig !== undefined) {
+          el.firstChild.__carenest_orig = nextText;
+        }
+        if (typeof window.translateCareNestSubtree === 'function') {
+          window.translateCareNestSubtree(el);
+        }
+      };
       const quickMeds = document.getElementById("quickMedsBtnText");
+      const navMedBadge = document.getElementById("navMedicineCountBadge");
+      const detMedsCount = document.getElementById("detectedMedsCount");
       const quickDiet = document.getElementById("quickDietBtnText");
-      if (quickMeds) quickMeds.textContent = "View Scheduled Medicines (" + (caseData.medicationsSummary ? caseData.medicationsSummary.length : 0) + ")";
+      setDynamicBadgeText(quickMeds, "View Scheduled Medicines (" + medCount + ")");
+      setDynamicBadgeText(navMedBadge, medCount + (medCount === 1 ? " Med" : " Meds"));
+      if (detMedsCount) detMedsCount.textContent = medCount;
       if (quickDiet) {
         const dLow = (caseData.diagnosis || '').toLowerCase();
         if (caseData.key === 'diabetic_foot' || dLow.includes('diabet') || dLow.includes('ulcer') || dLow.includes('foot')) {
