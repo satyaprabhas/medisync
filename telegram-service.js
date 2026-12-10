@@ -111,15 +111,35 @@ function parseTimeTo24Hour(timeStr) {
 
 function getLocalDateAndTime() {
   const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
-  return {
-    dateStr: `${y}-${m}-${d}`,
-    time24: `${hh}:${mm}`
-  };
+  const tz = process.env.APP_TIMEZONE || 'Asia/Kolkata';
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: tz,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(now);
+    const map = {};
+    parts.forEach(p => { map[p.type] = p.value; });
+    const hh = map.hour === '24' ? '00' : map.hour;
+    return {
+      dateStr: `${map.year}-${map.month}-${map.day}`,
+      time24: `${hh}:${map.minute}`
+    };
+  } catch (_) {
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    return {
+      dateStr: `${y}-${m}-${d}`,
+      time24: `${hh}:${mm}`
+    };
+  }
 }
 
 function registerSubscriber(chatId, user = {}) {
@@ -400,10 +420,54 @@ function startTelegramService(getRemindersFn) {
   }
 }
 
+async function sendReminderTelegramAlert(rem, options = {}) {
+  if (!rem || !rem.name) {
+    return { success: false, error: 'Medicine name is required' };
+  }
+  const { dateStr, time24 } = getLocalDateAndTime();
+  const remTime24 = parseTimeTo24Hour(rem.time) || time24;
+  const isTest = !!options.isTest;
+  const isSnooze = !!options.isSnooze;
+  const store = loadStore();
+
+  if (!isTest && !isSnooze && rem.id != null) {
+    const dedupKey = `${rem.id}_${dateStr}_${remTime24}`;
+    if (store.sentHistory[dedupKey]) {
+      return { success: true, skippedDuplicate: true, dedupKey };
+    }
+    store.sentHistory[dedupKey] = new Date().toISOString();
+    const keys = Object.keys(store.sentHistory);
+    if (keys.length > 300) {
+      keys.slice(0, keys.length - 300).forEach(k => delete store.sentHistory[k]);
+    }
+    saveStore(store);
+  }
+
+  const header = isTest
+    ? `💊 <b>MediSync Medicine Alarm (TEST)</b>`
+    : (isSnooze ? `⏰ <b>MediSync Snoozed Medicine Alarm</b>` : `💊 <b>MediSync Medicine Reminder</b>`);
+
+  const message =
+    `${header}\n\n` +
+    `🔔 <b>Medicine:</b> ${escapeHtml(rem.name)}\n` +
+    `💉 <b>Dose:</b> ${escapeHtml(rem.dose || 'As prescribed')}\n` +
+    `⏰ <b>Time:</b> ${escapeHtml(rem.time || time24)}\n` +
+    `🍽️ <b>Meal:</b> ${escapeHtml(rem.meal || 'As directed')}` +
+    (rem.notes ? `\n📝 <b>Notes:</b> ${escapeHtml(rem.notes)}` : '');
+
+  console.log(`[MediSync Telegram] Sending alarm alert for ${rem.name} (${rem.time || 'Immediate'})...`);
+  return broadcastTelegramMessage(message, {
+    medName: rem.name,
+    dose: rem.dose || '',
+    time: isTest ? 'Alarm Test' : (rem.time || time24)
+  });
+}
+
 module.exports = {
   startTelegramService,
   checkDueReminders,
   broadcastTelegramMessage,
+  sendReminderTelegramAlert,
   getTelegramStatus,
   parseTimeTo24Hour
 };

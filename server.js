@@ -4,7 +4,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const mongoose = require('mongoose');
-const { startTelegramService, checkDueReminders, broadcastTelegramMessage, getTelegramStatus } = require('./telegram-service');
+const { startTelegramService, checkDueReminders, broadcastTelegramMessage, sendReminderTelegramAlert, getTelegramStatus } = require('./telegram-service');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -749,12 +749,37 @@ app.post('/api/telegram/test', async (req, res) => {
   try {
     const medName = (req.body && req.body.medName) || 'Sample Medicine';
     const dose = (req.body && req.body.dose) || '1 Tablet';
+    const safeName = String(medName).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const safeDose = String(dose).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const msg =
       `💊 <b>MediSync Medicine Reminder (TEST)</b>\n\n` +
-      `🔔 <b>Medicine:</b> ${medName}\n` +
-      `💉 <b>Dose:</b> ${dose}\n` +
+      `🔔 <b>Medicine:</b> ${safeName}\n` +
+      `💉 <b>Dose:</b> ${safeDose}\n` +
       `✅ Telegram alerts are connected and active!`;
     const result = await broadcastTelegramMessage(msg, { medName, dose, time: 'Immediate Test' });
+    res.status(result.success ? 200 : 500).json(result);
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/telegram/send-reminder', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const result = await sendReminderTelegramAlert(
+      {
+        id: body.id,
+        name: body.name || body.medName,
+        dose: body.dose,
+        time: body.time,
+        meal: body.meal,
+        notes: body.notes
+      },
+      {
+        isTest: !!body.isTest,
+        isSnooze: !!body.isSnooze
+      }
+    );
     res.status(result.success ? 200 : 500).json(result);
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });

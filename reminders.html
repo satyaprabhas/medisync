@@ -700,7 +700,7 @@
             Test the Alarm System with Tablet Photo
           </div>
         </div>
-        <button class="btn-demo-alarm-now" onclick="triggerAlarmNow(MEDICINES[0])">
+        <button class="btn-demo-alarm-now" onclick="triggerAlarmNow(MEDICINES[0], { isTest: true })">
           🚨 Test Alarm Now
         </button>
         <button class="btn-countdown-alarm" onclick="startCountdownAlarm(5)">
@@ -1405,7 +1405,7 @@
             </div>
 
             <div class="med-actions">
-              <button class="btn btn-secondary btn-sm" onclick="triggerAlarmNow(MEDICINES.find(x => x.id === ${m.id}))" title="${isTe ? 'ఈ మందు కోసం అలారం పరీక్షించండి' : 'Trigger Alarm for this medicine'}">
+              <button class="btn btn-secondary btn-sm" onclick="triggerAlarmNow(MEDICINES.find(x => x.id === ${m.id}), { isTest: true })" title="${isTe ? 'ఈ మందు కోసం అలారం పరీక్షించండి' : 'Trigger Alarm for this medicine'}">
                 🔔 ${isTe ? 'అలారం టెస్ట్' : 'Test Alarm'}
               </button>
               <button class="btn btn-secondary btn-sm" onclick="openEditMedicineModal(${m.id})" title="${isTe ? 'మందు వివరాలు & సమయం మార్చండి' : 'Edit medicine and time'}" style="border-color: #cbd5e1; color: #0f172a;">
@@ -1533,7 +1533,7 @@
     }
 
     // --- ALARM SYSTEM WITH TABLET PHOTO & SOUND ---
-    function triggerAlarmNow(med) {
+    function triggerAlarmNow(med, opts = {}) {
       if (!med) med = MEDICINES[0];
       if (!med) return;
 
@@ -1586,6 +1586,9 @@
       window.CareNestAlarm.sendDesktopNotification(med);
       window.CareNestAlarm.startTitleFlash(med);
       window.CareNestAlarm.vibrateDevice();
+      if (typeof window.CareNestAlarm.sendTelegramAlarmNotification === 'function') {
+        window.CareNestAlarm.sendTelegramAlarmNotification(med, opts);
+      }
     }
 
     function takeAlarmMedicine() {
@@ -1671,7 +1674,7 @@
         if (remaining <= 0) {
           clearInterval(countdownTimer);
           banner.style.display = 'none';
-          triggerAlarmNow(MEDICINES[1] || MEDICINES[0]); // Trigger for Metformin
+          triggerAlarmNow(MEDICINES[1] || MEDICINES[0], { isTest: true }); // Trigger for Metformin
         }
       }, 1000);
     }
@@ -2180,7 +2183,7 @@
       window.CareNestAlarm.onStatusChange(updateAlarmStatusButton);
       window.CareNestAlarm.registerPageIntegration({
         getReminders: () => MEDICINES,
-        onAlarmDue: (med) => triggerAlarmNow(med)
+        onAlarmDue: (med, opts) => triggerAlarmNow(med, opts)
       });
       updateLiveAlarmBar();
       setInterval(updateLiveAlarmBar, 1000);

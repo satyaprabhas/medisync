@@ -156,12 +156,21 @@ function getCareNestApiUrl(endpoint) {
     return savedUrl.trim().replace(/\/+$/, '') + cleanEndpoint;
   }
 
-  // 2. Check if default backend URL is set above
+  // 2. If running on localhost / 127.0.0.1, use the local same-origin backend directly
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    window.location &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (isLocalHost) {
+    return cleanEndpoint;
+  }
+
+  // 3. Check if default backend URL is set above (for Render Static Site / external hosting)
   if (CARENEST_DEFAULT_BACKEND && CARENEST_DEFAULT_BACKEND.trim()) {
     return CARENEST_DEFAULT_BACKEND.trim().replace(/\/+$/, '') + cleanEndpoint;
   }
 
-  // 3. If running locally or as unified app, use relative endpoint
+  // 4. Fallback relative endpoint
   return cleanEndpoint;
 }
 

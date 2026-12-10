@@ -956,7 +956,35 @@
     };
   }
 
-  function showGlobalAlarm(med) {
+  const recentTelegramAlerts = {};
+
+  function sendTelegramAlarmNotification(med, opts = {}) {
+    if (!med || !med.name) return;
+    const key = String(med.id || med.name) + (opts.isTest ? '_test' : '');
+    const now = Date.now();
+    if (!opts.isTest && recentTelegramAlerts[key] && (now - recentTelegramAlerts[key]) < 15000) {
+      return;
+    }
+    recentTelegramAlerts[key] = now;
+    try {
+      fetch(getApiUrl('/api/telegram/send-reminder'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: med.id,
+          name: med.name,
+          dose: med.dose || '1 Tablet',
+          time: med.time || '',
+          meal: med.meal || med.foodRelation || 'As prescribed',
+          notes: med.notes || '',
+          isTest: !!opts.isTest,
+          isSnooze: !!opts.isSnooze
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function showGlobalAlarm(med, opts = {}) {
     ensureGlobalAlarmModal();
     activeGlobalMed = med;
     isModalActive = true;
@@ -986,6 +1014,7 @@
     sendDesktopNotification(med);
     startTitleFlash(med);
     vibrateDevice();
+    sendTelegramAlarmNotification(med, opts);
   }
 
   function closeGlobalAlarm() {
@@ -1001,24 +1030,24 @@
   function setModalActive(active) {
     isModalActive = active;
     if (!active && alarmQueue.length > 0) {
-      const nextMed = alarmQueue.shift();
-      setTimeout(() => dispatchAlarm(nextMed), 350);
+      const nextItem = alarmQueue.shift();
+      setTimeout(() => dispatchAlarm(nextItem.med || nextItem, nextItem.opts || {}), 350);
     }
   }
 
-  function dispatchAlarm(med) {
+  function dispatchAlarm(med, opts = {}) {
     if (!med) return;
     if (isModalActive) {
-      if (!alarmQueue.some(q => q.id === med.id)) {
-        alarmQueue.push(med);
+      if (!alarmQueue.some(q => (q.med ? q.med.id : q.id) === med.id)) {
+        alarmQueue.push({ med, opts });
       }
       return;
     }
     if (typeof customAlarmHandler === 'function') {
       isModalActive = true;
-      customAlarmHandler(med);
+      customAlarmHandler(med, opts);
     } else {
-      showGlobalAlarm(med);
+      showGlobalAlarm(med, opts);
     }
   }
 
@@ -1041,7 +1070,7 @@
         snoozesChanged = true;
         const med = meds.find(m => m.id === sn.medId);
         if (med && (med.status || 'pending') === 'pending') {
-          dispatchAlarm(med);
+          dispatchAlarm(med, { isSnooze: true });
         }
       } else {
         remainingSnoozes.push(sn);
@@ -1151,6 +1180,7 @@
     startTitleFlash,
     stopTitleFlash,
     sendDesktopNotification,
+    sendTelegramAlarmNotification,
     vibrateDevice,
     scheduleSnooze,
     removeSnoozeForMed,
