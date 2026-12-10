@@ -4,8 +4,8 @@
  */
 
 // If you have deployed your backend Web Service on Render, put your URL here:
-// e.g.: const CARENEST_DEFAULT_BACKEND = 'https://carenest-backend.onrender.com';
-const CARENEST_DEFAULT_BACKEND = '';
+// e.g.: const CARENEST_DEFAULT_BACKEND = 'https://medisync-back.onrender.com';
+const CARENEST_DEFAULT_BACKEND = 'https://medisync-back.onrender.com';
 
 function getMediSyncUser() {
   try {
