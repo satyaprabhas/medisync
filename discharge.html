@@ -3531,6 +3531,26 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
           console.warn("Unable to persist custom discharge case in localStorage:", e2);
         }
       }
+      try {
+        const syncedMeds = ensureExtractedMedsArray(caseData).map(m => ({
+          name: m.name || '',
+          brand: m.brand || m.rawName || m.name || '',
+          generic: m.generic || '',
+          rawName: m.rawName || '',
+          dose: m.dose || m.dosage || '',
+          category: m.category || '',
+          relation: m.relation || ''
+        }));
+        localStorage.setItem("carenest_discharge_data", JSON.stringify({
+          patient: [caseData.patient, caseData.age, caseData.gender].filter(Boolean).join(', '),
+          hospital: caseData.hospital,
+          dates: caseData.admissionDate + " → " + caseData.dischargeDate + " (" + caseData.stayDays + ")",
+          diagnosis: caseData.diagnosis,
+          caseKey: caseData.key,
+          extractedMeds: syncedMeds,
+          loadedAt: new Date().toISOString()
+        }));
+      } catch (e3) {}
     }
 
     function getDiagnosisFlags(caseData) {
@@ -6012,6 +6032,7 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       currentDischargeCase = caseData;
       try {
         localStorage.setItem("carenest_active_case_key", activeCaseKey);
+        localStorage.removeItem("carenest_custom_case_data");
       } catch (e) {}
 
       // Immediately render clinical information inside the options container
@@ -6512,14 +6533,24 @@ Fever >101°F, increased redness/swelling/pus from wound, blood sugar >300 or <7
       // 9. Printable Care Sheet
       renderPrintableCareSheet(caseData);
 
-      // Save to localStorage
+      // Save to localStorage (including extractedMeds for Generic Medicine Finder integration)
       try {
+        const syncedMeds = ensureExtractedMedsArray(caseData).map(m => ({
+          name: m.name || '',
+          brand: m.brand || m.rawName || m.name || '',
+          generic: m.generic || '',
+          rawName: m.rawName || '',
+          dose: m.dose || m.dosage || '',
+          category: m.category || '',
+          relation: m.relation || ''
+        }));
         localStorage.setItem("carenest_discharge_data", JSON.stringify({
           patient: [caseData.patient, caseData.age, caseData.gender].filter(Boolean).join(', '),
           hospital: caseData.hospital,
           dates: caseData.admissionDate + " → " + caseData.dischargeDate + " (" + caseData.stayDays + ")",
           diagnosis: caseData.diagnosis,
           caseKey: caseData.key,
+          extractedMeds: syncedMeds,
           loadedAt: new Date().toISOString()
         }));
       } catch (e) {}

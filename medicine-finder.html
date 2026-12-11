@@ -365,6 +365,102 @@
       transform: translateY(-1px);
     }
 
+    .btn-discharge-meds {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 22px;
+      background: linear-gradient(135deg, #0d7377 0%, #085356 100%);
+      color: #ffffff;
+      border: 1.5px solid #085356;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(13, 115, 119, 0.24);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-discharge-meds:hover {
+      background: linear-gradient(135deg, #085356 0%, #063d40 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(13, 115, 119, 0.34);
+    }
+
+    .btn-discharge-meds.active {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border-color: #065f46;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .discharge-count-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .discharge-summary-banner {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+      border: 1.5px solid #99f6e4;
+      border-left: 5px solid #0d7377;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .discharge-summary-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .discharge-banner-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0b3b3d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .discharge-banner-meta {
+      font-size: 0.86rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .discharge-med-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .discharge-med-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+    }
+
+    .discharge-med-pill.unmatched {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #c2410c;
+    }
+
     .upload-demo-pill {
       font-size: 0.78rem;
       background: #f1f5f9;
@@ -1624,7 +1720,7 @@
           <div class="or-line"></div>
         </div>
 
-        <!-- Upload Image Action Button (Demo Mode) -->
+        <!-- Upload Image & Discharge Action Buttons -->
         <div class="upload-cta-row">
           <button id="openImageUploadBtn" class="btn-upload-image" type="button">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1634,13 +1730,23 @@
             </svg>
             <span>Upload Medicine Image / Strip</span>
           </button>
+          <button id="loadDischargeMedsBtn" class="btn-discharge-meds" type="button" title="Show generic alternatives for medicines extracted in Discharge Summary">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Discharge</span>
+            <span id="dischargeBtnCountBadge" class="discharge-count-pill" style="display:none;">0</span>
+          </button>
           <span class="upload-demo-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="16" x2="12" y2="12"></line>
               <line x1="12" y1="8" x2="12.01" y2="8"></line>
             </svg>
-            Demo OCR: Simulates optical packaging recognition &amp; salt detection
+            Optical Scanner: Reads uploaded strip, bottle &amp; prescription text via OCR
           </span>
         </div>
 
@@ -1775,6 +1881,9 @@
           </button>
         </div>
 
+        <!-- Discharge Context Banner (Shown when Discharge filter is clicked) -->
+        <div id="dischargeContextBanner" class="discharge-summary-banner" style="display:none;"></div>
+
         <!-- Medicines List Container (Dynamically Rendered) -->
         <div id="medicinesContainer" style="display:none;">
           <!-- Populated by JavaScript -->
@@ -1827,16 +1936,16 @@
 
       <div class="modal-body">
         <p style="font-size:0.88rem; color:#64748b; margin-bottom:14px;">
-          Upload a photo of your tablet strip, bottle label, or prescription. Our simulated OCR engine extracts the active drug salt and finds cost-saving generics.
+          Upload a clear photo of your tablet strip, syrup bottle, or prescription. Optical Character Recognition (OCR) reads the printed brand &amp; salt composition to find exact generic equivalents.
         </p>
 
         <!-- Drag & Drop Zone -->
         <div class="drag-drop-area" id="dropArea">
           <div class="scanner-laser-bar" id="scannerLaserBar"></div>
-          <input type="file" id="fileUploadInput" accept="image/*" style="display:none;">
+          <input type="file" id="fileUploadInput" accept="image/*,.pdf,.txt" style="display:none;">
           <div style="font-size:2.2rem; margin-bottom:6px;">📸</div>
-          <div style="font-weight:700; color:#0f172a; margin-bottom:4px;">Drag &amp; drop medicine packaging photo</div>
-          <div style="font-size:0.8rem; color:#64748b; margin-bottom:12px;">or browse files from your device (PNG, JPG, WebP)</div>
+          <div style="font-weight:700; color:#0f172a; margin-bottom:4px;">Drag &amp; drop medicine strip, bottle photo or PDF</div>
+          <div style="font-size:0.8rem; color:#64748b; margin-bottom:12px;">or browse files from your device (PNG, JPG, WebP, PDF)</div>
           <button type="button" class="btn btn-outline" id="browseFileBtn" style="padding:6px 14px; font-size:0.85rem;">
             Choose Image File
           </button>
@@ -1869,8 +1978,8 @@
 
         <!-- Live Scan Status Log -->
         <div class="ocr-scan-status" id="ocrStatusBox">
-          <div class="pulse-spinner" style="width:20px; height:20px; border-width:2px; margin:0;"></div>
-          <div id="ocrStatusMessage" style="font-weight:600; color:#0f172a;">Scanning package label...</div>
+          <div class="pulse-spinner" id="ocrSpinner" style="width:20px; height:20px; border-width:2px; margin:0; flex-shrink:0;"></div>
+          <div id="ocrStatusMessage" style="font-weight:600; color:#0f172a; line-height:1.4;">Scanning package label...</div>
         </div>
       </div>
     </div>
@@ -1883,7 +1992,11 @@
     </div>
   </footer>
 
-  <!-- External comprehensive 55+ medicine database -->
+  <!-- OCR Engines & External Clinical / Medicine Databases -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="clinical-drug-master.js"></script>
+  <script src="discharge-data.js"></script>
   <script src="medicines-data.js"></script>
 
   <!-- SCRIPT: DATA, LOGIC, CALCULATION & INTERACTION -->
@@ -2224,6 +2337,8 @@
       let activeCategoryFilter = 'ALL';
       let currentSearchResults = [];
       let activeDosageMultipliers = {}; // medId -> multiplier (1, 2, 3, etc.)
+      let isDischargeMode = false;
+      let dischargeMatchedList = [];
 
       // DOM Elements
       const searchInput = document.getElementById('medicineSearchInput');
@@ -2246,7 +2361,10 @@
       const userNameLabel = document.getElementById('userNameLabel');
       const logoutBtn = document.getElementById('logoutBtn');
 
-      // Modal Elements
+      // Modal & Discharge Elements
+      const loadDischargeMedsBtn = document.getElementById('loadDischargeMedsBtn');
+      const dischargeBtnCountBadge = document.getElementById('dischargeBtnCountBadge');
+      const dischargeContextBanner = document.getElementById('dischargeContextBanner');
       const openImageUploadBtn = document.getElementById('openImageUploadBtn');
       const imageUploadModal = document.getElementById('imageUploadModal');
       const closeModalBtn = document.getElementById('closeModalBtn');
@@ -2255,6 +2373,7 @@
       const browseFileBtn = document.getElementById('browseFileBtn');
       const scannerLaserBar = document.getElementById('scannerLaserBar');
       const ocrStatusBox = document.getElementById('ocrStatusBox');
+      const ocrSpinner = document.getElementById('ocrSpinner');
       const ocrStatusMessage = document.getElementById('ocrStatusMessage');
 
       // ========================================================================
@@ -2373,10 +2492,16 @@
       // 5. SEARCH LOGIC & FUZZY MATCHING
       // ========================================================================
       function normalizeSaltKey(str) {
-        return String(str || '').toLowerCase()
-          .replace(/hydrochloride|potassium|sodium|proxetil|citrate|equivalent\s+to/g, ' ')
-          .replace(/\btablets?\b|\bcapsules?\b/g, ' ')
-          .replace(/\s+/g, '');
+        let s = String(str || '').toLowerCase();
+        const eqMatch = s.match(/equivalent\s+to\s+(.+)$/i);
+        if (eqMatch && eqMatch[1] && /\d/.test(eqMatch[1])) {
+          s = eqMatch[1];
+        }
+        return s
+          .replace(/\((?:gastro-resistant|enteric\s*coated|sustained\s*release|extended\s*release|sr|xr|er|dr|cr)\)/gi, ' ')
+          .replace(/hydrochloride|potassium|sodium|proxetil|citrate|trihydrate|concentrate|equivalent\s+to|gastro-resistant/gi, ' ')
+          .replace(/\btablets?\b|\bcapsules?\b|\boral\s+solution\b/gi, ' ')
+          .replace(/[^a-z0-9+]+/g, '');
       }
 
       function getMedCompositionStr(med) {
@@ -2390,16 +2515,24 @@
           return MEDICINE_DATABASE;
         }
 
-        const qRaw = query.trim().toLowerCase();
+        const qRaw = query.trim().toLowerCase()
+          .replace(/^(?:tab\.?|tablet|cap\.?|capsule|syp\.?|syrup|inj\.?|injection|oint\.?|gel|cream)\s+/i, '');
         const q = qRaw.replace(/\s+/g, ' ');
         const qCompact = q.replace(/(\d)\s+(mg|mcg|iu|gm|g|ml)\b/gi, '$1$2').replace(/[^a-z0-9+]+/g, '');
+        const qNoUnit = q.replace(/\b(\d+(?:\.\d+)?)\s*(?:mg|mcg|iu|gm|g|ml)\b/gi, '$1').replace(/\b(?:oral\s+solution|solution|syrup|tablet|tablets|capsule|capsules)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+        const qNoUnitCompact = qNoUnit.replace(/[^a-z0-9+]+/g, '');
         const terms = q.split(/\s+/).filter(t => t.length > 0);
+        const PREFERRED_BRAND_IDS = new Set(['med-taximo200', 'med-pan40', 'med-emanzend', 'med-duphalac']);
 
         const scored = [];
 
         MEDICINE_DATABASE.forEach(med => {
           const brand = (med.brand || '').toLowerCase();
+          const brandCompact = brand.replace(/[^a-z0-9+]+/g, '');
+          const brandNoUnit = brand.replace(/\b(\d+(?:\.\d+)?)\s*(?:mg|mcg|iu|gm|g|ml)\b/gi, '$1').replace(/\b(?:oral\s+solution|solution|syrup|tablet|tablets|capsule|capsules)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+          const brandNoUnitCompact = brandNoUnit.replace(/[^a-z0-9+]+/g, '');
           const generic = (med.generic || '').toLowerCase();
+          const genericCompact = generic.replace(/[^a-z0-9+]+/g, '');
           const comp = getMedCompositionStr(med).toLowerCase();
           const compCompact = comp.replace(/(\d)\s+(mg|mcg|iu|gm|g|ml)\b/gi, '$1$2').replace(/[^a-z0-9+]+/g, '');
           const strength = (med.strength || '').toLowerCase();
@@ -2410,41 +2543,65 @@
           const category = (med.category || '').toLowerCase();
 
           let score = 0;
+          let brandScore = 0;
 
-          if (brand === q || brand.replace(/[^a-z0-9]/g, '') === qCompact) score += 110;
-          else if (brand.startsWith(q)) score += 90;
-          else if (brand.includes(q)) score += 70;
+          if (
+            brand === q ||
+            brandCompact === qCompact ||
+            (qNoUnitCompact.length >= 3 && brandNoUnitCompact === qNoUnitCompact)
+          ) {
+            brandScore = 220;
+          } else if (brand.startsWith(q) || (qCompact.length >= 3 && brandCompact.startsWith(qCompact))) {
+            brandScore = 160;
+          } else if (brand.includes(q) || (qCompact.length >= 4 && brandCompact.includes(qCompact))) {
+            brandScore = 120;
+          }
+          score += brandScore;
 
-          if (comp === q || compCompact === qCompact) score += 105;
-          else if (generic === q) score += 95;
-          else if (comp.startsWith(q) || generic.startsWith(q)) score += 80;
-          else if (comp.includes(q) || generic.includes(q)) score += 62;
+          const qSaltKey = normalizeSaltKey(q);
+          const compSaltKey = normalizeSaltKey(comp);
+          if (comp === q || compCompact === qCompact || (qSaltKey.length >= 4 && compSaltKey === qSaltKey)) score += 120;
+          else if (generic === q || (qNoUnitCompact.length >= 4 && genericCompact === qNoUnitCompact)) score += 115;
+          else if (comp.startsWith(q) || generic.startsWith(q) || (qSaltKey.length >= 4 && compSaltKey.startsWith(qSaltKey))) score += 90;
+          else if (comp.includes(q) || generic.includes(q)) score += 70;
 
-          if (altList.some(a => a === q || a.replace(/[^a-z0-9]/g, '') === qCompact)) score += 100;
-          else if (altList.some(a => a.startsWith(q))) score += 82;
-          else if (altNames.includes(q)) score += 60;
+          if (altList.some(a => a === q || a.replace(/[^a-z0-9+]+/g, '') === qCompact)) score += 55;
+          else if (altList.some(a => a.startsWith(q))) score += 45;
+          else if (altNames.includes(q)) score += 30;
 
           const allTermsMatch = terms.every(t => {
             const tc = t.replace(/[^a-z0-9+]/g, '');
             return searchBlob.includes(t) || (tc.length > 0 && blobCompact.includes(tc));
           });
           if (allTermsMatch && score === 0) {
-            score += 65;
+            score += 60;
           }
 
           if (category === q || category.includes(q)) {
             score += 20;
           }
 
+          if (score > 0 && PREFERRED_BRAND_IDS.has(med.id)) {
+            score += 15;
+          }
+
           if (score > 0) {
-            scored.push({ med, score });
+            scored.push({ med, score, brandScore });
           }
         });
 
         // Sort by relevance score descending
         scored.sort((a, b) => b.score - a.score);
 
-        // Enforce identical searched composition when a specific tablet/generic/composition matched
+        // If user searched a specific brand name directly, keep matching brand cards rather than alternative-only hits
+        if (scored.length > 0 && scored[0].brandScore >= 120) {
+          const brandHits = scored.filter(item => item.brandScore >= 120);
+          if (brandHits.length > 0) {
+            return brandHits.map(item => item.med);
+          }
+        }
+
+        // Enforce identical searched composition when a specific generic/composition matched
         if (scored.length > 1 && scored[0].score >= 60) {
           const topCompKey = normalizeSaltKey(getMedCompositionStr(scored[0].med));
           const sameComp = scored.filter(item => normalizeSaltKey(getMedCompositionStr(item.med)) === topCompKey);
@@ -2460,7 +2617,11 @@
         const trimmed = (query || '').trim();
         const initialPrompt = document.getElementById('initialSearchPromptState');
         const resultsHeader = document.getElementById('resultsSectionHeader') || document.querySelector('.results-section-header');
-        
+
+        isDischargeMode = false;
+        if (loadDischargeMedsBtn) loadDischargeMedsBtn.classList.remove('active');
+        if (dischargeContextBanner) dischargeContextBanner.style.display = 'none';
+
         // Show/hide clear button
         clearSearchBtn.style.display = trimmed.length > 0 ? 'inline-block' : 'none';
 
@@ -2524,8 +2685,20 @@
       function getStripQty(obj, fallbackQty = 1) {
         if (!obj) return fallbackQty;
         if (typeof obj.stripCount === 'number' && obj.stripCount > 0) return obj.stripCount;
-        const m = String(obj.unit || '').match(/(\d+)\s*(?:tablet|capsule|tab|cap)s?/i);
+        const m = String(obj.unit || '').match(/(\d+)\s*(?:tablet|capsule|tab|cap|ml)s?/i);
         return m ? parseInt(m[1], 10) : fallbackQty;
+      }
+
+      function getUnitMeasure(item) {
+        const unitStr = String((item && item.unit) || '');
+        const formStr = String((item && item.form) || '');
+        if (/\bml\b/i.test(unitStr) || /oral solution|syrup|liquid|suspension/i.test(formStr)) {
+          return { singular: 'ml', shortUnit: 'ml', rateUnit: 'ml' };
+        }
+        if (/capsule|\bcap\b/i.test(unitStr + ' ' + formStr)) {
+          return { singular: 'capsule', shortUnit: 'u', rateUnit: 'unit' };
+        }
+        return { singular: 'tablet', shortUnit: 'u', rateUnit: 'unit' };
       }
 
       function getPerUnitPrice(item, fallbackQty = 1) {
@@ -2577,7 +2750,11 @@
         const count = medicines.length;
 
         resultsCountBadge.textContent = `${count} ${count === 1 ? 'Medicine' : 'Medicines'}`;
-        if (query) {
+        if (isDischargeMode) {
+          resultsHeaderTitle.textContent = activeCategoryFilter !== 'ALL'
+            ? `Discharge Medicines • ${activeCategoryFilter}`
+            : 'Discharge Prescribed Medicines & Generic Alternatives';
+        } else if (query) {
           resultsHeaderTitle.textContent = `Results for "${query}"`;
         } else if (activeCategoryFilter !== 'ALL') {
           resultsHeaderTitle.textContent = `${activeCategoryFilter} Medicines`;
@@ -2608,6 +2785,7 @@
 
         const qty = activeDosageMultipliers[med.id] || 1;
         const origStripCount = getStripQty(med, 10);
+        const uMeasure = getUnitMeasure(med);
         const origPerUnit = getPerUnitPrice(med, origStripCount);
         const compStr = getMedCompositionStr(med);
         const metrics = calculateSavingsMetrics(med, qty);
@@ -2646,7 +2824,7 @@
               <div class="med-price-badge-box">
                 <div class="price-subtext">Original Brand MRP</div>
                 <div class="price-value-large">₹${med.price.toFixed(2)}</div>
-                <div style="font-size:0.75rem; color:#64748b;">${escapeHtml(med.unit)}${origStripCount > 1 ? ` • ₹${origPerUnit.toFixed(2)}/unit` : ''}</div>
+                <div style="font-size:0.75rem; color:#64748b;">${escapeHtml(med.unit)}${origStripCount > 1 ? ` • ₹${origPerUnit.toFixed(2)}/${uMeasure.rateUnit}` : ''}</div>
               </div>
             </div>
 
@@ -2682,17 +2860,17 @@
                 <div class="spotlight-price-savings">
                   <div class="price-comparison-dual">
                     <div class="brand-strike-box">
-                      <span class="pr-label">Brand MRP (${origStripCount}u)</span>
+                      <span class="pr-label">Brand MRP (${origStripCount}${uMeasure.shortUnit})</span>
                       <span class="pr-brand-val">₹${med.price.toFixed(2)}</span>
                     </div>
                     <div class="arrow-indicator">➔</div>
                     <div class="generic-price-box" style="background:#ecfdf5; border:1.5px solid #10b981; border-radius:10px; padding:6px 12px; text-align:center;">
-                      <span class="pr-label" style="color:#047857; font-weight:800; font-size:0.75rem; text-transform:uppercase; display:block; letter-spacing:0.03em;">★ Cheapest Generic (${equalGenericCount}u)</span>
+                      <span class="pr-label" style="color:#047857; font-weight:800; font-size:0.75rem; text-transform:uppercase; display:block; letter-spacing:0.03em;">★ Cheapest Generic (${equalGenericCount}${uMeasure.shortUnit})</span>
                       <span class="pr-generic-val" style="color:#047857; font-weight:900; font-size:1.45rem;">₹${equalGeneric.price.toFixed(2)}</span>
                     </div>
                   </div>
                   <div class="savings-burst-pill" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color:#ffffff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);">
-                    <span>🎉 You Save ₹${genericDiff.toFixed(2)} (${genericSavePct}% Cheaper${equalGenericCount !== origStripCount ? ' per tablet' : ''})</span>
+                    <span>🎉 You Save ₹${genericDiff.toFixed(2)} (${genericSavePct}% Cheaper${equalGenericCount !== origStripCount ? ` per ${uMeasure.singular}` : ''})</span>
                   </div>
                 </div>
               </div>
@@ -2825,7 +3003,7 @@
                   <td>${escapeHtml(compStr)}</td>
                   <td>
                     <span class="price-num">₹${med.price.toFixed(2)}</span>
-                    <span class="cheapest-generic-sub">${escapeHtml(med.unit)}${origStripCount > 1 ? ` • ₹${origPerUnit.toFixed(2)}/unit` : ''}</span>
+                    <span class="cheapest-generic-sub">${escapeHtml(med.unit)}${origStripCount > 1 ? ` • ₹${origPerUnit.toFixed(2)}/${uMeasure.rateUnit}` : ''}</span>
                   </td>
                   <td><span class="savings-pct-badge neutral">Baseline</span></td>
                   <td><span style="color:#64748b; font-size:0.82rem; font-weight:600;">Reference</span></td>
@@ -2868,7 +3046,7 @@
                         <span class="price-num ${isCheapestGeneric ? 'cheapest-generic-price' : ''}" style="${!isCheapestGeneric && isLowest ? 'color:#15803d; font-size:1.05rem;' : ''}">
                           ₹${alt.price.toFixed(2)}
                         </span>
-                        <span class="cheapest-generic-sub">${escapeHtml(alt.unit || med.unit || '')}${altCount > 1 ? ` • ₹${altPerUnit.toFixed(2)}/unit` : ''}</span>
+                        <span class="cheapest-generic-sub">${escapeHtml(alt.unit || med.unit || '')}${altCount > 1 ? ` • ₹${altPerUnit.toFixed(2)}/${uMeasure.rateUnit}` : ''}</span>
                       </td>
                       <td>
                         ${isPositive
@@ -2923,8 +3101,401 @@
       }
 
       // ========================================================================
-      // 8. IMAGE UPLOAD & OCR SCAN DEMO SIMULATION
+      // 8B. DISCHARGE PORTAL MEDICINE EXTRACTION & MATCHING
       // ========================================================================
+      function normalizeDischargeToken(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/^(?:tab\.?|tablet|cap\.?|capsule|syp\.?|syrup|inj\.?|injection|oint\.?|gel|cream|oral\s+solution|soln\.?)\s+/i, '')
+          .replace(/\([^)]*\)/g, ' ')
+          .replace(/\b(?:oral\s+solution|solution|syrup|tablet|tablets|capsule|capsules|concentrate|gastro-resistant)\b/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function dedupeDischargeMedList(rawList) {
+        const unique = [];
+        const seen = new Set();
+        (rawList || []).forEach(m => {
+          if (!m || (!m.name && !m.brand && !m.generic)) return;
+          const key = normalizeDischargeToken(m.brand || m.name || m.generic).replace(/[^a-z0-9]/g, '');
+          if (!key || seen.has(key)) return;
+          seen.add(key);
+          unique.push(m);
+        });
+        return unique;
+      }
+
+      function extractMedsFromCaseObj(caseObj) {
+        if (!caseObj) return [];
+        if (Array.isArray(caseObj.extractedMeds) && caseObj.extractedMeds.length > 0) {
+          return dedupeDischargeMedList(caseObj.extractedMeds);
+        }
+        const fromSlots = [];
+        const periods = ['morning', 'afternoon', 'evening', 'bedtime'];
+        periods.forEach(slot => {
+          const list = caseObj.medications && Array.isArray(caseObj.medications[slot]) ? caseObj.medications[slot] : [];
+          list.forEach(item => {
+            if (item && item.name) {
+              fromSlots.push({
+                name: item.name,
+                brand: item.brand || item.rawName || item.name,
+                generic: item.generic || '',
+                dose: item.dose || item.dosage || '',
+                category: item.badge || item.category || ''
+              });
+            }
+          });
+        });
+        return dedupeDischargeMedList(fromSlots);
+      }
+
+      function getActiveDischargeContext() {
+        // 1. Primary live sync from Discharge Summary portal (custom uploads, presets, or edits)
+        try {
+          const rawSynced = localStorage.getItem('carenest_discharge_data');
+          if (rawSynced) {
+            const parsed = JSON.parse(rawSynced);
+            if (parsed && Array.isArray(parsed.extractedMeds) && parsed.extractedMeds.length > 0) {
+              return {
+                patient: parsed.patient || 'Active Discharge Patient',
+                diagnosis: parsed.diagnosis || '',
+                hospital: parsed.hospital || '',
+                extractedMeds: dedupeDischargeMedList(parsed.extractedMeds)
+              };
+            }
+          }
+        } catch (e) {}
+
+        // 2. Fallback to saved custom upload / edited case matching activeKey
+        const activeKey = localStorage.getItem('carenest_active_case_key') || '';
+        try {
+          const rawCustom = localStorage.getItem('carenest_custom_case_data');
+          if (rawCustom) {
+            const customCase = JSON.parse(rawCustom);
+            const customMeds = extractMedsFromCaseObj(customCase);
+            const keyMatches = !activeKey || activeKey.startsWith('custom_upload') || (customCase && customCase.key === activeKey);
+            if (customMeds.length > 0 && keyMatches) {
+              return {
+                patient: customCase.patient || 'Uploaded Discharge Patient',
+                diagnosis: customCase.diagnosis || '',
+                hospital: customCase.hospital || '',
+                extractedMeds: customMeds
+              };
+            }
+          }
+        } catch (e) {}
+
+        // 3. If user already confirmed a custom Discharge Plan into reminders (localStorage), prefer it over a default preset
+        try {
+          const rawRem = localStorage.getItem('carenest_reminders');
+          const confirmedRaw = localStorage.getItem('carenest_discharge_confirmed_plan');
+          const confirmed = confirmedRaw ? JSON.parse(confirmedRaw) : null;
+          if (rawRem) {
+            const remList = JSON.parse(rawRem);
+            if (Array.isArray(remList)) {
+              const planMeds = remList
+                .filter(r => r && String(r.notes || '').indexOf('Discharge Plan:') === 0)
+                .map(r => ({ name: r.name, brand: r.name, generic: '', dose: r.dose || '' }));
+              const uniquePlanMeds = dedupeDischargeMedList(planMeds);
+              if (uniquePlanMeds.length > 0) {
+                return {
+                  patient: (confirmed && confirmed.patient) || 'Confirmed Discharge Plan',
+                  diagnosis: (confirmed && confirmed.diagnosis) || '',
+                  hospital: '',
+                  extractedMeds: uniquePlanMeds
+                };
+              }
+            }
+          }
+        } catch (e) {}
+
+        // 4. Fallback to selected preset case in DISCHARGE_CASES
+        if (activeKey && window.DISCHARGE_CASES && window.DISCHARGE_CASES[activeKey]) {
+          const preset = window.DISCHARGE_CASES[activeKey];
+          const presetMeds = extractMedsFromCaseObj(preset);
+          if (presetMeds.length > 0) {
+            return {
+              patient: preset.patient || 'Discharge Patient',
+              diagnosis: preset.diagnosis || '',
+              hospital: preset.hospital || '',
+              extractedMeds: presetMeds
+            };
+          }
+        }
+
+        return null;
+      }
+
+      function hasSyncedDischargeMeds() {
+        try {
+          const raw = localStorage.getItem('carenest_discharge_data');
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          return Boolean(parsed && Array.isArray(parsed.extractedMeds) && parsed.extractedMeds.length > 0);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function resolveActiveDischargeContextWithServerFallback() {
+        if (!hasSyncedDischargeMeds() && !localStorage.getItem('carenest_custom_case_data')) {
+          await hydrateDischargeFromServerReminders();
+        }
+        return getActiveDischargeContext();
+      }
+
+      async function hydrateDischargeFromServerReminders() {
+        if (typeof fetch !== 'function') return null;
+        try {
+          const url = (typeof window.getCareNestApiUrl === 'function')
+            ? window.getCareNestApiUrl('/api/reminders')
+            : '/api/reminders';
+          const res = await fetch(url);
+          if (!res || !res.ok) return null;
+          const remList = await res.json();
+          if (!Array.isArray(remList) || remList.length === 0) return null;
+          try {
+            localStorage.setItem('carenest_reminders', JSON.stringify(remList));
+          } catch (e) {}
+          const planMeds = remList
+            .filter(r => r && String(r.notes || '').indexOf('Discharge Plan:') === 0)
+            .map(r => ({ name: r.name, brand: r.name, generic: '', dose: r.dose || '' }));
+          const uniquePlanMeds = dedupeDischargeMedList(planMeds);
+          if (uniquePlanMeds.length === 0) return null;
+          const firstPlan = remList.find(r => r && String(r.notes || '').indexOf('Discharge Plan:') === 0);
+          const patientFromNote = firstPlan
+            ? String(firstPlan.notes).replace(/^Discharge Plan:\s*/i, '').split('•')[0].trim()
+            : 'Confirmed Discharge Plan';
+          return {
+            patient: patientFromNote || 'Confirmed Discharge Plan',
+            diagnosis: '',
+            hospital: '',
+            extractedMeds: uniquePlanMeds
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function updateDischargeButtonBadge() {
+        if (!dischargeBtnCountBadge) return;
+        const ctx = getActiveDischargeContext();
+        const count = (ctx && Array.isArray(ctx.extractedMeds)) ? ctx.extractedMeds.length : 0;
+        if (count > 0) {
+          dischargeBtnCountBadge.textContent = String(count);
+          dischargeBtnCountBadge.style.display = 'inline-block';
+        } else {
+          dischargeBtnCountBadge.style.display = 'none';
+        }
+      }
+
+      function findBestCatalogMatchForDischargeMed(medItem) {
+        if (!medItem) return null;
+        const rawBrand = normalizeDischargeToken(medItem.brand || medItem.rawName || '');
+        const rawName = normalizeDischargeToken(medItem.name || '');
+        const rawGeneric = normalizeDischargeToken(medItem.generic || '');
+        const parenMatch = String(medItem.name || '').match(/\(([^)]+)\)/);
+        const parenComp = parenMatch ? normalizeDischargeToken(parenMatch[1]) : '';
+        const doseNums = String((medItem.dose || '') + ' ' + (medItem.name || '') + ' ' + (medItem.brand || medItem.rawName || '')).match(/\d+(?:\.\d+)?/g) || [];
+        const PREFERRED_CATALOG_IDS = new Set(['med-taximo200', 'med-pan40', 'med-emanzend', 'med-duphalac']);
+
+        const stripTrailUnit = s => s.replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|iu|gm|g|ml)\b/gi, '').trim();
+        const brandCompact = rawBrand.replace(/[^a-z0-9]/g, '');
+        const brandBase = stripTrailUnit(rawBrand);
+        const brandBaseCompact = brandBase.replace(/[^a-z0-9]/g, '');
+        const nameCompact = rawName.replace(/[^a-z0-9]/g, '');
+        const nameBase = stripTrailUnit(rawName);
+        const nameBaseCompact = nameBase.replace(/[^a-z0-9]/g, '');
+        const genericTokens = (rawGeneric + ' ' + parenComp + ' ' + rawName)
+          .split(/[\s+\/,&-]+/)
+          .map(t => t.replace(/[^a-z0-9]/g, ''))
+          .filter(t => t.length >= 4 && !['sodium', 'trihydrate', 'concentrate', 'hydrochloride', 'equiv', 'equivalent', 'per', 'bottle', 'strip', 'tablet', 'tablets', 'capsule', 'capsules', 'syrup', 'solution', 'suspension', 'ointment', 'cream', 'drops', 'pack'].includes(t));
+
+        let bestMed = null;
+        let bestScore = 0;
+
+        MEDICINE_DATABASE.forEach(cat => {
+          const catBrand = normalizeDischargeToken(cat.brand || '');
+          const catBrandCompact = catBrand.replace(/[^a-z0-9]/g, '');
+          const catBrandNoNums = stripTrailUnit(catBrand).replace(/[^a-z0-9]/g, '');
+          const catBrandNoUnit = catBrand.replace(/\b(\d+(?:\.\d+)?)\s*(?:mg|mcg|iu|gm|g|ml)\b/gi, '$1').replace(/[^a-z0-9]/g, '');
+          const catGeneric = normalizeDischargeToken(cat.generic || '');
+          const catComp = normalizeDischargeToken(getMedCompositionStr(cat));
+          const catBlob = `${catBrand} ${catGeneric} ${catComp}`.toLowerCase();
+
+          let score = 0;
+
+          if (brandCompact && (catBrandCompact === brandCompact || catBrandNoUnit === brandCompact || (catBrandNoNums && catBrandNoNums === brandBaseCompact))) {
+            score += 240;
+          } else if (nameCompact && (catBrandCompact === nameCompact || catBrandNoUnit === nameCompact || (catBrandNoNums && catBrandNoNums === nameBaseCompact))) {
+            score += 220;
+          } else if (brandBaseCompact.length >= 4 && (catBrandCompact.includes(brandBaseCompact) || (catBrandNoNums.length >= 4 && brandBaseCompact.includes(catBrandNoNums)))) {
+            score += 170;
+          } else if (rawBrand && catBrand.includes(rawBrand)) {
+            score += 150;
+          } else if (rawName && catBrand.includes(nameBase) && nameBase.length >= 4) {
+            score += 130;
+          }
+
+          if (rawName && (catGeneric === rawName || catGeneric === nameBase)) {
+            score += 110;
+          } else if (rawGeneric && (catGeneric.includes(rawGeneric) || rawGeneric.includes(catGeneric))) {
+            score += 95;
+          }
+
+          if (genericTokens.length > 0) {
+            const hits = genericTokens.filter(tok => catBlob.includes(tok));
+            if (hits.length === genericTokens.length && hits.length >= 1) {
+              score += 100;
+            } else if (hits.length >= 2) {
+              score += 85;
+            } else if (hits.length === 1 && catGeneric.split(/[\s+/]+/).some(w => w.includes(hits[0]))) {
+              score += 75;
+            }
+          }
+
+          if (score > 0 && doseNums.length > 0) {
+            const catNums = String(cat.strength || catComp || catBrand).match(/\d+(?:\.\d+)?/g) || [];
+            const matchedDose = doseNums.some(d => catNums.includes(d));
+            if (matchedDose) score += 35;
+            else if (catNums.length > 0 && score < 200) score -= 15;
+          }
+
+          if (score > 0 && String(cat.id || '').startsWith('med-')) {
+            score += 10;
+          }
+          if (score > 0 && PREFERRED_CATALOG_IDS.has(cat.id)) {
+            score += 20;
+          }
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestMed = cat;
+          }
+        });
+
+        return bestScore >= 70 ? bestMed : null;
+      }
+
+      function filterAndRenderDischargeCategory() {
+        let filtered = dischargeMatchedList;
+        if (activeCategoryFilter !== 'ALL') {
+          const fLow = activeCategoryFilter.toLowerCase();
+          filtered = dischargeMatchedList.filter(m => {
+            const cLow = (m.category || '').toLowerCase();
+            return cLow === fLow || cLow.includes(fLow) || fLow.includes(cLow) ||
+              (fLow.includes('gastric') && cLow.includes('gastric')) ||
+              (fLow.includes('antibiotic') && cLow.includes('antibiotic')) ||
+              (fLow.includes('pain') && cLow.includes('pain'));
+          });
+        }
+        currentSearchResults = filtered;
+        if (filtered.length === 0) {
+          noResultsState.style.display = 'block';
+          medicinesContainer.style.display = 'none';
+          resultsCountBadge.textContent = '0 Found';
+        } else {
+          noResultsState.style.display = 'none';
+          medicinesContainer.style.display = 'block';
+          renderResults(filtered, '');
+        }
+      }
+
+      function showDischargeMedicines() {
+        const initialPrompt = document.getElementById('initialSearchPromptState');
+        const resultsHeader = document.getElementById('resultsSectionHeader') || document.querySelector('.results-section-header');
+
+        isDischargeMode = true;
+        if (loadDischargeMedsBtn) loadDischargeMedsBtn.classList.add('active');
+        searchInput.value = '';
+        clearSearchBtn.style.display = 'none';
+        activeCategoryFilter = 'ALL';
+        categoryFilterBar.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        const allBtn = categoryFilterBar.querySelector('[data-category="ALL"]');
+        if (allBtn) allBtn.classList.add('active');
+
+        if (initialPrompt) initialPrompt.style.display = 'none';
+        if (resultsHeader) resultsHeader.style.display = 'flex';
+        noResultsState.style.display = 'none';
+        loadingIndicator.style.display = 'block';
+        medicinesContainer.style.display = 'none';
+
+        setTimeout(async () => {
+          const ctx = await resolveActiveDischargeContextWithServerFallback();
+          loadingIndicator.style.display = 'none';
+          const extracted = (ctx && Array.isArray(ctx.extractedMeds)) ? ctx.extractedMeds : [];
+
+          if (extracted.length === 0) {
+            dischargeMatchedList = [];
+            currentSearchResults = [];
+            resultsHeaderTitle.textContent = 'Discharge Summary Medicines';
+            resultsCountBadge.textContent = '0 Medicines';
+            if (dischargeContextBanner) {
+              dischargeContextBanner.innerHTML = `
+                <div class="discharge-summary-banner-top">
+                  <div class="discharge-banner-title">📋 No Discharge Medicines Loaded Yet</div>
+                  <a href="discharge.html" class="btn-discharge-meds" style="text-decoration:none; padding:7px 14px; font-size:0.84rem;">Open Discharge Summary Portal →</a>
+                </div>
+                <div class="discharge-banner-meta">
+                  Upload or open a discharge summary in the Discharge Summary tab first, then return here and click <strong>Discharge</strong> to view generic alternatives for all prescribed medicines.
+                </div>
+              `;
+              dischargeContextBanner.style.display = 'flex';
+            }
+            medicinesContainer.style.display = 'none';
+            return;
+          }
+
+          const matchedMeds = [];
+          const seenIds = new Set();
+          const pillsHtml = [];
+
+          extracted.forEach(item => {
+            const label = item.brand || item.name || item.generic;
+            const match = findBestCatalogMatchForDischargeMed(item);
+            if (match) {
+              if (!seenIds.has(match.id)) {
+                seenIds.add(match.id);
+                matchedMeds.push(match);
+              }
+              pillsHtml.push(`<span class="discharge-med-pill">✓ ${escapeHtml(label)}</span>`);
+            } else {
+              pillsHtml.push(`<span class="discharge-med-pill unmatched">• ${escapeHtml(label)} (No catalog match)</span>`);
+            }
+          });
+
+          dischargeMatchedList = matchedMeds;
+          updateDischargeButtonBadge();
+
+          if (dischargeContextBanner) {
+            const metaParts = [ctx.patient, ctx.diagnosis].filter(Boolean);
+            dischargeContextBanner.innerHTML = `
+              <div class="discharge-summary-banner-top">
+                <div class="discharge-banner-title">📋 Discharge Summary Prescribed Medicines (${extracted.length} Extracted)</div>
+                <a href="discharge.html" style="font-size:0.84rem; font-weight:700; color:#0d7377; text-decoration:none;">Edit in Discharge Portal ↗</a>
+              </div>
+              ${metaParts.length > 0 ? `<div class="discharge-banner-meta">${escapeHtml(metaParts.join(' • '))}</div>` : ''}
+              <div class="discharge-med-pills">${pillsHtml.join('')}</div>
+            `;
+            dischargeContextBanner.style.display = 'flex';
+          }
+
+          filterAndRenderDischargeCategory();
+
+          const resultsElem = document.getElementById('resultsSection');
+          if (resultsElem) {
+            resultsElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 160);
+      }
+
+      // ========================================================================
+      // 8. IMAGE UPLOAD & REAL TESSERACT OCR SCANNER
+      // ========================================================================
+      let medFinderOcrWorkerPromise = null;
+      let medFinderOcrLogger = null;
+
       function openModal() {
         imageUploadModal.style.display = 'flex';
         resetScannerState();
@@ -2939,34 +3510,576 @@
         scannerLaserBar.style.display = 'none';
         scannerLaserBar.style.animation = 'none';
         ocrStatusBox.style.display = 'none';
+        ocrStatusBox.style.background = '';
+        ocrStatusBox.style.borderColor = '';
+        if (ocrSpinner) ocrSpinner.style.display = 'block';
         ocrStatusMessage.textContent = 'Scanning package label...';
+      }
+
+      async function getMedFinderOcrWorker() {
+        if (typeof Tesseract === 'undefined' || typeof Tesseract.createWorker !== 'function') return null;
+        if (!medFinderOcrWorkerPromise) {
+          medFinderOcrWorkerPromise = (async () => {
+            try {
+              const worker = await Tesseract.createWorker('eng', 1, {
+                logger: m => {
+                  if (typeof medFinderOcrLogger === 'function') medFinderOcrLogger(m);
+                }
+              });
+              if (typeof worker.setParameters === 'function') {
+                await worker.setParameters({ preserve_interword_spaces: '1' });
+              }
+              return worker;
+            } catch (e) {
+              medFinderOcrWorkerPromise = null;
+              return null;
+            }
+          })();
+        }
+        return medFinderOcrWorkerPromise;
+      }
+
+      async function runMedFinderOcrPass(target, onLogger) {
+        if (typeof Tesseract === 'undefined') return null;
+        medFinderOcrLogger = typeof onLogger === 'function' ? onLogger : null;
+        try {
+          const worker = await getMedFinderOcrWorker();
+          if (worker && typeof worker.recognize === 'function') {
+            return await worker.recognize(target);
+          }
+        } catch (err) {
+          medFinderOcrWorkerPromise = null;
+        }
+        return await Tesseract.recognize(target, 'eng', onLogger ? { logger: onLogger } : {});
+      }
+
+      function preprocessMedicineStripForOCR(imgEl, rotateDeg = 0) {
+        const canvas = document.createElement('canvas');
+        if (!canvas || typeof canvas.getContext !== 'function') return null;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return null;
+
+        let srcW = imgEl.naturalWidth || imgEl.width || 1200;
+        let srcH = imgEl.naturalHeight || imgEl.height || 1200;
+        const minDim = 1400;
+        const maxDim = 2400;
+        let scale = 1.0;
+        if (Math.min(srcW, srcH) < minDim) {
+          scale = Math.min(3.0, minDim / Math.min(srcW, srcH));
+        }
+        if (Math.max(srcW * scale, srcH * scale) > maxDim) {
+          scale = maxDim / Math.max(srcW, srcH);
+        }
+
+        const drawW = Math.round(srcW * scale);
+        const drawH = Math.round(srcH * scale);
+        const isRotated90 = (rotateDeg === 90 || rotateDeg === 270);
+        const w = isRotated90 ? drawH : drawW;
+        const h = isRotated90 ? drawW : drawH;
+
+        canvas.width = w;
+        canvas.height = h;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        if (rotateDeg) {
+          ctx.save();
+          ctx.translate(w / 2, h / 2);
+          ctx.rotate((rotateDeg * Math.PI) / 180);
+          ctx.drawImage(imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+          ctx.restore();
+        } else {
+          ctx.drawImage(imgEl, 0, 0, w, h);
+        }
+
+        try {
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          const totalPixels = w * h;
+          const lums = new Float32Array(totalPixels);
+          for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+            lums[p] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          }
+
+          const gridCols = 20;
+          const gridRows = 20;
+          const cellW = Math.max(1, Math.ceil(w / gridCols));
+          const cellH = Math.max(1, Math.ceil(h / gridRows));
+          const cellBg = new Float32Array(gridCols * gridRows);
+
+          for (let gy = 0; gy < gridRows; gy++) {
+            const yStart = gy * cellH;
+            const yEnd = Math.min(h, yStart + cellH);
+            for (let gx = 0; gx < gridCols; gx++) {
+              const xStart = gx * cellW;
+              const xEnd = Math.min(w, xStart + cellW);
+              let localMax = 80;
+              for (let y = yStart; y < yEnd; y += 2) {
+                const rowOff = y * w;
+                for (let x = xStart; x < xEnd; x += 2) {
+                  const v = lums[rowOff + x];
+                  if (v > localMax) localMax = v;
+                }
+              }
+              cellBg[gy * gridCols + gx] = localMax;
+            }
+          }
+
+          const corrected = new Uint8Array(totalPixels);
+          const hist = new Uint32Array(256);
+          for (let y = 0; y < h; y++) {
+            const gy = Math.min(gridRows - 1, Math.floor(y / cellH));
+            const rowOff = y * w;
+            for (let x = 0; x < w; x++) {
+              const gx = Math.min(gridCols - 1, Math.floor(x / cellW));
+              const bg = cellBg[gy * gridCols + gx];
+              const p = rowOff + x;
+              const normVal = Math.min(255, Math.max(0, Math.round((lums[p] / bg) * 255)));
+              corrected[p] = normVal;
+              hist[normVal]++;
+            }
+          }
+
+          let lowCut = 0, highCut = 255;
+          const lowTarget = Math.floor(totalPixels * 0.02);
+          const highTarget = Math.floor(totalPixels * 0.98);
+          let acc = 0;
+          for (let k = 0; k < 256; k++) {
+            acc += hist[k];
+            if (acc >= lowTarget) { lowCut = k; break; }
+          }
+          acc = 0;
+          for (let k = 0; k < 256; k++) {
+            acc += hist[k];
+            if (acc >= highTarget) { highCut = k; break; }
+          }
+          const stretchRange = Math.max(20, highCut - lowCut);
+
+          for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+            const val = Math.min(255, Math.max(0, Math.round(((corrected[p] - lowCut) * 255) / stretchRange)));
+            d[i] = val;
+            d[i + 1] = val;
+            d[i + 2] = val;
+            d[i + 3] = 255;
+          }
+          ctx.putImageData(imgData, 0, 0);
+        } catch (err) {
+          console.warn('Strip contrast preprocessing notice:', err);
+        }
+        return canvas;
+      }
+
+      function escapeRegex(s) {
+        return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function textContainsPhraseBoundary(haystack, phrase) {
+        const clean = String(phrase || '').trim();
+        if (clean.length < 3) return false;
+        const pattern = clean
+          .split(/[\s\-_]+/)
+          .filter(Boolean)
+          .map(escapeRegex)
+          .join('[\\s\\-_]*');
+        if (!pattern) return false;
+        return new RegExp(`(?:^|[^a-z0-9])${pattern}(?:$|[^a-z0-9])`, 'i').test(haystack);
+      }
+
+      function extractMedicinesFromOcrText(rawText, fileName) {
+        const normalizedText = (typeof window.normalizeOcrMedicalText === 'function')
+          ? window.normalizeOcrMedicalText(rawText || '')
+          : String(rawText || '');
+
+        const textLower = normalizedText
+          .toLowerCase()
+          .replace(/\btaxim[\s\-]*0\b/gi, 'taxim-o')
+          .replace(/\bpan[\s\-]*4o\b/gi, 'pan 40')
+          .replace(/\bemanzen[\s\-]*d\b/gi, 'emanzen-d')
+          .replace(/\bdupha[1i]ac\b/gi, 'duphalac')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        const compactText = textLower.replace(/[^a-z0-9]+/g, '');
+        const textNums = new Set((textLower.match(/\b\d+(?:\.\d+)?\b/g) || []));
+        const PREFERRED_SCAN_IDS = new Set(['med-taximo200', 'med-pan40', 'med-emanzend', 'med-duphalac', 'med-dolo650']);
+
+        const bestScores = new Map(); // medId -> { med, score, isBrandHit }
+        const recordScore = (med, score, isBrandHit) => {
+          if (!med || score <= 0) return;
+          const prev = bestScores.get(med.id);
+          if (!prev || score > prev.score || (isBrandHit && !prev.isBrandHit)) {
+            bestScores.set(med.id, {
+              med,
+              score: Math.max(prev ? prev.score : 0, score),
+              isBrandHit: Boolean((prev && prev.isBrandHit) || isBrandHit)
+            });
+          }
+        };
+
+        if (textLower.length >= 2) {
+          // 1. Direct Brand & Salt Composition scanning against MEDICINE_DATABASE
+          MEDICINE_DATABASE.forEach(med => {
+            const brandRaw = String(med.brand || '').toLowerCase();
+            const brandNoForm = brandRaw
+              .replace(/\b(?:oral\s+solution|solution|syrup|tablet|tablets|capsule|capsules|cream|gel|drops|injection|suspension)\b/gi, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            const brandNoUnit = brandNoForm.replace(/\b(\d+(?:\.\d+)?)\s*(?:mg|mcg|iu|gm|g|ml)\b/gi, '$1').replace(/\s+/g, ' ').trim();
+            const brandStem = brandNoForm.replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|iu|gm|g|ml)?\b/gi, '').replace(/\s+/g, ' ').trim();
+            const brandNoUnitCompact = brandNoUnit.replace(/[^a-z0-9]+/g, '');
+            const strengthNums = String(med.strength || med.brand || '').match(/\d+(?:\.\d+)?/g) || [];
+            const hasStrengthNum = strengthNums.length === 0 || strengthNums.some(n => textNums.has(n));
+
+            let score = 0;
+            let isBrandHit = false;
+
+            if (brandNoUnit.length >= 4 && textContainsPhraseBoundary(textLower, brandNoUnit)) {
+              score = 260;
+              isBrandHit = true;
+            } else if (brandNoForm.length >= 4 && textContainsPhraseBoundary(textLower, brandNoForm)) {
+              score = 250;
+              isBrandHit = true;
+            } else if (brandNoUnitCompact.length >= 6 && compactText.includes(brandNoUnitCompact)) {
+              score = 230;
+              isBrandHit = true;
+            } else if (brandStem.length >= 6 && textContainsPhraseBoundary(textLower, brandStem)) {
+              score = hasStrengthNum ? 210 : 165;
+              isBrandHit = true;
+            }
+
+            // 2. Fallback active chemical composition match when brand name wasn't readable
+            if (score === 0) {
+              const compClean = getMedCompositionStr(med)
+                .replace(/equivalent\s+to/gi, ' ')
+                .replace(/\([^)]*\)/g, ' ');
+              const genericTokens = (String(med.generic || '') + ' ' + compClean)
+                .toLowerCase()
+                .split(/[\s+\/,&-]+/)
+                .map(t => t.replace(/[^a-z0-9]/g, ''))
+                .filter(t => t.length >= 6 && !['sodium', 'trihydrate', 'concentrate', 'hydrochloride', 'gastroresistant', 'anhydrous', 'equivalent', 'solution', 'tablets', 'tablet', 'capsules', 'capsule'].includes(t));
+              const uniqueGenTokens = Array.from(new Set(genericTokens));
+
+              if (uniqueGenTokens.length > 0) {
+                const matchedGen = uniqueGenTokens.filter(tok => textContainsPhraseBoundary(textLower, tok) || compactText.includes(tok));
+                if (matchedGen.length === uniqueGenTokens.length && hasStrengthNum) {
+                  score = 155 + (PREFERRED_SCAN_IDS.has(med.id) ? 20 : 0);
+                } else if (matchedGen.length >= 2) {
+                  score = 140 + (hasStrengthNum ? 15 : 0) + (PREFERRED_SCAN_IDS.has(med.id) ? 20 : 0);
+                }
+              }
+            }
+
+            if (score > 0 && PREFERRED_SCAN_IDS.has(med.id)) {
+              score += 10;
+            }
+
+            if (score >= 135) {
+              recordScore(med, score, isBrandHit);
+            }
+          });
+
+          // 3. Line-by-line Clinical Drug Master matching (only verified catalog matches, never synthesized unknown packaging lines)
+          if (typeof window.matchPrescriptionLine === 'function') {
+            const lines = normalizedText.split(/[\r\n,;]+/).map(l => l.trim()).filter(l => l.length >= 4);
+            lines.forEach(line => {
+              const cdm = window.matchPrescriptionLine(line);
+              if (cdm && cdm.confidence >= 80 && cdm.purpose !== 'Prescribed in your discharge summary') {
+                const catMatch = findBestCatalogMatchForDischargeMed({
+                  name: cdm.name,
+                  brand: cdm.brand,
+                  generic: cdm.generic,
+                  dose: cdm.dose
+                });
+                if (catMatch) {
+                  recordScore(catMatch, 195 + (PREFERRED_SCAN_IDS.has(catMatch.id) ? 15 : 0), true);
+                }
+              }
+            });
+          }
+        }
+
+        // 4. Meaningful filename fallback ONLY if OCR yielded almost no readable text (< 8 letters)
+        const alphaCount = textLower.replace(/[^a-z]/g, '').length;
+        if (bestScores.size === 0 && alphaCount < 8 && fileName) {
+          const cleanFile = String(fileName)
+            .replace(/\.[^.]+$/, '')
+            .replace(/[_-]+/g, ' ')
+            .replace(/\b(?:img|dsc|photo|image|pic|screenshot|scan|camscanner|whatsapp|document|download|strip|box|bottle|tab|tablet|cap|syp)\b/gi, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const meaningfulLetters = cleanFile.replace(/[^a-z]/gi, '');
+          if (meaningfulLetters.length >= 4) {
+            const fileHits = searchMedicines(cleanFile);
+            if (fileHits && fileHits.length > 0) {
+              recordScore(fileHits[0], 150, true);
+            }
+          }
+        }
+
+        // Sort descending by confidence score
+        let ranked = Array.from(bestScores.values()).sort((a, b) => b.score - a.score);
+
+        // If strong specific brand(s) matched cleanly, suppress non-brand salt-only matches whose salt is same or a subset ingredient
+        const strongBrandHits = ranked.filter(r => r.isBrandHit && r.score >= 210);
+        if (strongBrandHits.length > 0) {
+          const strongSaltKeys = new Set(
+            strongBrandHits.map(r => normalizeSaltKey(getMedCompositionStr(r.med))).filter(Boolean)
+          );
+          const saltStopWords = new Set(['sodium', 'potassium', 'hydrochloride', 'trihydrate', 'concentrate', 'succinate', 'fumarate', 'maleate', 'tartrate', 'besylate', 'calcium', 'anhydrous', 'equivalent']);
+          const strongSaltWordSets = strongBrandHits.map(r =>
+            (String(r.med.generic || '') + ' ' + getMedCompositionStr(r.med))
+              .toLowerCase()
+              .split(/[^a-z]+/)
+              .filter(w => w.length >= 5 && !saltStopWords.has(w))
+          );
+          ranked = ranked.filter(r => {
+            if (r.isBrandHit) return true;
+            const sk = normalizeSaltKey(getMedCompositionStr(r.med));
+            if (strongSaltKeys.has(sk)) return false;
+            const candGenWords = String(r.med.generic || '')
+              .toLowerCase()
+              .split(/[^a-z]+/)
+              .filter(w => w.length >= 5 && !saltStopWords.has(w));
+            if (candGenWords.length > 0 && strongSaltWordSets.some(sSet => candGenWords.every(w => sSet.includes(w)))) {
+              return false;
+            }
+            return true;
+          });
+        }
+
+        return ranked.map(r => r.med);
+      }
+
+      async function recognizeMedicineTextFromFile(file, onProgress) {
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        const isText = file.type.startsWith('text/') || /\.(?:txt|csv)$/i.test(file.name);
+
+        if (isText) {
+          const txt = await file.text();
+          return { text: txt, confidence: 100 };
+        }
+
+        if (isPdf && typeof pdfjsLib !== 'undefined') {
+          if (pdfjsLib.GlobalWorkerOptions && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+          }
+          onProgress('Extracting text from PDF pages...');
+          const buf = await file.arrayBuffer();
+          const pdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+          let fullText = '';
+          const maxPages = Math.min(pdfDoc.numPages, 3);
+          for (let p = 1; p <= maxPages; p++) {
+            const page = await pdfDoc.getPage(p);
+            const content = await page.getTextContent();
+            fullText += content.items.map(it => it.str).join(' ') + '\n';
+          }
+          if (fullText.trim().length >= 30) {
+            return { text: fullText, confidence: 98 };
+          }
+          // Scanned PDF fallback: render page 1 and run Tesseract
+          const page1 = await pdfDoc.getPage(1);
+          const viewport = page1.getViewport({ scale: 2.2 });
+          const pdfCanvas = document.createElement('canvas');
+          pdfCanvas.width = viewport.width;
+          pdfCanvas.height = viewport.height;
+          await page1.render({ canvasContext: pdfCanvas.getContext('2d'), viewport }).promise;
+          onProgress('Running OCR on scanned PDF...');
+          const res = await runMedFinderOcrPass(pdfCanvas, m => {
+            if (m && m.status === 'recognizing text' && typeof m.progress === 'number') {
+              onProgress(`Reading PDF text (${Math.round(m.progress * 100)}%)...`);
+            }
+          });
+          return {
+            text: (res && res.data && res.data.text) ? res.data.text : '',
+            confidence: (res && res.data && typeof res.data.confidence === 'number') ? res.data.confidence : 82
+          };
+        }
+
+        // Standard image file (PNG, JPG, WebP, etc.)
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Could not read uploaded file'));
+          reader.readAsDataURL(file);
+        });
+
+        const imgEl = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Unsupported or corrupted image file'));
+          img.src = dataUrl;
+        });
+
+        if (typeof Tesseract === 'undefined') {
+          return { text: '', confidence: 0 };
+        }
+
+        onProgress('Scanning strip/label text via Optical Character Recognition...');
+        const res1 = await runMedFinderOcrPass(imgEl, m => {
+          if (m && m.status === 'recognizing text' && typeof m.progress === 'number') {
+            onProgress(`Reading image text (${Math.round(m.progress * 100)}%)...`);
+          }
+        });
+        let bestText = (res1 && res1.data && res1.data.text) ? res1.data.text.trim() : '';
+        let bestConf = (res1 && res1.data && typeof res1.data.confidence === 'number') ? res1.data.confidence : 0;
+        let combinedTexts = [bestText];
+        let matches = extractMedicinesFromOcrText(bestText, '');
+
+        // Pass 2: High-contrast foil & lighting preprocessing if sparse, low-confidence, or no match yet
+        if (matches.length === 0 || bestText.length < 100 || bestConf < 85) {
+          onProgress('Enhancing foil contrast & illumination for sharper text...');
+          const prepCanvas = preprocessMedicineStripForOCR(imgEl, 0);
+          if (prepCanvas) {
+            const res2 = await runMedFinderOcrPass(prepCanvas, null);
+            const txt2 = (res2 && res2.data && res2.data.text) ? res2.data.text.trim() : '';
+            const conf2 = (res2 && res2.data && typeof res2.data.confidence === 'number') ? res2.data.confidence : 0;
+            if (txt2) combinedTexts.push(txt2);
+            if (conf2 > bestConf) bestConf = conf2;
+            const merged2 = combinedTexts.join('\n');
+            matches = extractMedicinesFromOcrText(merged2, '');
+          }
+        }
+
+        // Pass 3: Try 90-degree rotated canvas for vertical bottle labels if still nothing matched
+        if (matches.length === 0) {
+          onProgress('Checking rotated bottle/strip orientation...');
+          const rotCanvas = preprocessMedicineStripForOCR(imgEl, 90);
+          if (rotCanvas) {
+            const res3 = await runMedFinderOcrPass(rotCanvas, null);
+            const txt3 = (res3 && res3.data && res3.data.text) ? res3.data.text.trim() : '';
+            const conf3 = (res3 && res3.data && typeof res3.data.confidence === 'number') ? res3.data.confidence : 0;
+            if (txt3) combinedTexts.push(txt3);
+            if (conf3 > bestConf) bestConf = conf3;
+          }
+        }
+
+        return {
+          text: combinedTexts.filter(Boolean).join('\n'),
+          confidence: bestConf
+        };
+      }
+
+      function displayOcrScanResults(fileName, matchedMeds, scannedText, confidenceNum) {
+        const initialPrompt = document.getElementById('initialSearchPromptState');
+        const resultsHeader = document.getElementById('resultsSectionHeader') || document.querySelector('.results-section-header');
+
+        isDischargeMode = false;
+        if (loadDischargeMedsBtn) loadDischargeMedsBtn.classList.remove('active');
+        activeCategoryFilter = 'ALL';
+        categoryFilterBar.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        const allBtn = categoryFilterBar.querySelector('[data-category="ALL"]');
+        if (allBtn) allBtn.classList.add('active');
+
+        if (matchedMeds.length === 1) {
+          searchInput.value = matchedMeds[0].brand;
+          clearSearchBtn.style.display = 'inline-block';
+          saveRecentSearch(matchedMeds[0].brand);
+        } else {
+          searchInput.value = '';
+          clearSearchBtn.style.display = 'none';
+        }
+
+        if (initialPrompt) initialPrompt.style.display = 'none';
+        if (resultsHeader) resultsHeader.style.display = 'flex';
+        loadingIndicator.style.display = 'none';
+        noResultsState.style.display = 'none';
+
+        currentSearchResults = matchedMeds;
+        medicinesContainer.style.display = 'block';
+        renderResults(matchedMeds, matchedMeds.length === 1 ? matchedMeds[0].brand : '');
+        if (matchedMeds.length > 1) {
+          resultsHeaderTitle.textContent = `Scanned Image Matches (${fileName})`;
+        }
+
+        if (dischargeContextBanner) {
+          const confLabel = confidenceNum > 0 ? ` • OCR Confidence ${confidenceNum.toFixed(1)}%` : '';
+          const snippet = String(scannedText || '').replace(/\s+/g, ' ').trim().slice(0, 220);
+          const pillsHtml = matchedMeds.map(m => `<span class="discharge-med-pill">✓ ${escapeHtml(m.brand)}</span>`).join('');
+          dischargeContextBanner.innerHTML = `
+            <div class="discharge-summary-banner-top">
+              <div class="discharge-banner-title">📷 Optical Scan Matched: ${escapeHtml(fileName)}${confLabel}</div>
+            </div>
+            <div class="discharge-med-pills">${pillsHtml}</div>
+            ${snippet ? `<div class="discharge-banner-meta"><strong>Read from image:</strong> "${escapeHtml(snippet)}${scannedText.length > 220 ? '...' : ''}"</div>` : ''}
+          `;
+          dischargeContextBanner.style.display = 'flex';
+        }
+
+        const resultsElem = document.getElementById('resultsSection');
+        if (resultsElem) {
+          resultsElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      async function scanUploadedMedicineFile(file) {
+        if (!file) return;
+        scannerLaserBar.style.display = 'block';
+        scannerLaserBar.style.animation = 'laserSweep 1.2s infinite ease-in-out';
+        ocrStatusBox.style.display = 'flex';
+        ocrStatusBox.style.background = '';
+        ocrStatusBox.style.borderColor = '';
+        if (ocrSpinner) ocrSpinner.style.display = 'block';
+        ocrStatusMessage.textContent = `Reading "${file.name}"...`;
+
+        try {
+          const ocrResult = await recognizeMedicineTextFromFile(file, msg => {
+            ocrStatusMessage.textContent = msg;
+          });
+          const matches = extractMedicinesFromOcrText(ocrResult.text, file.name);
+
+          scannerLaserBar.style.display = 'none';
+          scannerLaserBar.style.animation = 'none';
+
+          if (matches.length > 0) {
+            const labelNames = matches.slice(0, 3).map(m => m.brand).join(', ');
+            ocrStatusMessage.textContent = `✓ Detected: ${labelNames} (${matches.length} match${matches.length > 1 ? 'es' : ''})`;
+            setTimeout(() => {
+              closeModal();
+              displayOcrScanResults(file.name, matches, ocrResult.text, ocrResult.confidence);
+            }, 450);
+          } else {
+            if (ocrSpinner) ocrSpinner.style.display = 'none';
+            ocrStatusBox.style.background = '#fff7ed';
+            ocrStatusBox.style.borderColor = '#fb923c';
+            const cleanSnippet = String(ocrResult.text || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+            ocrStatusMessage.innerHTML = cleanSnippet
+              ? `Could not match a medicine in <strong>${escapeHtml(file.name)}</strong>.<br><span style="font-size:0.8rem; color:#475569; font-weight:500;">OCR read: "${escapeHtml(cleanSnippet)}" — try a sharper close-up of the medicine name or type it in Search.</span>`
+              : `No readable medicine text found in <strong>${escapeHtml(file.name)}</strong>. Please upload a clearer photo of the label or search manually.`;
+          }
+        } catch (err) {
+          console.error('Image OCR scan error:', err);
+          scannerLaserBar.style.display = 'none';
+          scannerLaserBar.style.animation = 'none';
+          if (ocrSpinner) ocrSpinner.style.display = 'none';
+          ocrStatusBox.style.background = '#fef2f2';
+          ocrStatusBox.style.borderColor = '#f87171';
+          ocrStatusMessage.textContent = 'Could not read that image file. Please try another PNG/JPG/PDF photo or search manually.';
+        }
       }
 
       function simulateOcrScan(detectedMedicine) {
         scannerLaserBar.style.display = 'block';
         scannerLaserBar.style.animation = 'laserSweep 1.2s infinite ease-in-out';
         ocrStatusBox.style.display = 'flex';
-        ocrStatusMessage.textContent = 'Analyzing image contours and typography...';
+        ocrStatusBox.style.background = '';
+        ocrStatusBox.style.borderColor = '';
+        if (ocrSpinner) ocrSpinner.style.display = 'block';
+        ocrStatusMessage.textContent = 'Analyzing sample strip label...';
 
         setTimeout(() => {
-          ocrStatusMessage.textContent = 'Optical Character Recognition: Extracting salt composition...';
-        }, 600);
-
-        setTimeout(() => {
-          ocrStatusMessage.textContent = `Detected: "${detectedMedicine}" (Confidence: 98.6%)`;
-        }, 1300);
+          ocrStatusMessage.textContent = `Detected Sample: "${detectedMedicine}"`;
+        }, 450);
 
         setTimeout(() => {
           closeModal();
           searchInput.value = detectedMedicine;
           performSearch(detectedMedicine);
-          
-          // Scroll down smoothly to results
+
           const resultsElem = document.getElementById('resultsSection');
           if (resultsElem) {
             resultsElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-        }, 1900);
+        }, 850);
       }
 
       // ========================================================================
@@ -3028,9 +4141,18 @@
             categoryFilterBar.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             activeCategoryFilter = btn.getAttribute('data-category');
-            performSearch(searchInput.value, true);
+            if (isDischargeMode) {
+              filterAndRenderDischargeCategory();
+            } else {
+              performSearch(searchInput.value, true);
+            }
           });
         });
+
+        // Discharge Medicines Button
+        if (loadDischargeMedsBtn) {
+          loadDischargeMedsBtn.addEventListener('click', showDischargeMedicines);
+        }
 
         // Modal Open / Close
         openImageUploadBtn.addEventListener('click', openModal);
@@ -3053,8 +4175,10 @@
         dropArea.addEventListener('drop', (e) => {
           e.preventDefault();
           dropArea.classList.remove('dragover');
-          // Pick a realistic sample to simulate recognition
-          simulateOcrScan('Dolo 650');
+          const droppedFile = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (droppedFile) {
+            scanUploadedMedicineFile(droppedFile);
+          }
         });
 
         browseFileBtn.addEventListener('click', () => {
@@ -3063,7 +4187,9 @@
 
         fileUploadInput.addEventListener('change', () => {
           if (fileUploadInput.files && fileUploadInput.files.length > 0) {
-            simulateOcrScan('Azithral 500');
+            const chosenFile = fileUploadInput.files[0];
+            fileUploadInput.value = '';
+            scanUploadedMedicineFile(chosenFile);
           }
         });
 
@@ -3095,11 +4221,18 @@
       // ========================================================================
       // 11. INITIALIZATION ON DOM READY
       // ========================================================================
-      window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener('DOMContentLoaded', async () => {
         initAuth();
         renderRecentSearches();
         initEventListeners();
-        
+        updateDischargeButtonBadge();
+
+        // Hydrate discharge count from backend reminders if no live/custom discharge data exists yet
+        if (!hasSyncedDischargeMeds() && !localStorage.getItem('carenest_custom_case_data')) {
+          await hydrateDischargeFromServerReminders();
+          updateDischargeButtonBadge();
+        }
+
         // Wire up initial sample chips
         document.querySelectorAll('.initial-sample-chip').forEach(chip => {
           chip.addEventListener('click', () => {
@@ -3109,8 +4242,13 @@
           });
         });
 
-        // Initial state is clean: no preloaded comparison tables
-        performSearch('');
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'discharge') {
+          showDischargeMedicines();
+        } else {
+          // Initial state is clean: no preloaded comparison tables
+          performSearch('');
+        }
       });
 
     })();

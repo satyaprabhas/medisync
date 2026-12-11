@@ -2794,12 +2794,12 @@
   },
   {
     "id": "med-taximo200",
-    "brand": "Taxim-O 200",
+    "brand": "Taxim-O 200 mg",
     "generic": "Cefixime",
     "strength": "200mg",
     "form": "Tablet",
     "manufacturer": "Alkem Laboratories",
-    "price": 115,
+    "price": 105.1,
     "unit": "Strip of 10 tablets",
     "category": "Antibiotic",
     "uses": "Typhoid fever, urinary tract infection (UTI), acute otitis media, tonsillitis",
@@ -2807,58 +2807,18 @@
     "description": "Third-generation oral cephalosporin antibiotic with broad-spectrum action against Gram-negative pathogens.",
     "alternatives": [
       {
-        "name": "Generic Cefixime 200mg Tablet",
-        "mfr": "Jan Aushadhi / BPPI",
+        "name": "cEFix 200 (Cipla)",
+        "mfr": "Cipla Ltd",
         "composition": "Cefixime 200 mg",
         "dosage": "Cefixime 200 mg",
         "stripCount": 10,
         "unit": "Strip of 10 tablets",
-        "price": 36,
-        "isGeneric": true
-      },
-      {
-        "name": "Mahacef 200",
-        "mfr": "Mankind Pharma",
-        "composition": "Cefixime 200 mg",
-        "dosage": "Cefixime 200 mg",
-        "stripCount": 10,
-        "unit": "Strip of 10 tablets",
-        "price": 89,
-        "isGeneric": true
-      },
-      {
-        "name": "Cefolac 200",
-        "mfr": "Macloeds Pharmaceuticals",
-        "composition": "Cefixime 200 mg",
-        "dosage": "Cefixime 200 mg",
-        "stripCount": 10,
-        "unit": "Strip of 10 tablets",
-        "price": 94,
-        "isGeneric": true
-      },
-      {
-        "name": "Zifi 200",
-        "mfr": "FDC Ltd",
-        "composition": "Cefixime 200 mg",
-        "dosage": "Cefixime 200 mg",
-        "stripCount": 10,
-        "unit": "Strip of 10 tablets",
-        "price": 108,
-        "isGeneric": false
-      },
-      {
-        "name": "Cefix 200",
-        "mfr": "Generic / Verified Bioequivalent",
-        "composition": "Cefixime 200 mg",
-        "dosage": "Cefixime 200 mg",
-        "stripCount": 10,
-        "unit": "Strip of 10 tablets",
-        "price": 67.6,
+        "price": 63.8,
         "isGeneric": true
       },
       {
         "name": "Aquris Cef 200",
-        "mfr": "Generic / Verified Bioequivalent",
+        "mfr": "Aquris / Verified Bioequivalent",
         "composition": "Cefixime 200 mg",
         "dosage": "Cefixime 200 mg",
         "stripCount": 10,
@@ -2868,7 +2828,7 @@
       },
       {
         "name": "Safexim 200",
-        "mfr": "Generic / Verified Bioequivalent",
+        "mfr": "Safexim / Verified Bioequivalent",
         "composition": "Cefixime 200 mg",
         "dosage": "Cefixime 200 mg",
         "stripCount": 10,
@@ -2877,7 +2837,7 @@
         "isGeneric": true
       }
     ],
-    "composition": "Cefixime 200 mg",
+    "composition": "Cefixime trihydrate equivalent to Cefixime 200 mg",
     "stripCount": 10
   },
   {
@@ -4034,12 +3994,12 @@
   },
   {
     "id": "med-pan40",
-    "brand": "Pan 40",
+    "brand": "Pan 40 mg",
     "generic": "Pantoprazole",
     "strength": "40mg",
     "form": "Tablet",
     "manufacturer": "Alkem Laboratories",
-    "price": 155,
+    "price": 192.8,
     "unit": "Strip of 15 tablets",
     "category": "Gastric",
     "uses": "Gastroesophageal reflux disease (GERD), gastric & duodenal ulcers, acidity, prevention of NSAID stomach damage",
@@ -4047,48 +4007,8 @@
     "description": "Proton Pump Inhibitor (PPI) that suppresses gastric parietal cell H+/K+ ATPase, stopping excessive acid output.",
     "alternatives": [
       {
-        "name": "Generic Pantoprazole 40mg",
-        "mfr": "Jan Aushadhi / BPPI",
-        "composition": "Pantoprazole 40 mg",
-        "dosage": "Pantoprazole 40 mg",
-        "stripCount": 15,
-        "unit": "Strip of 15 tablets",
-        "price": 22,
-        "isGeneric": true
-      },
-      {
-        "name": "Pantocid 40",
-        "mfr": "Sun Pharma",
-        "composition": "Pantoprazole 40 mg",
-        "dosage": "Pantoprazole 40 mg",
-        "stripCount": 15,
-        "unit": "Strip of 15 tablets",
-        "price": 142,
-        "isGeneric": false
-      },
-      {
-        "name": "Pantodac 40",
-        "mfr": "Zydus Cadila",
-        "composition": "Pantoprazole 40 mg",
-        "dosage": "Pantoprazole 40 mg",
-        "stripCount": 15,
-        "unit": "Strip of 15 tablets",
-        "price": 125,
-        "isGeneric": true
-      },
-      {
-        "name": "Protium 40",
-        "mfr": "Cipla Ltd",
-        "composition": "Pantoprazole 40 mg",
-        "dosage": "Pantoprazole 40 mg",
-        "stripCount": 15,
-        "unit": "Strip of 15 tablets",
-        "price": 110,
-        "isGeneric": true
-      },
-      {
-        "name": "Topp 40",
-        "mfr": "Generic / Verified Bioequivalent",
+        "name": "Topp-40",
+        "mfr": "Verified Generic Formulation",
         "composition": "Pantoprazole 40 mg",
         "dosage": "Pantoprazole 40 mg",
         "stripCount": 10,
@@ -4097,8 +4017,8 @@
         "isGeneric": true
       },
       {
-        "name": "Pantakind 40",
-        "mfr": "Mankind Generic Formulation",
+        "name": "Pantakind",
+        "mfr": "Mankind Pharma",
         "composition": "Pantoprazole 40 mg",
         "dosage": "Pantoprazole 40 mg",
         "stripCount": 15,
@@ -4108,7 +4028,7 @@
       },
       {
         "name": "Nupenta 40",
-        "mfr": "Macleods Generic Formulation",
+        "mfr": "Macleods Pharmaceuticals",
         "composition": "Pantoprazole 40 mg",
         "dosage": "Pantoprazole 40 mg",
         "stripCount": 15,
@@ -4117,7 +4037,7 @@
         "isGeneric": true
       }
     ],
-    "composition": "Pantoprazole 40 mg",
+    "composition": "Pantoprazole 40 mg (gastro-resistant)",
     "stripCount": 15
   },
   {
@@ -16107,44 +16027,6 @@
     "stripCount": 10
   },
   {
-    "id": "MED_GEN_135",
-    "brand": "Taxim-O 200",
-    "generic": "Cefixime (200mg)",
-    "strength": "200mg",
-    "form": "Tablet",
-    "manufacturer": "Alkem Laboratories Ltd",
-    "price": 165,
-    "unit": "10 Tablets",
-    "category": "Antibiotics & Infections",
-    "uses": "Typhoid Fever, UTI, Throat Infection, Otitis Media, Chest Infection",
-    "sideEffects": "Loose stools, Abdominal cramp, Indigestion, Headache",
-    "description": "Take once or twice daily after food as prescribed.",
-    "alternatives": [
-      {
-        "name": "Generic Cefixime 200mg Tablet",
-        "mfr": "Jan Aushadhi / BPPI",
-        "composition": "Cefixime (200mg) 200mg",
-        "dosage": "Cefixime (200mg) 200mg",
-        "stripCount": 10,
-        "unit": "10 Tablets",
-        "price": 32,
-        "isGeneric": true
-      },
-      {
-        "name": "Taxim-O 200 Equivalent",
-        "mfr": "Cipla / Sun Pharma",
-        "composition": "Cefixime (200mg) 200mg",
-        "dosage": "Cefixime (200mg) 200mg",
-        "stripCount": 10,
-        "unit": "10 Tablets",
-        "price": 140,
-        "isGeneric": true
-      }
-    ],
-    "composition": "Cefixime (200mg) 200mg",
-    "stripCount": 10
-  },
-  {
     "id": "MED_GEN_136",
     "brand": "Soframycin Skin Cream",
     "generic": "Framycetin Sulphate (1% w/w)",
@@ -17093,6 +16975,102 @@
     ],
     "composition": "Nimesulide (1% w/w) + Methyl Salicylate + Menthol + Capsaicin 1%",
     "stripCount": 10
+  },
+  {
+    "id": "med-emanzend",
+    "brand": "Emanzen-D",
+    "generic": "Diclofenac + Serratiopeptidase",
+    "strength": "50 mg + 10 mg",
+    "form": "Tablet",
+    "manufacturer": "Emcure Pharmaceuticals",
+    "price": 262.2,
+    "unit": "Strip of 10 tablets",
+    "category": "Pain & Fever",
+    "uses": "Post-operative swelling, surgical inflammation, musculoskeletal pain, tissue trauma",
+    "sideEffects": "Gastric irritation, nausea, heartburn; best taken after food",
+    "description": "Anti-inflammatory analgesic and proteolytic enzyme combination used to reduce pain, inflammation, and edema.",
+    "alternatives": [
+      {
+        "name": "Vovedic S",
+        "mfr": "Verified Generic Formulation",
+        "composition": "Diclofenac 50 mg + Serratiopeptidase 10 mg",
+        "dosage": "Diclofenac 50 mg + Serratiopeptidase 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 70,
+        "isGeneric": true
+      },
+      {
+        "name": "Flamover D",
+        "mfr": "Verified Bioequivalent",
+        "composition": "Diclofenac 50 mg + Serratiopeptidase 10 mg",
+        "dosage": "Diclofenac 50 mg + Serratiopeptidase 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 104,
+        "isGeneric": true
+      },
+      {
+        "name": "Lupisera D",
+        "mfr": "Lupin Ltd",
+        "composition": "Diclofenac 50 mg + Serratiopeptidase 10 mg",
+        "dosage": "Diclofenac 50 mg + Serratiopeptidase 10 mg",
+        "stripCount": 10,
+        "unit": "Strip of 10 tablets",
+        "price": 101.5,
+        "isGeneric": true
+      }
+    ],
+    "composition": "Diclofenac 50 mg + Serratiopeptidase 10 mg",
+    "stripCount": 10
+  },
+  {
+    "id": "med-duphalac",
+    "brand": "Duphalac Oral Solution",
+    "generic": "Lactulose",
+    "strength": "10 g per 15 ml",
+    "form": "Oral Solution",
+    "manufacturer": "Abbott India Ltd",
+    "price": 250,
+    "unit": "Bottle of 150 ml",
+    "category": "Gastric",
+    "uses": "Constipation relief, post-operative stool softening, chronic digestive regularity",
+    "sideEffects": "Mild abdominal bloating, flatulence, cramps during initial doses",
+    "description": "Osmotic laxative oral solution containing Lactulose concentrate to gently hydrate and soften stools.",
+    "alternatives": [
+      {
+        "name": "Lactulose Solution IP (Jan Aushadhi)",
+        "mfr": "Jan Aushadhi / BPPI",
+        "composition": "Lactulose 10 g per 15 ml",
+        "dosage": "Lactulose 10 g per 15 ml",
+        "stripCount": 100,
+        "unit": "Bottle of 100 ml",
+        "price": 57,
+        "isGeneric": true
+      },
+      {
+        "name": "Consticlear Syrup",
+        "mfr": "Verified Generic Formulation",
+        "composition": "Lactulose 10 g per 15 ml",
+        "dosage": "Lactulose 10 g per 15 ml",
+        "stripCount": 200,
+        "unit": "Bottle of 200 ml",
+        "price": 160,
+        "isGeneric": true
+      },
+      {
+        "name": "Cadilose Syrup",
+        "mfr": "Cadila Pharmaceuticals",
+        "composition": "Lactulose 10 g per 15 ml",
+        "dosage": "Lactulose 10 g per 15 ml",
+        "stripCount": 200,
+        "unit": "Bottle of 200 ml",
+        "price": 180,
+        "isGeneric": true
+      }
+    ],
+    "composition": "Lactulose concentrate equivalent to Lactulose 10 g per 15 ml",
+    "stripCount": 150
   }
 ];
 
